@@ -166,6 +166,26 @@
       "file": "imprimiveis/caderno-atividades-sobrancelha-visagismo.html",
       "previewImage": "preview-prints/caderno-atividades-sobrancelha-visagismo.png",
       "featured": false
+    },
+    {
+      "id": "catalogo-modelos-precos",
+      "category": "Estúdio & Fichas",
+      "title": "Catálogo Visual de Modelos & Tabela de Preços Editável",
+      "subtitle": "Oito estilos ilustrados com preço, duração, manutenção e cuidados para preencher.",
+      "pages": 4,
+      "file": "imprimiveis/catalogo-modelos-precos.html",
+      "previewImage": "preview-prints/catalogo-modelos-precos.png",
+      "featured": false
+    },
+    {
+      "id": "kit-placa-qrcode-agendamento",
+      "category": "Estúdio & Fichas",
+      "title": "Kit Placa QR Code de Bancada & Cartões de Agendamento Online",
+      "subtitle": "Duas placas de bancada com espaço de 60 × 60 mm e quatro cartões de retorno.",
+      "pages": 2,
+      "file": "imprimiveis/kit-placa-qrcode-agendamento.html",
+      "previewImage": "preview-prints/kit-placa-qrcode-agendamento.png",
+      "featured": false
     }
   ]
 }

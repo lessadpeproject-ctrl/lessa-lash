@@ -1,6 +1,8 @@
 # Lessa Lash | Biblioteca A4
 
-**16 materiais, 104 páginas por edição (inclui 50 mapas M01 a M50 e 50 atividades práticas A01 a A50).** Extraia o ZIP inteiro antes de abrir os arquivos. Em `PDF/` ficam os 16 PDFs coloridos. Em `PDF/PB/` ficam as mesmas folhas em versão econômica. Para personalizar, abra um HTML em `materiais/imprimiveis/`. Mantenha as pastas `app/` e `materiais/` lado a lado.
+**18 materiais, 110 páginas por edição (inclui 50 mapas M01 a M50 e 50 atividades práticas A01 a A50).** Extraia o ZIP inteiro antes de abrir os arquivos. Em `PDF/` ficam os 18 PDFs coloridos. Em `PDF/PB/` ficam as mesmas folhas em versão econômica. Para personalizar, abra um HTML em `materiais/imprimiveis/`. Mantenha as pastas `app/` e `materiais/` lado a lado.
+
+Comece pelo guia de duas páginas em `00-Boas-Vindas-Lessa-Lash.pdf`, na raiz do ZIP. Ele acompanha as duas edições e fica fora da contagem de 110 páginas. Escolha uma edição para imprimir.
 
 ## Índice de impressão
 
@@ -22,6 +24,8 @@
 | caderno-atividades-moldes-mapping | 11 | Coleção Prática Pro Atividades Vol. 1: capa com régua 50 mm, índice e 20 atividades de desenho, pad e moldes 1:1 (A01 a A20), incluindo 4 pares recortáveis. |
 | caderno-atividades-pinca-fios-fans | 10 | Coleção Prática Pro Atividades Vol. 2: capa com régua 50 mm, índice e 18 atividades de gota a lápis, zona segura, acoplamento, 90°, fans 2D–6D, fios Y/W e autoavaliação (A21 a A38). |
 | caderno-atividades-sobrancelha-visagismo | 7 | Coleção Prática Pro Atividades Vol. 3: capa com régua 50 mm, índice e 12 atividades de sobrancelhas 1:1, simetria, fios realistas, degradê a lápis, lamination e desafio combinado (A39 a A50). |
+| catalogo-modelos-precos | 4 | Oito estilos em quatro duplas. Marque serviços e preencha valores, duração, cuidados e link. |
+| kit-placa-qrcode-agendamento | 2 | Duas placas na folha 1 e quatro cartões de retorno na folha 2. Corte no tracejado após imprimir em A4 a 100%. |
 
 ## Personalizar e imprimir
 
@@ -31,15 +35,24 @@
 4. Use A4 vertical, escala de 100%, margens do documento de 10 mm e cabeçalhos e rodapés do navegador desativados. Para a edição em cores, ative a impressão de fundos. A opção econômica elimina fundos coloridos e troca fotos por desenhos. Na primeira prova física, confira a régua de 50 mm do caderno ou da capa de qualquer volume de mapas ou atividades. Nos moldes 1:1, marque com lápis ou fixe fios sobre fita de treino; nunca aplique cola direto no papel.
 5. Selecione apenas a página desejada para o cartaz, o certificado ou o cardápio. Para os cartões, imprima de um lado e corte no tracejado. Antes de enviar um PDF, confira o intervalo selecionado e os dados visíveis.
 
+## Do Meu Site à bancada
+
+- Em **Site**, confira os serviços em **Meus Trabalhos & Modelos**. Veja quais estão em **Mostrar no link**. Confira contato, preços e a última versão publicada em outro celular antes de compartilhar.
+- Na aba **Fichas**, escolha **Abrir / Prévia** para editar. No catálogo 17, marque **Disponível** e preencha as linhas. Use um traço onde não houver manutenção. Copie os valores atuais do seu site. A edição é independente e não altera o cadastro no aplicativo.
+- No kit 18, preencha nome do estúdio, WhatsApp, Instagram e endereço completo de agendamento. Esses dados se repetem nas seis vias. Nome da cliente, serviço, data, horário e retorno são individuais.
+- Em **Meu Site**, use **Baixar QR Code**. Na prévia do kit, escolha **Inserir QR nas placas**. O arquivo original do app (1200 × 1500 px) tem recorte automático. Também é possível usar uma imagem quadrada com margem branca. A imagem fica no navegador, sem envio. Alterar o link escrito não muda o QR. Se trocar o endereço, baixe a nova imagem.
+- Nos PDFs prontos, cole o QR quadrado com sua borda branca no quadro de 60 × 60 mm. Não comprima a arte vertical inteira. Imprima uma prova, teste a câmera e divida a A4 ao meio para obter duas placas em formato A5. Para os cartões, faça os dois cortes centrais.
+
 ## Integração local
 
-O catálogo mantém `version`, `categories` e `items`. Resolva `file` e `previewImage` em relação a `materiais/catalogo.json`. As dezesseis prévias reproduzem a primeira página. Os onze itens complementares usam `featured: false`. Não filtre por esse campo para listar a biblioteca completa.
+O catálogo mantém `version`, `categories` e `items`. Resolva `file` e `previewImage` em relação a `materiais/catalogo.json`. As dezoito prévias reproduzem a primeira página. Os treze itens complementares usam `featured: false`. Não filtre por esse campo para listar a biblioteca completa.
 
-Todos usam `print-editorial.css` e `studio-inject.js`. A segunda coleção acrescenta `colecao.css` e, nos três materiais com edição, `campos.js`. A Coleção Prática Pro acrescenta `mapas.css` (50 Mapas, M01 a M50) e `atividades.css` (50 Atividades, A01 a A50). O ZIP contém apenas as fontes, suas licenças e imagens necessárias em `app/assets/`. Os HTMLs funcionam localmente sem compilação.
+Todos usam `print-editorial.css` e `studio-inject.js`. A segunda coleção acrescenta `colecao.css` e, nos três materiais com edição, `campos.js`. A Coleção Prática Pro acrescenta `mapas.css` (50 Mapas, M01 a M50) e `atividades.css` (50 Atividades, A01 a A50). Os materiais 17 e 18 acrescentam `bancada.css`, `bancada.js` e reutilizam `campos.js`. O ZIP contém apenas as fontes, suas licenças e imagens necessárias em `app/assets/`. Os HTMLs funcionam localmente sem compilação.
 
 Parâmetros aceitos pelo script
 
 - `studio`, `pro`, `insta` e `phone` preenchem os dados de identificação e contato.
+- `link` preenche o endereço escrito dos materiais 17 e 18 quando informado. A imagem do QR é selecionada separadamente.
 - `pix` preenche a mensagem de sinal e o cartaz de políticas. A chave informada pode aparecer no PDF.
 - `eco=1` ativa P&B. `print=1` abre a impressão após o carregamento. Omita este último para editar primeiro.
 - Use URLSearchParams para codificar acentos e o sinal +. Dados na URL podem ficar no histórico. Evite compartilhar um endereço com dados pessoais. Nunca inclua informações de saúde.
@@ -49,6 +62,8 @@ Exemplo fictício para teste
 `imprimiveis/kit-biosseguranca-politicas.html?studio=Est%C3%BAdio%20Exemplo&pro=Ana&insta=exemplo&phone=000000000&pix=teste%40example.org&eco=1`
 
 ## Verificação e limites
+
+As molduras do kit e a régua do guia foram medidas nos PDFs. O teste com um endereço de exemplo conferiu os quadrados e a margem do código nas duas placas. Antes do uso, valide seu endereço publicado e faça uma leitura com o celular.
 
 Verificação digital no Edge em A4, cores e P&B, com prévia de 412 px e parâmetros de teste. O disparo automático de impressão foi conferido sem acionar uma impressora. Não houve prova física. Textos longos exigem nova conferência na prévia. Sem publicação ou envio de mensagens.
 

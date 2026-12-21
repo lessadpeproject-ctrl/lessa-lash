@@ -1,12 +1,15 @@
+import {visible,openDay,gallery,handleFallback} from './catalog.js'
+handleFallback()
 import {$,esc,date,money,day,check,field,phoneField,values,toast,copyBtn,wa} from './ui-utils.js'
 import {read,key,slots,change,book} from './storage.js'
-import {siteOf,siteStyle,siteTop,findStudio,siteLink} from './site-builder.js'
+import {siteOf,siteStyle,siteTop,findStudio} from './site-builder.js'
 import {compose} from './whatsapp.js'
 import {getPublicStudioBooking,createPublicBooking} from './supabase-client.js'
 
 const slugParam=new URLSearchParams(location.search).get('estudio')||''
 let db=await read(),remoteMode=false
-if(slugParam&&!findStudio(db,slugParam)){
+const publicLink=new URLSearchParams(location.search).has("online")
+if(slugParam&&(publicLink||!findStudio(db,slugParam))){
  try{
   const remote=await getPublicStudioBooking(slugParam)
   if(remote&&remote.studio&&Array.isArray(remote.services)&&remote.services.length){
@@ -21,8 +24,8 @@ if(slugParam&&!findStudio(db,slugParam)){
   }
  }catch{/* Fallback silencioso para o modo local quando offline ou sem estúdio remoto */}
 }
-let service=db.services[0],when=day(),time='',done=false
-const days=()=>Array.from({length:14},(_,i)=>day(i))
+let category='',service=visible(db.services)[0],when=day(),time='',done=false
+const days=()=>Array.from({length:14},(_,i)=>day(i)).filter(d=>openDay(db.studio,d))
 const active=b=>b?'chosen':''
 const main=$('main')
 
@@ -34,9 +37,8 @@ function applyTheme(site){
 function render(){
  const site=siteOf(db)
  applyTheme(site)
- if(slugParam&&!remoteMode&&!findStudio(db,slugParam)){
-  const link=siteLink(db,location.href)
-  main.innerHTML=`<div class="site"><section class="panel stack s-confirm"><span class="kicker">Link não encontrado neste navegador</span><h1>Estúdio indisponível</h1><p>O endereço <b>?estudio=${esc(slugParam)}</b> não corresponde ao estúdio salvo neste navegador.</p><a class="btn primary" href="${esc(link)}">Abrir ${esc(db.studio.name)} →</a></section></div>`
+ if(slugParam&&!remoteMode&&(publicLink||!findStudio(db,slugParam))){
+  main.innerHTML=`<div class="site"><section class="panel stack s-confirm"><h1>Estúdio indisponível</h1><p>Confira sua conexão e o endereço do link com o estúdio.</p></section></div>`
   return
  }
  main.innerHTML=`<div class="site">${siteTop(db,site)}
@@ -53,10 +55,10 @@ function render(){
 
 function update(){
  const site=siteOf(db),showPrice=!!site.blocks.prices
- $('#catalog').innerHTML=db.services.map(s=>`<button type="button" class="spread ${active(s.id===service.id)}" data-service="${s.id}"><span>${esc(s.name)}<small>${s.duration} min</small></span>${showPrice?money(s.price):''}</button>`).join('')
+ $('#catalog').innerHTML=gallery(db.services,showPrice,category,service.id)
  document.querySelectorAll('[data-day]').forEach(b=>b.className=active(b.dataset.day===when))
  $('#chosenDay').textContent=date(when,{weekday:'long',day:'numeric',month:'long'})
- document.querySelectorAll('[data-day],[data-service]').forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('chosen')))
+ document.querySelectorAll('[data-day]').forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('chosen')))
  const free=slots(db,when,service)
  $('#slots').innerHTML=free.map(t=>`<button type="button" class="${active(t===time)}" aria-pressed="${t===time}" data-time="${t}">${t}</button>`).join('')||'<p>Sem horários livres. Escolha outro dia.</p>'
  $('form .primary').disabled=!time
@@ -66,7 +68,8 @@ function update(){
 main.onclick=e=>{
  const b=e.target.closest('button');if(!b||done)return
  const d=b.dataset
- if(d.service){service=db.services.find(s=>s.id===d.service);time=''}
+ if('category' in d){category=d.category; service=visible(db.services,category)[0];time=''}
+ else if(d.work){service=visible(db.services,category).find(s=>s.id===d.work);time=''}
  else if(d.day){when=d.day;time=''}
  else if(d.time)time=d.time;else return
  update()
@@ -83,7 +86,7 @@ main.onsubmit=async e=>{
    const site=siteOf(db)
    applyTheme(site)
    const msg=`Oi! Sou ${name}. Agendei ${booked.serviceName} para ${date(when)} às ${time} no ${booked.studioName}. Podemos confirmar?`
-   const retry='./?estudio='+encodeURIComponent(site.slug)
+   const retry='./?estudio='+encodeURIComponent(site.slug)+'&online=1'
    main.innerHTML=`<div class="site"><section class="panel stack s-confirm">${check}<h1>${booked.pixKey?'Aguardando sinal':'Agendamento confirmado'}</h1><p>${esc(booked.serviceName)} · ${date(when)} às ${time}${site.blocks.prices&&booked.price!=null?' · '+money(booked.price):''}</p><p>Reserva registrada no estúdio.</p>${booked.pixKey?`<div class="row"><b>Pix: ${esc(booked.pixKey)}</b>${copyBtn(booked.pixKey,'Copiar chave Pix')}</div>`:''}${wa(booked.studioPhone,msg,'Enviar confirmação por WhatsApp')||copyBtn(msg,'Copiar confirmação')}<a href="${retry}">Agendar outro horário</a></section></div>`
    scrollTo(0,0)
    return
@@ -105,8 +108,9 @@ main.onsubmit=async e=>{
 
 async function refresh(){
  if(done)return
- db=await read();service=db.services.find(s=>s.id===service.id)||db.services[0];time='';render()
+ if(remoteMode||publicLink){time='';update();return}
+ db=await read();category='';service=visible(db.services).find(s=>s.id===service.id)||visible(db.services)[0];time='';when=days().includes(when)?when:days()[0];render()
 }
-window.onstorage=e=>{if(e.key===key)refresh()}
-if(!slots(db,when,service).length)when=days().find(d=>slots(db,d,service).length)||when
+window.onstorage=e=>{if(!remoteMode&&e.key===key)refresh()}
+if(!slots(db,when,service).length)when=days().find(d=>slots(db,d,service).length)||days()[0]||when
 render()

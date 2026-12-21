@@ -267,9 +267,56 @@ body.booking .s-confirm{margin:24px clamp(16px,5vw,28px)}
  .tpl-edit{grid-template-columns:1fr}
  .switches{grid-template-columns:1fr}
  .slug span{font-size:11px;padding:0 6px 0 8px}
- nav a{font-size:10px;padding:6px 1px;gap:3px}
+ nav a{font-size:11px;padding:6px 1px;gap:3px}
  nav a .ico{width:19px;height:19px}
  .subtabs{width:100%}
  .subtabs button{flex:1;padding:8px 10px;font-size:12.5px}
  .map-actions button{flex:1}
 }
+/* Catálogo e editor do mini-site */
+.model-library summary,.model summary{cursor:pointer;font-weight:700}
+.model-library summary{padding:13px 0;border-block:1px solid var(--border);color:var(--accent-hover)}
+.model-library small{margin:12px 0}
+.model-library .row{gap:6px}
+.model-library button{font-size:12px;min-height:38px;padding:7px 10px}
+#model-editor h2{margin-top:5px;font:700 34px/1.1 var(--serif)}
+.model{border-top:1px solid var(--border);padding-block:12px}
+.model summary{display:flex;gap:12px;align-items:center}
+.model summary:after{content:'+';margin-left:auto;font-size:22px}
+.model[open] summary:after{content:'−'}
+.model summary img{width:65px;height:52px;object-fit:cover;border-radius:8px}
+.model[open] summary img{display:none}
+.model-fields{margin-block:12px;gap:12px}
+.model-main{display:grid;grid-template-columns:34% 1fr;align-items:stretch;gap:16px}
+.model-main img{width:100%;height:100%;max-height:184px;object-fit:cover;border-radius:12px}
+.model-upload{position:relative;overflow:hidden}
+.model-upload input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.model-upload:focus-within{outline:2px solid var(--accent)}
+.model-options:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.model-options button{padding:0;overflow:hidden}
+.model-options img{width:100%;aspect-ratio:1.5;object-fit:cover}
+.model-numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.model [data-model=remove]{margin-left:auto;color:var(--danger)}
+.work-list{display:grid;gap:10px}
+.site .work-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.site #catalog .work-tabs button,.site .work-tabs>span{border:1px solid var(--border);border-radius:var(--s-radius);color:var(--text-main);background:var(--bg-surface);font:600 12px Jakarta,sans-serif;flex:none;padding:9px;min-height:36px}
+.site #catalog button:before{display:none}
+.site #catalog .work-tabs button[aria-pressed=true],.site .work-tabs>span[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.site #catalog button.work-card,.site span.work-card{display:grid;grid-template-columns:34% 1fr;gap:14px;padding:0;overflow:hidden;align-items:stretch;border:1px solid var(--border);border-radius:var(--s-radius);background:var(--bg-surface);color:var(--text-main);line-height:1.4;text-align:left}
+.site #catalog button.work-card.chosen,.site span.work-card.chosen{box-shadow:inset 0 0 0 1px var(--accent);background:var(--bg-subtle);border-color:var(--accent)}
+.work-card img{height:100%;width:100%;min-height:120px;aspect-ratio:1.22;object-fit:cover;background:var(--bg-subtle)}
+.work-copy{display:grid;gap:5px;align-content:center;padding:14px 12px 14px 0}
+.work-copy em{color:var(--accent-ink);font:700 11px Jakarta,sans-serif;text-transform:uppercase;letter-spacing:.1em}
+.work-copy strong{font-size:16px;letter-spacing:-.035em}
+.work-copy b{font-size:13px}
+.work-copy small{line-height:1.5}
+#siteForm .sticky-actions{position:sticky;bottom:12px;background:var(--bg-surface);padding:8px;border:1px solid var(--border);border-radius:16px;z-index:2}
+@media(max-width:900px){#siteForm .sticky-actions{bottom:82px}.model-main{grid-template-columns:30% 1fr;gap:10px}.model-numbers label{font-size:11px}.model-fields .row{gap:6px}.model-fields .row button,.model-upload{font-size:12px;padding-inline:9px}.model-main .stack{gap:6px}.model-numbers input{padding:7px}.work-card img{min-height:130px}}
+
+body:has(#builder){background:#f5f5f6}
+#builder .s-rules,body.booking .site .s-rules,.linkcard .qrbox{border:none;background:transparent;border-radius:0}
+#builder .s-rules,body.booking .site .s-rules{padding:15px 0;border-block:1px solid var(--border)}
+.site p,.site li{text-wrap:pretty}
+.site input::placeholder{color:var(--text-muted);opacity:1}
+.site .s-id small{font-weight:600;font-size:13px}
+@media(max-width:900px){.seg{position:sticky;top:6px;z-index:5}.model{scroll-margin-top:70px}.desk h2{text-wrap:balance}.desk .banner span,.desk .slug span,.model-numbers label{font-size:12px}}

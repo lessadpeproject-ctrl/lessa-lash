@@ -1,0 +1,83 @@
+/* Lessa Lash · atendimento e recepção */
+nav .help{font-size:12px;flex-basis:100%;text-align:center}#notice{font-weight:700;color:var(--rose)}
+[contenteditable]{cursor:text;overflow-wrap:anywhere;unicode-bidi:isolate;min-width:5mm;display:inline-block;vertical-align:bottom}
+[contenteditable]:focus{outline:1px solid var(--clay);background:var(--soft)}
+@media screen{[contenteditable]{box-shadow:0 1px 0 var(--rule)}}
+.hint{font-size:9.6pt;color:var(--muted)}
+.book article{gap:3mm;padding:6mm 0 4mm}
+.book .intro h1{font-size:33pt}
+.book .intro p{font-size:10pt;margin-top:1.5mm}
+.model{border-top:.25mm solid var(--gold);padding-top:3mm}
+.modeltop{display:flex;justify-content:space-between;align-items:center;gap:2mm}
+.modeltop h2{font-size:24pt}
+.modeltop label,.returns label{display:flex;align-items:center;gap:1.5mm;font-size:9pt}
+.mark{appearance:none;background:white;border:.3mm solid var(--ink);width:4mm;height:4mm;border-radius:0;margin:0;cursor:pointer}
+.mark:checked{background:var(--ink);box-shadow:inset 0 0 0 .65mm white}
+.look{display:grid;grid-template-columns:79mm 1fr;gap:6mm;align-items:center;margin:3mm 0}
+.look figure{background:var(--soft);height:42mm;display:grid;place-items:center}
+.look svg{width:74mm;stroke-width:1}
+.look p{font-size:10.3pt;color:var(--muted);line-height:1.5}
+.look small{margin-bottom:1.5mm}
+.rates{display:grid;grid-template-columns:1fr .95fr 1.17fr;gap:5mm}
+.rates>div,.write{display:flex;align-items:baseline;gap:1.5mm;font-size:9.3pt}
+.rates>div{flex-wrap:wrap;row-gap:0}
+.rates b{width:100%;font-size:9pt}
+.rates span,.write span,.field{flex:1;min-height:6mm;line-height:1.4;border-bottom:.2mm solid var(--rule)}
+.write{margin-top:2.4mm}
+.book .end{padding-top:2mm;border-top:.2mm solid var(--gold)}
+.book .end .write{margin-top:0}
+.book footer span{font-size:8.7pt}
+.footertext{flex:1;display:flex;align-items:baseline;gap:1mm}.footertext span{flex:1;max-width:none!important;border-bottom:.2mm solid var(--rule);min-height:5mm}
+.book footer span:last-child{max-width:none}
+.cuts{padding:0;display:grid;grid-template-rows:138.5mm 137.5mm;height:276mm}
+.cuts:before,.quarters:after{content:"";position:absolute;top:138.5mm;left:0;width:100%;border-top:.25mm dashed var(--muted)}
+.quarters{grid-template-columns:95mm 95mm}
+.quarters:after{top:0;left:95mm;width:0;height:276mm;border-top:0;border-left:.25mm dashed var(--muted)}
+.board{padding:9mm 8mm;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.board header{height:auto;padding-bottom:3.5mm;gap:3mm}
+.board header strong{font-size:19pt;max-width:62%}
+.board header small{font-size:8pt}
+.boardbody{display:grid;grid-template-columns:1fr 66mm;gap:7mm;align-items:center}
+.boardbody h1{font-size:30pt;line-height:.99;letter-spacing:-.04em;margin:3mm 0}
+.boardbody p{font-size:10pt;color:var(--muted);max-width:86mm}
+.qr{width:60mm;height:60mm;position:relative;display:grid;place-items:center;margin:auto;background:white}
+.qr .frame{overflow:visible}.qr svg{width:60mm;height:60mm;position:absolute;inset:0;stroke:none}
+.qr div{text-align:center;font-size:9pt;line-height:1.7;color:var(--muted)}
+.qr b{display:block;font:600 18pt var(--serif);color:var(--rose)}
+.qr.ready div{display:none}
+.contact{font-size:9pt;display:grid;grid-template-columns:1fr 1fr;gap:2mm 6mm;border-top:.25mm solid var(--gold);padding-top:3mm}
+.contact>div{display:flex;align-items:baseline;gap:2mm;min-width:0}
+.contact b,.write b{color:var(--rose);font-size:9pt}
+.contact .wide{grid-column:1/-1}
+.contact span{flex:1;min-width:12mm;min-height:5mm;border-bottom:.2mm solid var(--rule);line-height:1.4}
+.ticket{display:flex;flex-direction:column;justify-content:space-between;padding:8mm 7mm;min-width:0}
+.ticket .signature{font:700 16pt/1.04 var(--serif);border-bottom:.25mm solid var(--gold);padding-bottom:3mm;letter-spacing:-.02em}
+.ticket h2{font-size:23pt;line-height:1.02}
+.ticket .write{font-size:9.5pt}
+.ticket .contact{display:flex;flex-direction:column;gap:1.9mm;font-size:8.7pt}
+.ticket .contact b{font-size:8.5pt}
+.ticket .contact .wide{order:-1}
+.returns{display:flex;gap:3mm;align-items:center;margin:2.5mm 0}
+.returns label{font-size:8.6pt}
+.ticket p{font-size:9pt;color:var(--muted)}
+.cuts .signature span{max-width:100%}
+
+.boardbody .kicker{font-size:8pt}
+.toolsline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.toolsline label{font-size:13px}
+#pick{font:inherit;width:196px;height:auto}
+#clearQR{min-height:34px;font-size:12px}
+@media screen{.cuts:has(.crowded),.book:has(.crowded){outline:2px solid var(--rose)}}
+.welcome h1{font-size:40pt;line-height:1}
+.welcome .hero{background:var(--soft);padding:7mm 6mm;display:grid;grid-template-columns:1fr 60mm;align-items:center;gap:4mm}
+.welcome .hero svg{width:60mm}
+.welcome .hero p{margin-top:3mm;font-size:10.5pt}
+.welcome .step{border-top:.22mm solid var(--gold);padding-top:4mm;display:grid;grid-template-columns:17mm 1fr;gap:2mm}
+.welcome .step i{font:600 23pt/1 var(--serif);color:var(--rose)}
+.welcome .step h2{font-size:22pt;margin-bottom:2mm}
+.welcome .step p{line-height:1.52}
+.welcome a{color:var(--rose);text-underline-offset:3px;font-weight:700}
+.welcome .cta{display:inline-block;margin-top:2mm}
+.welcome .calibration{display:grid;grid-template-columns:1fr 62mm;gap:3mm;align-items:center}
+.welcome .calibration svg{width:50mm;margin:auto}
+.welcome footer{font-size:9pt}

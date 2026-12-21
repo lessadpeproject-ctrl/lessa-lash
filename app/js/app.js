@@ -1,3 +1,4 @@
+import {checkCatalog,enrich} from './catalog.js'
 import {$,logo,esc,money,day,date,modal,field,phoneField,select,values,icon,toast,wa,copyBtn,loadArt} from './ui-utils.js'
 import {key,read,change,radar,book,finish,minutes,clock} from './storage.js'
 import {seed} from './seed-data.js'
@@ -64,13 +65,13 @@ const price=(v,name='price',title='Preço (R$)')=>field(title,name,v,'number','m
 const addBtn='<button data-do="newEvent" class="primary">＋ Novo agendamento</button>'
 const zero='<button data-do="reset">Zerar e começar meu estúdio</button>'
 const stats=list=>`<div class="three stats">${list.map(([k,v],i)=>`<div class="panel${i===(tab()===3?2:1)?' highlight':''}"><div class="row spread">${k}${icon((tab()===3?[6,7,3]:[1,3,2])[i])}</div><strong>${v}</strong></div>`).join('')}</div>`
-const ctx={get db(){return db},render,save,stats,price,find}
+const ctx={get account(){return authState},get db(){return db},render,save,stats,price,find}
 function render(){
  const {studio:s,demo}=db
  const authBtnLabel=authState.user
   ?(authState.activePlan?`${planLabel(authState.activePlan)} ativo`:'Minha conta')
   :'Entrar com minha compra'
- main.innerHTML=`<aside><a href="../">${logo}</a><nav>${tabs.map((t,i)=>`<a href="#${t.toLowerCase()}" class="${tab()===i?'selected':''}">${icon(tabIcons[i])}${t}</a>`).join('')}</nav><small>${authState.activePlan?`${planLabel(authState.activePlan)} · ${esc(authState.user?.email||'')}`:isSupabaseConfigured()?'Modo demonstração · Nuvem pronta':'Prévia local'}<br>Use apenas dados fictícios na prévia.</small></aside>
+ main.innerHTML=`<aside><a href="../">${logo}</a><nav>${tabs.map((t,i)=>`<a href="#${t.toLowerCase()}" class="${tab()===i?'selected':''}">${icon(tabIcons[i])}${i===4?'Meu Site':t}</a>`).join('')}</nav><small>${authState.activePlan?`${planLabel(authState.activePlan)} · ${esc(authState.user?.email||'')}`:isSupabaseConfigured()?'Modo demonstração · Nuvem pronta':'Prévia local'}<br>Use apenas dados fictícios na prévia.</small></aside>
  <div class="desk stack"><header class="row spread"><div class="row"><span class="avatar">${esc(s.pro[0]||s.name[0])}</span><b>${esc(s.name)}</b></div><div class="row"><button type="button" data-do="purchaseAccess" class="auth-btn${authState.activePlan?' active':''}">${esc(authBtnLabel)}</button><button data-do="config" aria-label="Configurações">${icon(5)}</button></div></header>
  ${demo?`<div class="banner row spread"><span>${authState.activePlan?`${planLabel(authState.activePlan)} liberado · Dados de demonstração ainda ativos`:'Modo demonstração aberto sem login · Use dados fictícios'}</span><button data-do="config">Configurar estúdio</button></div>`:'<small>Prévia neste navegador · Use apenas dados fictícios</small>'}
  ${[today,agenda,clientView,cashView,siteView,library][tab()](ctx)}</div>`
@@ -130,7 +131,7 @@ function newEvent(){
  $('form',el).onchange=update;update()
 }
 function serviceRow(s={id:crypto.randomUUID(),duration:90,price:0,interval:20}){
- return `<fieldset data-service="${s.id}" class="two">${field('Serviço','service',s.name,'text','required')}${field('Duração (min)','duration',s.duration,'number','min="1" max="1440" required')}${price(s.price)}${select('Retorno (dias)','interval',[15,20,25],s.interval)}<button type="button" data-do="removeService">Remover serviço</button></fieldset>`
+ return `<fieldset data-service="${s.id}" class="two">${field('Serviço','service',s.name,'text','required')}${field('Duração (min)','duration',s.duration,'number','min="1" max="1440" required')}${price(s.price)}${field('Retorno (dias)','interval',s.interval,'number','min="1" max="180" required')}<button type="button" data-do="removeService">Remover serviço</button></fieldset>`
 }
 function config(){
  const s=db.studio
@@ -164,7 +165,7 @@ const actions={
  complete:id=>modal('Concluir atendimento',`<form class="stack" data-form="finish" data-id="${id}">${price(db.events.find(e=>e.id===id).service.price,'amount','Valor recebido (R$)')}<button class="primary">Lançar no caixa</button></form>`),
  addService:()=>$('#services').insertAdjacentHTML('beforeend',serviceRow()),
  removeService:(_,b)=>{if($('#services').children.length>1)b.closest('fieldset').remove();else toast('Mantenha um serviço.',true)},
- reset:()=>reset(false),restore:()=>reset(true),replace:id=>{focus=day();windowDays=0;todaySub='resumo';return save(d=>Object.assign(d,seed(!!+id)))},
+ reset:()=>reset(false),restore:()=>reset(true),replace:id=>{focus=day();windowDays=0;todaySub='resumo';return save(d=>Object.assign(d,seed(!!+id),{site:null,publication:null}))},
  ...clientActions(ctx),...cashActions(ctx),...waActions(ctx),...siteActions(ctx),...materialActions(ctx)
 }
 const forms={
@@ -177,12 +178,13 @@ const forms={
  finish:(v,f)=>save(d=>finish(d,f.dataset.id,+v.amount),'Recebimento lançado'),
  settings:v=>save(d=>{
  if(v.start>=v.end||!v.name.trim())throw Error('Confira o nome e o expediente.')
- for(const k in d.studio)d.studio[k]=v[k].trim()
+ for(const k in d.studio)if(typeof v[k]==="string")d.studio[k]=v[k].trim()
  d.services=[...document.querySelectorAll('[data-service]')].map(el=>{
  let vals=[...el.querySelectorAll('input,select')].map(i=>i.value)
  if(!vals[0].trim())throw Error('Preencha o nome do serviço.')
- return {id:el.dataset.service,name:vals[0],duration:+vals[1],price:+vals[2],interval:+vals[3]}
+ return enrich({...d.services.find(x=>x.id===el.dataset.service),id:el.dataset.service,name:vals[0],duration:+vals[1],price:+vals[2],interval:+vals[3]})
  })
+ checkCatalog(d)
  })
 }
 document.addEventListener('click',async e=>{

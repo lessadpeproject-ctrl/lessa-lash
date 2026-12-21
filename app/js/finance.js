@@ -7,6 +7,7 @@ export function estimate([g,n,f,q,p,r,t,h,price]){
  return [['Custo por atendimento',cost],['Lucro atual',price-cost],['Preço sugerido',cost+t*h/60]].map(([k,v])=>`<div>${k}<h3>${money(v)}</h3></div>`).join('')
 }
 export function cashView({db,stats}){
+ items[6][1]=db.services[0].duration;items[8][1]=db.services[0].price
  const rows=db.ledger.filter(l=>l.date.startsWith(month)).sort((a,b)=>b.date.localeCompare(a.date))
  const sum=(m,sgn)=>db.ledger.filter(l=>l.date.startsWith(m)&&l.amount*sgn>0).reduce((a,b)=>a+Math.abs(b.amount),0)
  const inc=sum(month,1),out=sum(month,-1)
@@ -19,11 +20,11 @@ export function cashView({db,stats}){
  <section class="panel stack"><h2>Estoque e validade</h2><small>Alertas de rotina. Respeite primeiro a validade e as condições do fabricante.</small>${db.stock.map((v,i)=>{
  let n=age(v.opened)
  return `<button data-id="${i}" data-do="stock" class="row spread"><span>${esc(v.name)} · ${v.qty} un. ${v.qty<=v.min?'· Repor':''}</span>${v.glue?`<span class="${n>=30?'error':n>=25?'warn':''}">${n} dias ${n>=30?'· Trocar cola':n>=25?'· Atenção':''}</span><progress max="30" value="${n}"></progress>`:'Editar'}</button>`}).join('')}<button data-do="stock">＋ Insumo</button></section></div>
- <form id="cost" class="panel stack"><h2>Precificação Lash</h2><p>Simule com seus custos por sessão.</p><div class="two">${items.map(([k,v],i)=>field(k,'v'+i,v,'number',`required min="${[1,3].includes(i)?1:0}" step=".01"`)).join('')}</div><div id="suggest" class="stack banner">${estimate(items.map(t=>t[1]))}</div><small>Estimativa antes de taxas e impostos não incluídos nos custos.</small></form></div>`
+ <form id="cost" class="panel stack"><h2>Precificação Lash</h2><p>Simule com seus custos por sessão.</p>${select("Trabalho","costService",db.services.map(s=>[s.id,s.name]))}<div class="two">${items.map(([k,v],i)=>field(k,'v'+i,v,'number',`required min="${[1,3].includes(i)?1:0}" step=".01"`)).join('')}</div><div id="suggest" class="stack banner">${estimate(items.map(t=>t[1]))}</div><small>Estimativa antes de taxas e impostos não incluídos nos custos.</small></form></div>`
 }
 export function cashActions(ctx){
- document.addEventListener('change',e=>{if(e.target.id==='month'&&e.target.value){month=e.target.value;ctx.render()}})
- document.addEventListener('input',e=>{if(e.target.closest('#cost'))pop($('#suggest'),$('#cost').checkValidity()?estimate(Object.values(values($('#cost'))).map(Number)):'Complete os campos.')})
+ document.addEventListener('change',e=>{if(e.target.name==='costService'){const s=ctx.db.services.find(s=>s.id===e.target.value);$('#cost [name=v6]').value=s.duration;$('#cost [name=v8]').value=s.price; e.target.dispatchEvent(new Event('input',{bubbles:true}))}if(e.target.id==='month'&&e.target.value){month=e.target.value;ctx.render()}})
+ document.addEventListener('input',e=>{if(e.target.closest('#cost'))pop($('#suggest'),$('#cost').checkValidity()?estimate(items.map((_,i)=>+$('#cost').elements['v'+i].value)):'Complete os campos.')})
  return {
  addMoney:()=>modal('Novo lançamento',`<form data-form="money" class="stack">${select('Tipo','kind',['Entrada','Despesa'])}${field('Descrição','name','','text','required')}${field('Valor (R$)','amount','','number','min=".01" step=".01" required')}${field('Data','date',day(),'date','required')}<button class="primary">Registrar</button></form>`),
  money:v=>ctx.save(d=>{month=v.date.slice(0,7);d.ledger.push({...v,amount:+v.amount*(v.kind==='Entrada'?1:-1)})}),

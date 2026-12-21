@@ -1,4 +1,4 @@
-const cacheName='lash-local-v8'
+const cacheName='lash-local-v9'
 const vendor=[
  './vendor/gsap.min.js','./vendor/ScrollTrigger.min.js','./vendor/Flip.min.js',
  './vendor/lenis.min.js','./vendor/lenis.css',
@@ -13,9 +13,10 @@ const editorial=[
 const shell=[
  './','./app/','./agendar/','./obrigado/','./termos/','./privacidade/','./reembolso/','./manifest.webmanifest',
  ...['tokens','landing','app','print','legal'].map(n=>'./css/'+n+'.css'),
- ...['app','booking','brand-config','clients','eye-map','finance','landing','landing-data','legal-page','materials','qr','sales-tracking','seed-data','signature-pad','site-builder','storage','supabase-client','ui-utils','whatsapp'].map(n=>'./js/'+n+'.js'),
+ ...['app','booking','catalog','model-editor','brand-config','clients','eye-map','finance','landing','landing-data','legal-page','materials','qr','sales-tracking','seed-data','signature-pad','site-builder','storage','supabase-client','ui-utils','whatsapp'].map(n=>'./js/'+n+'.js'),
  ...vendor,
  ...editorial,
+ ...["meu-site-modelos","agendar-vitrine","hoje-whatsapp","agenda","mapa-olhar","caixa-fichas"].map(n=>'./assets/screens/screen-'+n+'.webp'),
  './assets/icons/mark.svg','./assets/icons/192.png','./assets/icons/512.png',
  './assets/fonts/cormorant-garamond.woff2','./assets/fonts/plus-jakarta-sans.woff2'
 ]
@@ -28,7 +29,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
 })()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  const keys=await caches.keys()
- await Promise.all(keys.filter(k=>k!==cacheName).map(k=>caches.delete(k)))
+ await Promise.all(keys.filter(k=>k.startsWith('lash-local-')&&k!==cacheName).map(k=>caches.delete(k)))
  await self.clients.claim()
 })()))
 self.addEventListener('fetch',e=>{

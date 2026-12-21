@@ -11,7 +11,7 @@ import {
 import {
   LOOKBOOK_EFFECTS,
   MINI_SITE_THEMES,
-  APP_MODULES,
+  TOUR,
   FALLBACK_CATALOG,
   WA_SIM_INITIAL,
   transitionWaSimulation,
@@ -35,7 +35,7 @@ const plans = B.planMode === 'dual'
         checkoutUrl: B.checkoutUrlEssential,
         pro: false,
         items: [
-          '16 materiais imprimíveis em A4 (104 páginas)',
+          '18 materiais imprimíveis em A4 (110 páginas)',
           '50 mapas (M01 a M50) por formato de olho, efeitos e sobrancelhas',
           '50 atividades de desenho, pinça, fans e moldes 1:1 (A01 a A50)',
           'Fichas de anamnese, biossegurança, retenção, cardápio e guias'
@@ -49,7 +49,7 @@ const plans = B.planMode === 'dual'
         checkoutUrl: B.checkoutUrlPro,
         pro: true,
         items: [
-          'Tudo do Plano Essencial (16 materiais A4 · 104 páginas · 1:1)',
+          'Tudo do Plano Essencial (18 materiais A4 · 110 páginas · 1:1)',
           'Web App vitalício com Agenda, Radar de Manutenção e Caixa',
           'Mapa do Olhar com Consultor de Visagismo e cartão PNG',
           'Central WhatsApp com 8 modelos editáveis e fila do dia',
@@ -66,7 +66,7 @@ const plans = B.planMode === 'dual'
         checkoutUrl: B.checkoutUrlPro,
         pro: true,
         items: [
-          '16 materiais imprimíveis em A4 (104 páginas · 50 mapas + 50 atividades 1:1)',
+          '18 materiais imprimíveis em A4 (110 páginas · 50 mapas + 50 atividades 1:1)',
           'Web App completo com Agenda, Mapa do Olhar, WhatsApp, Mini-Site e Caixa'
         ]
       }
@@ -94,7 +94,7 @@ function browDiagram(points) {
 function renderShell() {
   const faq = FAQ_ITEMS(B.guaranteeDays)
   $('#lpRoot').innerHTML = `
-    <div class="lp-announce">16 materiais A4 (104 pág.) · 50 mapas · 50 atividades 1:1 · App vitalício</div>
+    <div class="lp-announce">18 materiais A4 (110 pág.) · 50 mapas · 50 atividades 1:1 · App vitalício</div>
 
     <header class="lp-header">
       <div class="lp-header-inner">
@@ -103,7 +103,7 @@ function renderShell() {
           <a href="#temas"><span>02</span>Temas</a>
           <a href="#materiais"><span>03</span>Materiais</a>
           <a href="#agenda"><span>04</span>Agenda</a>
-          <a href="#oferta"><span>05</span>Planos</a>
+          <a href="#tour"><span>05</span>Tour</a>
         </nav>
         <a class="lp-brand" href="#top">${brand}</a>
         <div class="lp-head-actions">
@@ -118,14 +118,14 @@ function renderShell() {
         <div class="lp-hero-copy">
           <div class="lp-hero-main">
             <h1 class="lp-reveal">A precisão técnica <span>do seu estúdio.</span></h1>
-            <p class="lp-hero-lead lp-reveal">Mapa do Olhar com visagismo, agenda que confirma pelo WhatsApp, mini-site com link próprio e 16 materiais imprimíveis em A4 em escala real 1:1.</p>
+            <p class="lp-hero-lead lp-reveal">Mapa do Olhar com visagismo, agenda que confirma pelo WhatsApp, mini-site com link próprio e 18 materiais imprimíveis em A4 em escala real 1:1.</p>
             <div class="lp-hero-cta lp-reveal">
               <a class="lp-btn champagne" href="#oferta">Ver planos vitalícios</a>
               <a class="lp-text-link" href="./app/">Explorar prévia do app ↗</a>
             </div>
           </div>
           <div class="lp-hero-specs lp-reveal">
-            <div><strong>16 arquivos A4</strong><span>104 páginas · moldes 1:1</span></div>
+            <div><strong>18 arquivos A4</strong><span>110 páginas · moldes 1:1</span></div>
             <div><strong>50 + 50</strong><span>Mapas e atividades práticas</span></div>
             <div><strong>Pagamento único</strong><span>Android, iPhone e PC</span></div>
           </div>
@@ -257,20 +257,20 @@ function renderShell() {
     <section id="materiais" class="lp-band lp-stone-band">
       <div class="lp-wrap">
         <div class="lp-section-head">
-          <h2>Folheie os 16 materiais A4 antes de imprimir.</h2>
-          <p>104 páginas prontas para impressão em papel A4 (escala 100%), somando 50 mapas (M01 a M50) e 50 atividades de desenho, pinça e moldes 1:1 (A01 a A50). Arraste para o lado ou clique para ampliar.</p>
+          <h2>Folheie os 18 materiais A4 antes de imprimir.</h2>
+          <p>110 páginas prontas para impressão em papel A4 (escala 100%), somando 50 mapas (M01 a M50) e 50 atividades de desenho, pinça e moldes 1:1 (A01 a A50). Arraste para o lado ou clique para ampliar.</p>
         </div>
 
         <div class="lp-kit-toolbar">
           <div class="lp-kit-filters" id="kitFilters" role="tablist" aria-label="Filtrar materiais por categoria"></div>
           <div class="lp-embla-controls">
             <button type="button" class="lp-nav-arrow" id="kitPrev" aria-label="Material anterior">←</button>
-            <span class="lp-embla-count" id="kitCount">01 / 16</span>
+            <span class="lp-embla-count" id="kitCount">01 / 18</span>
             <button type="button" class="lp-nav-arrow" id="kitNext" aria-label="Próximo material">→</button>
           </div>
         </div>
 
-        <div class="lp-embla" id="kitEmbla" aria-roledescription="carrossel" aria-label="Vitrine dos 16 materiais A4">
+        <div class="lp-embla" id="kitEmbla" aria-roledescription="carrossel" aria-label="Vitrine dos 18 materiais A4">
           <div class="lp-embla-track" id="kitTrack"></div>
         </div>
         <div class="lp-embla-progress" aria-hidden="true"><i id="kitBar"></i></div>
@@ -309,16 +309,16 @@ function renderShell() {
           </div>
         </div>
 
-        <div class="lp-modules">
-          <h3 style="font:600 22px/1.2 Jakarta,sans-serif;letter-spacing:-0.03em;color:#141211;">Seis abas integradas no aplicativo</h3>
-          <div class="lp-modules-grid">
-            ${APP_MODULES.map(([num, title, hash, desc]) => `
-              <a class="lp-module-link" href="./app/#${hash}">
-                <span class="lp-module-num">${num}</span>
-                <h3>${esc(title)} <span aria-hidden="true">↗</span></h3>
-                <p>${esc(desc)}</p>
-              </a>
-            `).join('')}
+      </div>
+    </section>
+
+    <section id="tour" class="lp-band">
+      <div class="lp-wrap">
+        <div class="lp-section-head"><h2>Como funciona por dentro</h2><p>Telas reais do sistema com dados de demonstração. Escolha uma etapa e toque na imagem para ver os detalhes.</p></div>
+        <div class="tour-layout">
+          <div id="tour-stage" aria-live="polite"></div>
+          <div class="tour-steps" aria-label="Etapas da demonstração">
+            ${TOUR.map(([file,title],i)=>`<button type="button" data-step="${i}"><span>0${i+1}</span><img src="./assets/screens/screen-${file}.webp" width="70" height="48" alt=""><strong>${esc(title)}</strong></button>`).join('')}
           </div>
         </div>
       </div>
@@ -536,7 +536,7 @@ function renderMiniSite() {
       <div class="lp-ms-services">
         ${demoServices.map(([name, dur, price], i) => `
           <button type="button" class="lp-ms-service ${i === msServiceIdx ? 'is-picked' : ''}" data-ms-sv="${i}">
-            <span>${esc(name)} <small>· ${dur}</small></span>
+            <img src="${editorialUrl(["mapping-wispy-brasileiro.webp","mapping-gatinho.webp","mapping-natural.webp"][i])}" alt=""><span>${esc(name)} <small>· ${dur}</small></span>
             <span>${price}</span>
           </button>
         `).join('')}
@@ -905,6 +905,23 @@ initSalesTracking(B, {
   }
 })
 renderShell()
+function showStep(index){
+  const [file,title,detail,path]=TOUR[index]
+  const src='./assets/screens/screen-'+file+'.webp'
+  const stage=$('#tour-stage')
+  stage.innerHTML=`<button type="button" class="tour-zoom" aria-label="Ampliar tela · ${esc(title)}"><img src="${src}" alt="${esc(title)}"><span>Ampliar ↗</span></button>
+    <div class="tour-caption"><h3>0${index+1} / ${esc(title)}</h3><p>${esc(detail)}</p><a href="./${path}">Testar na demonstração ↗</a></div>`
+  document.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.step)===index))
+  $('.tour-zoom').onclick=()=>{
+    const dialog=modal(title,`<div class="tour-full" data-lenis-prevent><img src="${src}" alt="${esc(title)}"></div><p>${esc(detail)}</p>`)
+    dialog.querySelector('img').onclick=e=>e.target.classList.toggle('natural')
+  }
+}
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{
+  showStep(Number(b.dataset.step))
+  if(innerWidth<=850)$('#tour-stage').scrollIntoView({block:'center'})
+})
+showStep(0)
 selectLook(LOOKBOOK_EFFECTS[0].id, false)
 selectEyeShape(shapes[0])
 renderMiniSite()

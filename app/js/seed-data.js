@@ -1,7 +1,10 @@
+import {normalize,models} from './catalog.js'
 import {day} from './ui-utils.js'
 import {styles,presets} from './eye-map.js'
 export function seed(demo=true){
  const services=[['Volume brasileiro',120,160,20],['Manutenção',75,95,15],['Fio a fio',90,130,25]].map(([name,duration,price,interval],id)=>({id:String(id),name,duration,price,interval}))
+ services[0].featured=true
+ if(demo)services.push({...models[15],id:'3'})
  const studio={name:demo?'Studio Aurora':'Meu estúdio',pro:demo?'Helena':'',phone:demo?'11000000000':'',insta:demo?'@aurora.exemplo':'',address:demo?'Jardins · São Paulo':'',pix:'',start:'08:00',end:'19:00'}
  const clients=[],events=[],ledger=[],stock=[]
  if(demo){
@@ -17,5 +20,5 @@ export function seed(demo=true){
  ledger.push({date:day(),name:'Reposição de fios',amount:-42})
  ;['Cola','Primer','Removedor','Fios','Pads','Microbrush'].forEach((name,i)=>stock.push({name,opened:day(-26+i),qty:[2,1,2,7,24,18][i],min:1,glue:i===0}))
  }
- return {demo,studio,services,clients,events,ledger,stock,customPresets:[],waTemplates:{},waLog:[],waSettings:{webhook:''}}
+ return normalize({demo,studio,services,clients,events,ledger,stock,customPresets:[],waTemplates:{},waLog:[],waSettings:{webhook:''}})
 }

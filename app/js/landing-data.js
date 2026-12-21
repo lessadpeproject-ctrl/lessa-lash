@@ -186,7 +186,7 @@ export const APP_MODULES = [
   ['03', 'Mapa do Olhar', 'clientes', 'Consultor de visagismo, 9 presets brasileiros, cartão PNG e ficha de sobrancelha.'],
   ['04', 'Caixa & Cola', 'caixa', 'Entradas, despesas, cálculo real por sessão e alerta de validade da cola aberta.'],
   ['05', 'Meu Mini-Site', 'site', 'Link próprio para a bio, 5 estilos prontos, galeria, regras e QR Code imprimível.'],
-  ['06', 'Biblioteca A4', 'fichas', '16 materiais em escala real (104 páginas) já preenchidos com os dados do seu estúdio.']
+  ['06', 'Biblioteca A4', 'fichas', '18 materiais em escala real (110 páginas) já preenchidos com os dados do seu estúdio.']
 ]
 
 export const FALLBACK_CATALOG = [
@@ -240,7 +240,46 @@ export const FAQ_ITEMS = (guaranteeDays = 7) => [
   ['Funciona em Android, iPhone e computador?', 'Sim. O acesso acontece direto pelo navegador, sem precisar baixar aplicativo de loja. Você também pode salvar na tela inicial como atalho.'],
   ['Como funciona a confirmação no WhatsApp?', 'No modo incluso do app, a Central WhatsApp monta sua fila do dia com 8 modelos editáveis e abre cada conversa pronta em 1 clique. O projeto também já está preparado para confirmação automática via API oficial da Meta.'],
   ['Posso personalizar o meu link de agendamento?', 'Sim. Na aba Site você define o endereço do estúdio, escolhe entre os 5 temas prontos, adiciona fotos, regras e baixa o QR Code pronto para a bancada.'],
-  ['Como imprimo os 16 materiais em escala real 1:1?', 'Abra qualquer material na aba Fichas e clique em Imprimir A4 / Salvar PDF usando papel A4 e escala 100%, mantendo as medidas reais em milímetros.'],
+  ['Como imprimo os 18 materiais em escala real 1:1?', 'Abra qualquer material na aba Fichas e clique em Imprimir A4 / Salvar PDF usando papel A4 e escala 100%, mantendo as medidas reais em milímetros.'],
   ['Tem mensalidade?', 'Não. A proposta é pagamento único com acesso vitalício aos itens do plano escolhido. Nesta prévia, nenhuma cobrança é processada.'],
   ['Como funciona a garantia?', `A oferta prevê ${guaranteeDays} dias após a compra para solicitar reembolso integral.`]
+]
+
+export const TOUR=[
+  [
+    "meu-site-modelos",
+    "Monte sua página",
+    "Escolha um modelo pronto ou crie o seu. Coloque suas fotos e seus preços, defina o tempo de cada serviço e confira a prévia antes de salvar.",
+    "app/#site"
+  ],
+  [
+    "agendar-vitrine",
+    "Veja como sua cliente agenda pelo link",
+    "Ela filtra os trabalhos, compara fotos e escolhe um horário livre. Você decide se os preços aparecem e em quais dias atende.",
+    "agendar/#reservar"
+  ],
+  [
+    "hoje-whatsapp",
+    "Organize as confirmações",
+    "Na aba Hoje, consulte os retornos de manutenção e veja quem atende amanhã. Abra a mensagem no WhatsApp ou copie o texto para enviar.",
+    "app/#hoje"
+  ],
+  [
+    "agenda",
+    "Confira a agenda",
+    "Alterne entre dia e semana. Confira os horários de início e fim, registre uma falta ou conclua o atendimento com o valor recebido.",
+    "app/#agenda"
+  ],
+  [
+    "mapa-olhar",
+    "Registre o desenho do olhar",
+    "Na ficha da cliente, abra a anamnese, consulte uma sugestão de visagismo e ajuste os milímetros em cada zona do mapa.",
+    "app/#clientes"
+  ],
+  [
+    "caixa-fichas",
+    "Acompanhe o caixa e o estoque",
+    "Veja as entradas e despesas do mês, confira há quantos dias a cola foi aberta e simule o custo de cada trabalho.",
+    "app/#caixa"
+  ]
 ]

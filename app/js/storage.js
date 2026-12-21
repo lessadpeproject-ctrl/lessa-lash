@@ -1,9 +1,10 @@
+import {normalize,openDay} from './catalog.js'
 import {seed} from './seed-data.js'
 import {day,age} from './ui-utils.js'
 export const key='lash.studio.v1'
 export async function read(){
  const raw=localStorage.getItem(key)
- if(raw)return JSON.parse(raw)
+ if(raw)return normalize(JSON.parse(raw))
  const db=seed();localStorage.setItem(key,JSON.stringify(db));return db
 }
 // Serialized read-modify-write. Reject stale forms from other tabs.
@@ -24,6 +25,7 @@ export function conflict(db,date,time,duration){
  return db.events.find(e=>e.date===date&&e.status!=='Faltou'&&minutes(e.time)<start+duration&&start<minutes(e.time)+e.service.duration)
 }
 export function slots(db,date,service){
+ if(!openDay(db.studio,date)||service?.visibleOnSite===false||!service)return []
  let list=[]
  for(let m=minutes(db.studio.start);m+service.duration<=minutes(db.studio.end);m+=30){
  let t=clock(m)
@@ -43,7 +45,7 @@ export function book(db,{client,name,phone,service,date,time},external=false){
  client=db.clients.find(c=>c.phone===phone)?.id
  if(!client){client=crypto.randomUUID();db.clients.push({id:client,name:name.trim(),phone,maps:[]})}
  }
- db.events.push({id:crypto.randomUUID(),client,service:{...s},date,time,created:day(),status:external&&db.studio.pix?'Aguardando Sinal':'Confirmado'})
+ db.events.push({id:crypto.randomUUID(),client,service:{id:s.id,name:s.name,duration:s.duration,price:s.price,interval:s.interval},date,time,created:day(),status:external&&db.studio.pix?'Aguardando Sinal':'Confirmado'})
 }
 export function finish(db,id,amount){
  const e=db.events.find(a=>a.id===id)
