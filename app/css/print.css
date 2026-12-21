@@ -1,0 +1,12 @@
+#paper{display:none}
+.intake img{display:block;width:min(100%,350px)}
+.intake+button{margin-top:22px;width:100%}
+@media print{
+ @page{size:A4;margin:15mm}
+ body:has(#paper .intake){background:white;color:black;font:11pt/1.35 sans-serif}
+ body:has(#paper .intake)>:not(#paper),dialog::backdrop{display:none!important}
+ #paper:not(:empty){display:block}
+ #paper h2{margin-bottom:6mm}
+ .intake{display:block}.intake>*{break-inside:avoid;margin:0 0 4mm}.intake .line{padding-top:3mm}
+ .intake p{color:black}.intake img{width:85mm}
+}

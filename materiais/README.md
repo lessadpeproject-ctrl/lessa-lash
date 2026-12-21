@@ -1,0 +1,66 @@
+# Lessa Lash | Biblioteca A4
+
+**16 materiais, 104 páginas por edição (inclui 50 mapas M01 a M50 e 50 atividades práticas A01 a A50).** Extraia o ZIP inteiro antes de abrir os arquivos. Em `PDF/` ficam os 16 PDFs coloridos. Em `PDF/PB/` ficam as mesmas folhas em versão econômica. Para personalizar, abra um HTML em `materiais/imprimiveis/`. Mantenha as pastas `app/` e `materiais/` lado a lado.
+
+## Índice de impressão
+
+| Arquivo HTML | Folhas | Uso |
+| --- | ---: | --- |
+| caderno-treino-lash | 11 | Guia na capa. Para repetir a prática, imprima 2 a 11. |
+| atlas-mappings-lash | 2 | Cinco mapas e sete formatos. O filtro atua na tela. No papel saem todos. |
+| kit-fichas-lash | 4 | Anamnese, termo, dois cartões na folha 3 e controle de bancada. |
+| kit-sobrancelhas | 5 | Mapa, treinos, anamnese e dois cartões na folha 5. |
+| guia-retencao-scripts | 3 | Adesivos e oito mensagens. Revise os campos antes de copiar. |
+| kit-efeitos-brasileiros | 5 | Curvas, peso relativo, fios Y e W, Wet Look, Wispy, Russo e Mega Volume. |
+| kit-biosseguranca-politicas | 4 | Bancada, registro de sensibilidade, triagem e cartaz editável na folha 4. |
+| kit-cardapio-fidelidade | 4 | Cardápio, quatro cartões na folha 2, metas e caixa, reposição. |
+| kit-visagismo-henna-brow | 5 | Seis rostos, cor e treinos de alinhamento, cauda e degradê nas folhas 3 a 5. |
+| pack-instagram-certificado | 5 | 30 pautas nas folhas 1 e 2, fotografia, bio e certificado na folha 5. |
+| colecao-mapas-formatos-olhos | 11 | Coleção Prática Pro Vol. 1: capa com régua 50 mm, índice e 20 mapas (M01 a M20) por formato de olho com moldes 1:1. |
+| colecao-mapas-efeitos-tendencias | 10 | Coleção Prática Pro Vol. 2: capa com régua 50 mm, índice e 18 mapas (M21 a M38) de efeitos e texturas com moldes 1:1. |
+| colecao-mapas-camadas-sobrancelhas | 7 | Coleção Prática Pro Vol. 3: capa com régua 50 mm, índice, 6 mapas avançados de camadas/técnica (M39–M44) e 6 moldes 1:1 de sobrancelhas (M45–M50). |
+| caderno-atividades-moldes-mapping | 11 | Coleção Prática Pro Atividades Vol. 1: capa com régua 50 mm, índice e 20 atividades de desenho, pad e moldes 1:1 (A01 a A20), incluindo 4 pares recortáveis. |
+| caderno-atividades-pinca-fios-fans | 10 | Coleção Prática Pro Atividades Vol. 2: capa com régua 50 mm, índice e 18 atividades de gota a lápis, zona segura, acoplamento, 90°, fans 2D–6D, fios Y/W e autoavaliação (A21 a A38). |
+| caderno-atividades-sobrancelha-visagismo | 7 | Coleção Prática Pro Atividades Vol. 3: capa com régua 50 mm, índice e 12 atividades de sobrancelhas 1:1, simetria, fios realistas, degradê a lápis, lamination e desafio combinado (A39 a A50). |
+
+## Personalizar e imprimir
+
+1. Abra no Edge e toque nos campos pontilhados do cartaz, cardápio, cartões ou certificado. A edição é temporária. Salve em PDF antes de recarregar ou sair. Os PDFs prontos são estáticos.
+2. No cardápio, preencha serviços, valores e duração. No cartão, complete benefício e validade. A regra, o benefício e o prazo se repetem nas quatro vias. Para mudar o contato de todas, use `phone`.
+3. No cartaz, confirme o texto, o contato e a chave Pix. Confira se a chave pode ser exibida ao público. Para o certificado, preencha nome, técnica, horas e data da atividade realizada. Assine depois de imprimir.
+4. Use A4 vertical, escala de 100%, margens do documento de 10 mm e cabeçalhos e rodapés do navegador desativados. Para a edição em cores, ative a impressão de fundos. A opção econômica elimina fundos coloridos e troca fotos por desenhos. Na primeira prova física, confira a régua de 50 mm do caderno ou da capa de qualquer volume de mapas ou atividades. Nos moldes 1:1, marque com lápis ou fixe fios sobre fita de treino; nunca aplique cola direto no papel.
+5. Selecione apenas a página desejada para o cartaz, o certificado ou o cardápio. Para os cartões, imprima de um lado e corte no tracejado. Antes de enviar um PDF, confira o intervalo selecionado e os dados visíveis.
+
+## Integração local
+
+O catálogo mantém `version`, `categories` e `items`. Resolva `file` e `previewImage` em relação a `materiais/catalogo.json`. As dezesseis prévias reproduzem a primeira página. Os onze itens complementares usam `featured: false`. Não filtre por esse campo para listar a biblioteca completa.
+
+Todos usam `print-editorial.css` e `studio-inject.js`. A segunda coleção acrescenta `colecao.css` e, nos três materiais com edição, `campos.js`. A Coleção Prática Pro acrescenta `mapas.css` (50 Mapas, M01 a M50) e `atividades.css` (50 Atividades, A01 a A50). O ZIP contém apenas as fontes, suas licenças e imagens necessárias em `app/assets/`. Os HTMLs funcionam localmente sem compilação.
+
+Parâmetros aceitos pelo script
+
+- `studio`, `pro`, `insta` e `phone` preenchem os dados de identificação e contato.
+- `pix` preenche a mensagem de sinal e o cartaz de políticas. A chave informada pode aparecer no PDF.
+- `eco=1` ativa P&B. `print=1` abre a impressão após o carregamento. Omita este último para editar primeiro.
+- Use URLSearchParams para codificar acentos e o sinal +. Dados na URL podem ficar no histórico. Evite compartilhar um endereço com dados pessoais. Nunca inclua informações de saúde.
+
+Exemplo fictício para teste
+
+`imprimiveis/kit-biosseguranca-politicas.html?studio=Est%C3%BAdio%20Exemplo&pro=Ana&insta=exemplo&phone=000000000&pix=teste%40example.org&eco=1`
+
+## Verificação e limites
+
+Verificação digital no Edge em A4, cores e P&B, com prévia de 412 px e parâmetros de teste. O disparo automático de impressão foi conferido sem acionar uma impressora. Não houve prova física. Textos longos exigem nova conferência na prévia. Sem publicação ou envio de mensagens.
+
+Use as fichas como modelos de apoio para adultos. Revise os dados do responsável, a guarda e o acesso aos registros. Faça revisão técnica e jurídica antes do uso real, em especial nos termos, nas políticas e nos procedimentos de biossegurança. Siga a vigilância sanitária local e as instruções do produto. Um registro de sensibilidade sem reação não exclui alergia. Os retornos de 24 e 48 horas não constituem liberação clínica.
+
+Mapas e formatos são exemplos para treino. A tabela de espessuras usa a área da seção circular, proporcional ao quadrado do diâmetro, para comparar massas sob as mesmas hipóteses de comprimento, material e perfil. Não estabelece uma carga segura. Consulte o fabricante para a massa real do conjunto.
+
+## Referências para revisão
+
+- [Anvisa, serviços de embelezamento, pergunta 17](https://www.gov.br/anvisa/pt-br/acessoainformacao/perguntasfrequentes/servicos-de-saude/servicos-de-embelezamento/) e [higiene do estabelecimento](https://www.gov.br/anvisa/pt-br/comunicacao/campanhas/estetica/estabelecimento-seguro).
+- [Anvisa, regularização de produtos](https://www.gov.br/anvisa/pt-br/comunicacao/campanhas/estetica/produtos-regularizados) e [alerta sobre colas instantâneas](https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2024/anvisa-alerta-sobre-perigos-do-uso-indevido-de-colas-instantaneas-em-procedimentos-de-beleza).
+- [London Lash, limites do teste de sensibilidade](https://londonlashpro.com/en-hk/pages/faq) e [exemplos de texturas](https://londonlashpro.com/blogs/news/top-lash-trends-for-spring-and-summer).
+- [FDA, cuidados com cosméticos na área dos olhos](https://www.fda.gov/cosmetics/resources-consumers-cosmetics/cosmetics-safety-qa-eye-cosmetic-safety), [NHS, sinais de alerta ocular](https://www.nhs.uk/symptoms/red-eye/) e [Ministério da Saúde, protocolo SAMU 192](https://www.gov.br/saude/pt-br/composicao/saes/samu-192/publicacoes/protocolo-de-suporte-basico-de-vida-1-2.pdf).
+- A pesquisa visual original fica no projeto interno em `referencias/materiais-sobrancelha-lash/PESQUISA-MATERIAIS-SOBRANCELHA-LASH.md`.
+

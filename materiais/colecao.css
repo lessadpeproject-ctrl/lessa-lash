@@ -1,0 +1,109 @@
+
+/* Complementos exclusivos da segunda coleção */
+section article{min-height:0}
+footer [data-k]{max-width:38%}
+.sub{font-size:9.4pt;color:var(--muted)}
+.cap{text-align:center}
+.cap h1{font-size:43pt}
+.cap p{max-width:145mm;margin:3mm auto 0}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.strip>div{border-top:1px solid var(--gold);padding-top:2mm}
+.lead{background:var(--soft);padding:4mm}
+.compare{display:grid;grid-template-columns:repeat(4,1fr);gap:6mm 4mm}
+.compare figure{border-top:1px solid var(--gold);padding-top:2mm}
+.compare h2{font-size:26pt}
+.compare small{font-size:8pt}
+.compare figure:last-child{background:var(--soft);padding:3mm}
+.compare figure:last-child p{margin-top:2mm;font-size:9pt}
+.effect .row{border-bottom:1px solid var(--gold);padding-bottom:2mm}
+.effect .row h2{font-size:23pt}
+.effect p{margin-top:2mm;font-size:9.9pt}
+.effect svg{width:97%;margin:2mm auto}
+.tick{position:relative;padding-left:6mm;margin-top:1.4mm;font-size:9.8pt}
+.tick i{position:absolute;left:0;top:1mm}
+.group{border-top:1px solid var(--gold);padding-top:2mm}
+.group h2{margin-bottom:1.5mm}
+.record .fields>div{min-height:14mm}
+.record h2{margin-bottom:2mm}
+.action{display:grid;grid-template-columns:15mm 1fr;gap:5mm;padding:4mm 0;border-top:1px solid var(--rule)}
+.action h2{margin-bottom:1.6mm}
+.action svg{color:var(--rose)}
+.poster article{padding:9mm 8mm}
+.poster h2{font-size:20pt}
+.poster .group{padding:3mm 0}
+.poster .group p{margin-top:2mm}
+.menu td{font-size:11pt;height:11.8mm}
+.menu th:last-child{text-align:right}
+.menu th:nth-child(2){text-align:center}
+.menu table{table-layout:fixed}
+.menu th:first-child{width:51%}
+.menu td:first-child{width:51%}
+.menu td:last-child{text-align:right}
+.menu td:nth-child(2){width:23%;text-align:center}
+.menu h2{margin-bottom:2mm}
+[contenteditable]{overflow-wrap:anywhere;min-width:10mm;display:inline-block;max-width:100%;vertical-align:baseline}
+@media screen{
+ [contenteditable]{outline:1px dashed var(--rule);outline-offset:2px;cursor:text}
+ [contenteditable]:focus{outline:2px solid var(--rose);background:var(--soft)}
+ .help{font-size:13px;padding:8px 14px;background:white;text-align:center}
+ #notice{color:#8b301b;font-weight:700}
+}
+.loyal{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;padding:0}
+.ticket{padding:8mm 6mm;text-align:center;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;min-width:0}
+.ticket:nth-child(odd){border-right:.3mm dashed var(--muted)}
+.ticket:nth-child(-n+2){border-bottom:.3mm dashed var(--muted)}
+.ticket>div:first-child{border-top:.35mm solid var(--gold);padding-top:3mm}
+.ticket .contacts{font-size:9pt;border-bottom:.35mm solid var(--gold);padding-bottom:3mm}
+.ticket .contacts span{display:block}
+.ticket h2{font-size:23pt}
+.ticket p{font-size:9.2pt}
+.ticket .line{height:8mm}
+.ticket .stamp{display:flex;justify-content:space-around}
+.stamp b{border:.3mm solid var(--gold);color:var(--muted);font-size:9pt;width:13mm;line-height:12.4mm;border-radius:50%}
+.faces{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}
+.faces figure{border-top:1px solid var(--rule);text-align:center}
+.faces svg{width:41mm;margin:2mm auto}
+.faces h2{font-size:20pt}
+.faces p{font-size:9.3pt;margin-top:1mm}
+.sw{display:inline-block;width:5mm;height:4mm;margin-right:2mm;vertical-align:middle;border:1px solid var(--muted)}
+.eco .sw{background:white!important}
+.practice .row{margin-bottom:2mm}
+.practice .group svg{width:94%;margin:auto}
+.practice .row span{font-size:9.4pt}
+.days td{font-size:9.4pt;line-height:1.32;padding:1.55mm}
+.days th:first-child{width:12mm}
+.days td:first-child{color:var(--rose);white-space:nowrap}
+.days td:nth-child(2){width:23mm}
+.days td:last-child{width:41mm}
+.days i{width:3mm;height:3mm}
+.days .box{margin-right:1.5mm}
+.award{padding:4mm;text-align:center}
+.award article{outline:.4mm solid var(--gold);outline-offset:-2mm;border:.25mm solid var(--clay);padding:14mm 11mm;align-items:center}
+.award h1{font-size:56pt}
+.award h2{font-size:25pt}
+.award .inscribe{font:600 27pt/1.2 var(--serif);border-bottom:1px solid var(--gold);min-height:14mm;width:95%}
+.award .inscribe span{width:100%;min-height:11mm}
+.award .sign{padding-top:2mm;border-top:1px solid var(--muted);width:80%}
+.award svg,.crest{width:55mm;margin:0 auto}
+.award [data-k]{max-width:100%}
+.award .sub span{display:block}
+.load td{padding:1.1mm 2mm}
+.load td svg{height:5.2mm}
+.load th:nth-child(3){width:40mm}
+.load th:nth-child(4){width:55mm}
+.load .tick{margin-top:.8mm}
+.record .fields>div{min-height:11.5mm}
+.record .group+.group{border-top:none}
+.stock .ledger:first-of-type th:nth-child(5){width:33mm}
+.record .log td{height:10.8mm}
+.record .log th:last-child{width:47mm}
+.record article,.stock article,.cash article,.load article{gap:1.7mm;padding:4mm 0}
+.practice .group svg{width:79%}
+.cash .log td{height:9.6mm}
+.cash th,.stock th{padding:1.4mm}
+.stock .ledger th:first-child{width:45mm}
+.stock .ledger th:nth-child(2){width:29mm}
+.ledger td{height:8.2mm}
+.ledger th,.ledger td{padding:1.5mm}
+.ledger th:first-child{width:24mm}
+.ledger th:nth-child(2){width:55mm}

@@ -1,0 +1,446 @@
+/* Complementos exclusivos da Colecao Pratica Pro (50 Mapas M01-M50) */
+:root{
+  --brow-tint:#6f4a3b;
+  --spike:#914938;
+  --mold-bg:#fff;
+  --band-line:#d8c4b4;
+}
+body.eco{
+  --brow-tint:#222;
+  --spike:#111;
+  --mold-bg:#fff;
+  --band-line:#999;
+}
+
+/* Capa e indice */
+.cover-sheet article{
+  padding:4.5mm 0;
+  gap:2.8mm;
+  justify-content:space-between;
+}
+.cover-hero{
+  border-bottom:.3mm solid var(--gold);
+  padding-bottom:3mm;
+}
+.cover-hero h1{
+  font-size:33pt;
+  line-height:1.03;
+  margin-top:1mm;
+}
+.cover-hero p{
+  margin-top:2mm;
+  color:var(--muted);
+  font-size:9.8pt;
+  max-width:168mm;
+}
+.cover-mold{
+  background:var(--soft);
+  border-top:.3mm solid var(--gold);
+  border-bottom:.3mm solid var(--gold);
+  padding:3mm 4mm;
+}
+.cover-mold-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  margin-bottom:1.5mm;
+}
+.cover-mold-head small{
+  margin:0;
+  font-size:8pt;
+}
+.cover-mold-head span{
+  font-size:8.4pt;
+  color:var(--muted);
+}
+.cover-mold-grid{
+  display:grid;
+  grid-template-columns:1fr 58mm;
+  gap:4mm;
+  align-items:center;
+}
+.cover-mold-grid.brow-sample{
+  grid-template-columns:1fr;
+  justify-items:center;
+  gap:1.5mm;
+}
+.cover-mold-box{
+  background:var(--mold-bg);
+  border:.25mm solid var(--rule);
+  padding:2mm 2.5mm;
+  text-align:center;
+}
+.cover-mold-box small{
+  font-size:7.2pt;
+  color:var(--muted);
+  letter-spacing:.09em;
+  margin-bottom:1mm;
+}
+.map-index{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1.2mm 6mm;
+  font-size:8.3pt;
+  line-height:1.28;
+}
+.idx-item{
+  display:flex;
+  align-items:baseline;
+  gap:2mm;
+  border-bottom:.2mm solid var(--band-line);
+  padding:.6mm 0;
+}
+.idx-code{
+  font-weight:800;
+  color:var(--rose);
+  width:8.5mm;
+  flex:none;
+  font-size:8.2pt;
+}
+.idx-name{
+  flex:1;
+  color:var(--ink);
+  min-width:0;
+}
+.idx-pg{
+  color:var(--muted);
+  font-size:7.8pt;
+  flex:none;
+}
+.cover-guide{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6mm;
+  font-size:9pt;
+  line-height:1.4;
+}
+.cover-guide h2{
+  font-size:16pt;
+  margin-bottom:1mm;
+}
+.cover-guide .rule50{
+  width:50mm;
+  height:auto;
+  margin:2mm 0 1mm;
+}
+.cover-sheet .note{
+  padding:2.4mm 3.5mm;
+  font-size:8.7pt;
+  line-height:1.38;
+}
+.cover-sheet .fields>div{
+  min-height:9.5mm;
+  font-size:8.5pt;
+}
+
+/* Paginas de mapas (2 mapas por folha A4) */
+.maps-sheet article{
+  padding:3.8mm 0 3mm;
+  gap:3.4mm;
+  justify-content:space-between;
+}
+.page-band{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  font-size:8pt;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:var(--muted);
+  border-bottom:.2mm solid var(--band-line);
+  padding-bottom:1.2mm;
+}
+.page-band b{
+  color:var(--rose);
+}
+.map-card{
+  border-top:.4mm solid var(--gold);
+  padding-top:3mm;
+  display:flex;
+  flex-direction:column;
+  gap:2.8mm;
+}
+.map-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:3mm;
+}
+.map-title-wrap{
+  display:flex;
+  align-items:baseline;
+  gap:2.5mm;
+  min-width:0;
+}
+.map-code{
+  display:inline-block;
+  background:var(--wash);
+  color:var(--rose);
+  border:.25mm solid var(--gold);
+  font-size:8.4pt;
+  font-weight:800;
+  letter-spacing:.08em;
+  padding:.5mm 2mm;
+  border-radius:1.2mm;
+  flex:none;
+}
+.map-card h2{
+  font-size:17pt;
+  line-height:1.08;
+  color:var(--ink);
+  margin:0;
+}
+.map-meta{
+  font-size:8pt;
+  color:var(--muted);
+  text-align:right;
+  flex:none;
+  white-space:nowrap;
+}
+.map-sub{
+  font-size:8.6pt;
+  color:var(--muted);
+  margin-top:-1.2mm;
+}
+.map-viz{
+  display:grid;
+  grid-template-columns:115mm 61mm;
+  gap:4mm;
+  align-items:center;
+}
+.map-ref{
+  background:var(--soft);
+  border:.22mm solid var(--band-line);
+  padding:1.8mm 2mm 1.2mm;
+}
+.map-ref svg{
+  width:100%;
+  height:auto;
+}
+.mold-box{
+  background:var(--mold-bg);
+  border:.25mm dashed var(--rule);
+  padding:1.8mm 2mm 1.5mm;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  min-height:43mm;
+}
+.mold-box small{
+  font-size:7pt;
+  letter-spacing:.09em;
+  color:var(--rose);
+  margin-bottom:1mm;
+}
+.mold-box .mold-caption{
+  font-size:7.3pt;
+  color:var(--muted);
+  margin-top:1mm;
+  text-align:center;
+}
+.mold-1to1{
+  width:54mm;
+  height:auto;
+}
+
+/* Mapas de sobrancelhas (M45-M50) com molde 1:1 largo (126 mm) */
+.brow-viz{
+  display:flex;
+  flex-direction:column;
+  gap:2mm;
+}
+.brow-ref{
+  background:var(--soft);
+  border:.22mm solid var(--band-line);
+  padding:1.5mm 2.5mm;
+}
+.brow-ref svg{
+  width:100%;
+  height:auto;
+  max-height:24.5mm;
+}
+.brow-mold-box{
+  background:var(--mold-bg);
+  border:.25mm dashed var(--rule);
+  padding:1.5mm 2.5mm;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.brow-mold-top{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  margin-bottom:.6mm;
+}
+.brow-mold-top small{
+  font-size:7pt;
+  letter-spacing:.09em;
+  margin:0;
+}
+.brow-mold-top span{
+  font-size:7.3pt;
+  color:var(--muted);
+}
+.brow-1to1{
+  width:126mm;
+  height:auto;
+}
+
+/* Orientacao curta Destacar / Evitar */
+.map-tips{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:3.5mm;
+  font-size:8.45pt;
+  line-height:1.33;
+}
+.map-tip{
+  border-left:.55mm solid var(--clay);
+  background:var(--soft);
+  padding:1.6mm 2.6mm;
+}
+.map-tip.avoid{
+  border-left-color:var(--rule);
+}
+.map-tip b{
+  color:var(--rose);
+  text-transform:uppercase;
+  font-size:7.4pt;
+  letter-spacing:.09em;
+  margin-right:1.4mm;
+}
+.map-tip.avoid b{
+  color:var(--muted);
+}
+
+/* Campos curtos de treino */
+.map-fields{
+  display:flex;
+  gap:4mm;
+  align-items:stretch;
+}
+.map-fields>div{
+  flex:1;
+  color:var(--muted);
+  font-size:7.8pt;
+  border-bottom:.22mm solid var(--rule);
+  min-height:8.4mm;
+}
+.map-fields .wide{
+  flex:1.8;
+}
+
+.bench-tip{
+  font-size:7.6pt;
+  color:var(--muted);
+  text-align:center;
+  border-top:.2mm solid var(--band-line);
+  padding-top:1.2mm;
+}
+
+/* Estilos vetoriais internos dos mapas */
+svg text.znum{
+  font:700 12.5px PJ,Arial,sans-serif;
+  fill:var(--ink);
+  text-anchor:middle;
+}
+svg text.zlbl{
+  font:600 9.5px PJ,Arial,sans-serif;
+  fill:var(--muted);
+  text-anchor:middle;
+}
+svg text.ztag{
+  font:700 9.5px PJ,Arial,sans-serif;
+  fill:var(--rose);
+  text-anchor:middle;
+}
+svg text.zsmall{
+  font:600 8.5px PJ,Arial,sans-serif;
+  fill:var(--muted);
+  text-anchor:middle;
+}
+svg text.moldtxt{
+  font:600 2.6px PJ,Arial,sans-serif;
+  fill:var(--muted);
+  text-anchor:middle;
+}
+svg .lash-main{
+  stroke:var(--ink);
+  stroke-width:1.25;
+}
+svg .lash-brown{
+  stroke:var(--brow-tint);
+  stroke-width:1.25;
+}
+svg .lash-spike{
+  stroke:var(--spike);
+  stroke-width:1.65;
+}
+svg .lash-soft{
+  stroke:var(--muted);
+  stroke-width:1.05;
+}
+svg .base-arc{
+  stroke:var(--ink);
+  stroke-width:2.0;
+}
+svg .mold-arc{
+  stroke:var(--ink);
+  stroke-width:.45;
+}
+svg .mold-pad{
+  stroke:var(--rule);
+  stroke-width:.35;
+  stroke-dasharray:1.2 1.2;
+}
+svg .mold-tick{
+  stroke:var(--clay);
+  stroke-width:.35;
+}
+svg .brow-fill{
+  fill:var(--soft);
+  stroke:var(--ink);
+  stroke-width:1.25;
+}
+svg .brow-accent{
+  fill:var(--wash);
+  stroke:var(--clay);
+  stroke-width:1.35;
+}
+svg .brow-hair{
+  stroke:var(--ink);
+  stroke-width:1.1;
+}
+svg .brow-arrow{
+  stroke:var(--rose);
+  stroke-width:1.35;
+}
+svg .layer-band{
+  stroke:var(--gold);
+  stroke-width:1.1;
+  stroke-dasharray:3 3;
+}
+svg .gap-zone{
+  fill:var(--wash);
+  stroke:var(--clay);
+  stroke-width:1;
+  stroke-dasharray:3 2;
+}
+body.eco .map-code{
+  background:white;
+  border-color:#555;
+}
+body.eco .cover-mold,
+body.eco .map-ref,
+body.eco .brow-ref,
+body.eco .map-tip{
+  background:white;
+}
+body.eco svg .brow-fill,
+body.eco svg .brow-accent,
+body.eco svg .gap-zone{
+  fill:white;
+}

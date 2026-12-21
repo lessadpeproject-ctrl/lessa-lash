@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "categories": [
+    "Lash Design",
+    "Sobrancelhas",
+    "Estúdio & Fichas",
+    "Guias & Scripts"
+  ],
+  "items": [
+    {
+      "id": "caderno-treino-lash",
+      "category": "Lash Design",
+      "title": "Caderno de Treino de Cílios",
+      "subtitle": "Da base do fio aos cinco mapas, com moldes em escala real.",
+      "pages": 11,
+      "file": "imprimiveis/caderno-treino-lash.html",
+      "previewImage": "preview-prints/caderno-treino-lash.png",
+      "featured": true
+    },
+    {
+      "id": "atlas-mappings-lash",
+      "category": "Lash Design",
+      "title": "Atlas Visual de Mappings & Visagismo",
+      "subtitle": "Cinco mapas com fotos e medidas, sete leituras do olhar.",
+      "pages": 2,
+      "file": "imprimiveis/atlas-mappings-lash.html",
+      "previewImage": "preview-prints/atlas-mappings-lash.png",
+      "featured": true
+    },
+    {
+      "id": "kit-fichas-lash",
+      "category": "Estúdio & Fichas",
+      "title": "Kit de Fichas Profissionais de Cílios",
+      "subtitle": "Anamnese, consentimento, dois cartões e controle de bancada.",
+      "pages": 4,
+      "file": "imprimiveis/kit-fichas-lash.html",
+      "previewImage": "preview-prints/kit-fichas-lash.png",
+      "featured": true
+    },
+    {
+      "id": "kit-sobrancelhas",
+      "category": "Sobrancelhas",
+      "title": "Kit Imprimível de Sobrancelhas",
+      "subtitle": "Brow design e brow lamination, do mapa facial ao pós-cuidado.",
+      "pages": 5,
+      "file": "imprimiveis/kit-sobrancelhas.html",
+      "previewImage": "preview-prints/kit-sobrancelhas.png",
+      "featured": true
+    },
+    {
+      "id": "guia-retencao-scripts",
+      "category": "Guias & Scripts",
+      "title": "Guia Rápido de Retenção & Cola",
+      "subtitle": "Tabela de adesivos, checklist e oito mensagens para WhatsApp.",
+      "pages": 3,
+      "file": "imprimiveis/guia-retencao-scripts.html",
+      "previewImage": "preview-prints/guia-retencao-scripts.png",
+      "featured": true
+    },
+    {
+      "id": "kit-efeitos-brasileiros",
+      "category": "Lash Design",
+      "title": "Guia Visual de Curvaturas, Espessuras & Efeitos em Alta",
+      "subtitle": "Sete curvas, peso relativo e cinco mapas de treino por zonas.",
+      "pages": 5,
+      "file": "imprimiveis/kit-efeitos-brasileiros.html",
+      "previewImage": "preview-prints/kit-efeitos-brasileiros.png",
+      "featured": false
+    },
+    {
+      "id": "kit-biosseguranca-politicas",
+      "category": "Estúdio & Fichas",
+      "title": "Kit Biossegurança, Teste de Sensibilidade & Políticas do Estúdio",
+      "subtitle": "Rotina de pinças e bancada, registro de 24 e 48 h, triagem e cartaz editável.",
+      "pages": 4,
+      "file": "imprimiveis/kit-biosseguranca-politicas.html",
+      "previewImage": "preview-prints/kit-biosseguranca-politicas.png",
+      "featured": false
+    },
+    {
+      "id": "kit-cardapio-fidelidade",
+      "category": "Estúdio & Fichas",
+      "title": "Cardápio de Serviços, Cartão Fidelidade & Controle Mensal",
+      "subtitle": "Cardápio editável, quatro cartões por folha, metas, caixa e reposição.",
+      "pages": 4,
+      "file": "imprimiveis/kit-cardapio-fidelidade.html",
+      "previewImage": "preview-prints/kit-cardapio-fidelidade.png",
+      "featured": false
+    },
+    {
+      "id": "kit-visagismo-henna-brow",
+      "category": "Sobrancelhas",
+      "title": "Visagismo Facial, Colorimetria de Henna & Treino de Sobrancelhas",
+      "subtitle": "Seis rostos, leitura de cor e três pranchas de treino progressivo.",
+      "pages": 5,
+      "file": "imprimiveis/kit-visagismo-henna-brow.html",
+      "previewImage": "preview-prints/kit-visagismo-henna-brow.png",
+      "featured": false
+    },
+    {
+      "id": "pack-instagram-certificado",
+      "category": "Guias & Scripts",
+      "title": "Calendário 30 Dias de Instagram, Checklist de Foto & Certificado",
+      "subtitle": "Trinta pautas de bancada, fotos comparáveis, bio, Destaques e certificado editável.",
+      "pages": 5,
+      "file": "imprimiveis/pack-instagram-certificado.html",
+      "previewImage": "preview-prints/pack-instagram-certificado.png",
+      "featured": false
+    },
+    {
+      "id": "colecao-mapas-formatos-olhos",
+      "category": "Lash Design",
+      "title": "Livro de Mapas Vol. 1: 20 Mapas por Formato de Olho",
+      "subtitle": "Mapas M01 a M20 para sete formatos de olho e assimetria, com moldes 1:1 para lápis.",
+      "pages": 11,
+      "file": "imprimiveis/colecao-mapas-formatos-olhos.html",
+      "previewImage": "preview-prints/colecao-mapas-formatos-olhos.png",
+      "featured": false
+    },
+    {
+      "id": "colecao-mapas-efeitos-tendencias",
+      "category": "Lash Design",
+      "title": "Livro de Mapas Vol. 2: 18 Mapas de Efeitos, Texturas & Tendências",
+      "subtitle": "Mapas M21 a M38 (Wispy, Anime, Wet Look, Y, W, Fox, Delineador, Café e Híbrido) com moldes 1:1.",
+      "pages": 10,
+      "file": "imprimiveis/colecao-mapas-efeitos-tendencias.html",
+      "previewImage": "preview-prints/colecao-mapas-efeitos-tendencias.png",
+      "featured": false
+    },
+    {
+      "id": "colecao-mapas-camadas-sobrancelhas",
+      "category": "Sobrancelhas",
+      "title": "Livro de Mapas Vol. 3: 12 Mapas de Camadas, Transições & Sobrancelhas",
+      "subtitle": "Camadas, mix de curvas e correções em cílios (M39–M44) e seis moldes 1:1 de sobrancelhas (M45–M50).",
+      "pages": 7,
+      "file": "imprimiveis/colecao-mapas-camadas-sobrancelhas.html",
+      "previewImage": "preview-prints/colecao-mapas-camadas-sobrancelhas.png",
+      "featured": false
+    },
+    {
+      "id": "caderno-atividades-moldes-mapping",
+      "category": "Lash Design",
+      "title": "Caderno de Atividades Vol. 1: 20 Atividades de Desenho, Pad & Moldes 1:1",
+      "subtitle": "Atividades A01 a A20 com calibração 1:1, espelhamento, testes de moldes, 4 pares recortáveis e prova prática.",
+      "pages": 11,
+      "file": "imprimiveis/caderno-atividades-moldes-mapping.html",
+      "previewImage": "preview-prints/caderno-atividades-moldes-mapping.png",
+      "featured": false
+    },
+    {
+      "id": "caderno-atividades-pinca-fios-fans",
+      "category": "Lash Design",
+      "title": "Caderno de Atividades Vol. 2: 18 Atividades de Pinça, Acoplamento, Direcionamento & Fans",
+      "subtitle": "Atividades A21 a A38 de gota a lápis, zona segura, acoplamento, 90°, fans 2D a 6D, fios Y/W e autoavaliação.",
+      "pages": 10,
+      "file": "imprimiveis/caderno-atividades-pinca-fios-fans.html",
+      "previewImage": "preview-prints/caderno-atividades-pinca-fios-fans.png",
+      "featured": false
+    },
+    {
+      "id": "caderno-atividades-sobrancelha-visagismo",
+      "category": "Sobrancelhas",
+      "title": "Caderno de Atividades Vol. 3: 12 Atividades de Desenho, Moldes & Treino de Sobrancelhas",
+      "subtitle": "Atividades A39 a A50 com pontos I/A/C em 1:1, simetria, fios realistas, degradê a lápis, lamination e desafio combinado.",
+      "pages": 7,
+      "file": "imprimiveis/caderno-atividades-sobrancelha-visagismo.html",
+      "previewImage": "preview-prints/caderno-atividades-sobrancelha-visagismo.png",
+      "featured": false
+    }
+  ]
+}
