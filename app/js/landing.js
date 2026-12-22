@@ -1112,16 +1112,18 @@ function initMotion() {
   })
 
   if (ST) {
-    gsap.to('#heroPhoto', {
-      yPercent: 6,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '.lp-hero',
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true
-      }
-    })
+    if (window.innerWidth > 860) {
+      gsap.to('#heroPhoto', {
+        yPercent: 6,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.lp-hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true
+        }
+      })
+    }
 
     gsap.utils.toArray('.lp-section-head').forEach(head => {
       gsap.from(head, {
