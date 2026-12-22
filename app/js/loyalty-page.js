@@ -1,22 +1,22 @@
 import {siteStyle,themes} from './site-builder.js'
-import {decodeCard,checkCard,stamps} from './loyalty.js'
+import {localCard,checkCard,stamps} from './loyalty.js'
 import {rpc} from './supabase-client.js'
 import {qrSvg,drawQr,qrMatrix} from './qr.js'
 import {BRAND_CONFIG as config} from './brand-config.js'
 import {installButton} from './install-pwa.js'
 import {$,download,esc,modal} from './ui-utils.js'
 
-document.title='Cartão fidelidade · Lessa Lash'
+window.addEventListener('hashchange',()=>location.reload())
 const hash=location.hash.slice(1),token=/^card=[a-f0-9]{64}$/.test(hash)?hash.slice(5):''
 const manifest={name:'Meu cartão de fidelidade',short_name:'Fidelidade',id:location.pathname+'?cartao',start_url:location.href,scope:location.origin+location.pathname,display:'standalone',icons:[192,512].map(n=>({src:new URL('../assets/icons/'+n+'.png',location.href).href,sizes:n+'x'+n,type:'image/png'}))}
 const link=document.createElement('link')
 link.rel='manifest';link.href=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'}));document.head.append(link)
 if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{})
 try{
- const c=token?checkCard(await rpc('get_public_loyalty_card',{p_token:token})):decodeCard(hash)
+ const c=token?checkCard(await rpc('get_public_loyalty_card',{p_token:token})):localCard(hash)
  const theme=themes.find(t=>t.id===c.theme)||themes[0]
  document.body.style.cssText=siteStyle({...theme,theme:theme.id,accent:c.accent})
- const note=token?'Confira o saldo com o estúdio.':'Prévia do saldo no envio. Confirme o resgate na ficha do estúdio.'
+ const note=!hash?'Prévia de demonstração':token?'Confira o saldo com o estúdio.':'Prévia do saldo no envio. Confirme o resgate na ficha do estúdio.'
  let qr=location.href
  try{qrMatrix(qr)}catch{qr='Conferir na ficha do estúdio · '+[c.ref,c.count+'/'+c.goal].join(' ')}
  const buttons=`<button class="primary" data-png>Salvar no celular · Cartão PNG</button>${installButton()}`
@@ -27,10 +27,12 @@ try{
  <b>${c.count}/${c.goal} selos</b><h2>${esc(c.reward)}</h2>
  <small>${esc(c.rule)}</small>
  ${qrSvg(qr,{label:'Conferência de fidelidade'})}
- <small>Conferência na bancada · ${esc(c.ref)}<br>${note}</small></section>
- <a class="btn dark" href="../agendar/?estudio=${encodeURIComponent(c.slug)}${token?'&online=1':''}">Agendar próximo horário →</a>
- <button id="google">Adicionar à Carteira do Google</button>${buttons}</div>`
- $('#google').onclick=async()=>{
+ ${hash?`<small>Conferência na bancada · ${esc(c.ref)}<br>${note}</small>`:
+ '<small>Prévia de demonstração · Gere o link real na aba <a href="../app/#fidelidade">Clientes → Cartões Fidelidade</a></small>'}</section>
+ ${buttons}
+ <a class="btn dark" href="../agendar/${hash?'?estudio='+encodeURIComponent(c.slug):''}${token?'&online=1':''}">Agendar próximo horário →</a>
+ ${hash?'<button id="google">Adicionar à Carteira do Google</button>':''}</div>`
+ if(hash)$('#google').onclick=async()=>{
   try{
    if(!token||!config.googleWalletEnabled||!/^https:\/\//.test(config.googleWalletEndpoint))throw Error()
    const res=await fetch(config.googleWalletEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token}),redirect:'error'})
@@ -60,4 +62,4 @@ try{
   drawQr(g,qr,295,1210,490);line('Conferência no estúdio · '+(c.ref||''),1770,32);line(note,1820,24)
   cv.toBlob(blob=>download(blob,'fidelidade.png'))
  })
-}catch{$('main').innerHTML='<section class="panel"><h1>Cartão indisponível</h1><p>Peça ao estúdio o link atualizado.</p></section>'}
+}catch{$('main').innerHTML='<section class="panel"><h1>Cartão indisponível</h1><p>Peça ao estúdio o link atualizado.</p><a class="btn dark" href="../app/#fidelidade">Voltar a Cartões Fidelidade →</a></section>'}

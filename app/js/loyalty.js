@@ -14,6 +14,14 @@ export function loyaltyLink(db,c,base=globalThis.location?.href||'http://localho
  }
  return url.href
 }
+export function localCard(hash){
+ if(hash)return decodeCard(hash)
+ return checkCard({
+  studio:'Studio Aurora',name:'Marina Reis',count:4,goal:6,
+  reward:'Design de Sobrancelhas grátis',rule:'Um selo por atendimento concluído.',
+  theme:'porcelana',accent:'#9F5647',slug:'studio-aurora',ref:'DEMO'
+ })
+}
 export function decodeCard(hash){
  if(!hash||hash.length>2400)throw Error('Link inválido.')
  const bytes=Uint8Array.from(atob(hash.replaceAll('-','+').replaceAll('_','/')),s=>s.charCodeAt(0))

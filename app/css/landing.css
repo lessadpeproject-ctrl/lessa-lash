@@ -289,7 +289,7 @@ body.landing {
   font: 600 clamp(38px, 4.15vw, 62px)/1.03 Jakarta, sans-serif;
   letter-spacing: -0.045em;
   color: #141211;
-  max-width: 13ch;
+  max-width: 100%;
   text-wrap: balance;
 }
 
@@ -2033,12 +2033,11 @@ body.landing {
     font-size: 12px;
     padding: 8px 12px;
   }
-  .lp-header-inner {
-    min-height: 56px;
-  }
-  .lp-head-actions .lp-btn {
-    display: none;
-  }
+  .lp-header-inner { min-height: 56px; gap: 8px; }
+  .lp-brand { font-size: clamp(13px, 4vw, 18px); letter-spacing: 0.14em; }
+  .lp-head-actions { gap: clamp(8px, 3vw, 18px); white-space: nowrap; }
+  .lp-head-actions .lp-text-link { font-size: 11px; letter-spacing: 0.03em; }
+  .landing .lp-head-actions .lp-btn.sm { min-height: 38px; padding: 8px 12px; font-size: 11px; }
   .lp-hero-grid {
     grid-template-columns: 1fr;
     min-height: 0;

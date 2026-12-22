@@ -4,7 +4,7 @@ export const BRAND_CONFIG = {
   googleWalletEnabled: false,
   googleWalletEndpoint: '',
   slug: 'lessa-lash',
-  tagline: 'Agenda, Mapa do Olhar e Kit Completo para Lash Designers',
+  tagline: 'Aplicativo para Lash Designers + Biblioteca A4',
   planMode: 'dual',
   priceMain: 37.90,
   pricePlanEssential: 19.90,

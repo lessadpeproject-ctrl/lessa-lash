@@ -43,7 +43,7 @@ export function pop(el,s){el.innerHTML=s;el.classList.remove('pop');void el.offs
 export const paths=['M3 10L12 3l9 7v11h-6v-7H9v7H3Z','M3 6h18v15H3zM7 3v6m10-6v6M3 11h18','M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21q0-7 8-7t8 7','M3 6h18v14H3zM3 6l14-3v3m4 5h-6v4h6','M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15','M10 2h4l1 3 3 1 3-1 2 4-3 3 3 3-2 4-3-1-3 1-1 3h-4l-1-3-3-1-3 1-2-4 3-3-3-3 2-4 3 1 3-1zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0','M19 5L5 19M5 8v11h11','M5 19L19 5M8 5h11v11','M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM10 18h4M8 7h8M8 11h5','M4 5h16v11H9l-5 4zM8 9h8M8 12h5']
 export const icon=i=>`<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="${paths[i]}"/></svg>`
 if(typeof document!=='undefined'){
- document.title=B.brandName+' · '+B.tagline
+ if(!document.title.trim()) document.title=B.brandName+' · '+B.tagline
  document.addEventListener('click',async e=>{
   const btn=e.target.closest('button');if(!btn)return
   if(btn.hasAttribute('data-close'))$('dialog').close()

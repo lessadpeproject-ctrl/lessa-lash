@@ -1,6 +1,7 @@
 import { BRAND_CONFIG as B } from './brand-config.js'
 import { $, money, esc, modal } from './ui-utils.js'
 import { pad, shapes, advise } from './eye-map.js'
+import { deposit } from './pix-brcode.js'
 import { qrSvg } from './qr.js'
 import {
   initSalesTracking,
@@ -39,11 +40,11 @@ const plans = B.planMode === 'dual'
         checkoutUrl: B.checkoutUrlEssential,
         pro: false,
         items: [
-          'Para quem quer levar apenas os arquivos imprimíveis A4',
+          '23 materiais A4 com 165 páginas por edição',
           '50 Fichas de Treino estruturadas em 5 módulos (T01 a T50)',
           '50 mapas (M01 a M50) por formato de olho, efeitos e sobrancelhas',
           '50 atividades de desenho, pinça, fans e moldes 1:1 (A01 a A50)',
-          '18 materiais A4 em escala real 100% (anamnese, biossegurança e guias)'
+          'Anamnese, biossegurança e guias em escala real para imprimir'
         ]
       },
       {
@@ -55,11 +56,11 @@ const plans = B.planMode === 'dual'
         pro: true,
         items: [
           'Aplicativo Lessa Lash instalável na tela inicial (Android e iPhone)',
-          'Link na Bio com 5 temas, horários exatos e Sinal configurável (50%, 30% ou qualquer % com valor calculado por serviço)',
+          'Link na Bio com 5 temas, horários exatos e sinal opcional por porcentagem ou valor fixo',
           'Central WhatsApp (Automático pré-programado ou Manual 1 clique) + Agenda inteligente',
-          'Cartão Fidelidade Digital com link da cliente, QR Code e download PNG',
+          'Cartões Fidelidade em Clientes, com link individual, QR Code e download PNG',
           'Mapa do Olhar (Cílios + Sobrancelhas I·A·C), Caixa com despesas e Alerta da Cola',
-          'Bônus incluso: toda a Biblioteca A4 (18 materiais + 50 Fichas de Treino + 50 Mapas + 50 Atividades 1:1)'
+          'Biblioteca A4 inclusa com 23 materiais e 165 páginas por edição'
         ]
       }
     ]
@@ -72,8 +73,8 @@ const plans = B.planMode === 'dual'
         checkoutUrl: B.checkoutUrlPro,
         pro: true,
         items: [
-          'Aplicativo completo instalável no Android e iPhone (Link na Bio, Sinal 50%, WhatsApp, Fidelidade, Mapa e Caixa)',
-          'Bônus incluso: 18 materiais imprimíveis A4 + 50 Fichas de Treino + 50 Mapas + 50 Atividades 1:1'
+          'Aplicativo completo instalável no Android e iPhone (Link na Bio, sinal opcional, WhatsApp, Fidelidade, Mapa e Caixa)',
+          '23 materiais A4 com 165 páginas por edição, incluindo 50 fichas de treino, 50 mapas e 50 atividades 1:1'
         ]
       }
     ]
@@ -124,9 +125,9 @@ function renderShell() {
       <div class="lp-hero-grid">
         <div class="lp-hero-copy">
           <div class="lp-hero-main">
-            <span class="lp-eyebrow lp-reveal">App instalável · Android &amp; iPhone · Pagamento único</span>
-            <h1 class="lp-reveal">O aplicativo completo <span>do seu estúdio Lash.</span></h1>
-            <p class="lp-hero-lead lp-reveal">Link na bio com sinal de 50% no Pix, confirmação no WhatsApp (automática ou manual), Cartão Fidelidade, Mapa de Cílios e Sobrancelhas e Caixa com alerta da cola — direto na tela inicial do celular. No Plano Pro, toda a Biblioteca A4 vai junto.</p>
+            <span class="lp-eyebrow lp-reveal">Agenda · Clientes · Caixa</span>
+            <h1 class="lp-reveal">Seu estúdio Lash <span>em um só app.</span></h1>
+            <p class="lp-hero-lead lp-reveal">Receba agendamentos pelo link na bio e confirme pelo WhatsApp. O sinal é opcional. Escolha a porcentagem ou um valor fixo e veja quanto cobrar por serviço. No Pro, você também recebe a Biblioteca A4.</p>
             <div class="lp-hero-cta lp-reveal">
               <a class="lp-btn champagne" href="#oferta">Quero o aplicativo</a>
               <a class="lp-text-link" href="./app/">Testar o app agora ↗</a>
@@ -134,8 +135,8 @@ function renderShell() {
           </div>
           <div class="lp-hero-specs lp-reveal">
             <div><strong>Android &amp; iPhone</strong><span>Atalho direto na tela inicial</span></div>
-            <div><strong>Sinal 50% + WhatsApp</strong><span>QR Pix, Mercado Pago e fila</span></div>
-            <div><strong>Pagamento único</strong><span>Pro com App + Arquivos A4</span></div>
+            <div><strong>Sinal opcional</strong><span>De 1% a 100% ou valor fixo</span></div>
+            <div><strong>Pagamento único</strong><span>Pro com 23 materiais A4</span></div>
           </div>
         </div>
 
@@ -150,7 +151,7 @@ function renderShell() {
             <div class="lp-widget-body">
               <div>
                 <strong>Marina Reis</strong>
-                <small>Volume Brasileiro (Y) · Sinal 50% pronto</small>
+                <small>Volume Y · Sinal calculado</small>
               </div>
               <button type="button" class="lp-widget-btn" id="heroQuickConfirm">Confirmar ✓</button>
             </div>
@@ -162,8 +163,8 @@ function renderShell() {
     <section id="temas" class="lp-band">
       <div class="lp-wrap">
         <div class="lp-section-head">
-          <h2>Link na Bio &amp; Agendamento Online com sinal de 50%.</h2>
-          <p>Sua cliente filtra seus trabalhos com foto, escolhe apenas os dias e horários que você abriu e, se você ativar o sinal (50%, 30% ou qualquer %), o app já gera o QR Code Pix oficial e calcula o valor exato do link de cada serviço no Mercado Pago ou InfinitePay.</p>
+          <h2>Link na bio e agendamento online com sinal opcional.</h2>
+          <p>Sua cliente escolhe o serviço e um horário livre. Você decide se cobra sinal, define qualquer porcentagem de 1% a 100% ou um valor fixo. Experimente as opções na prévia.</p>
         </div>
 
         <div class="lp-theme-grid">
@@ -207,7 +208,7 @@ function renderShell() {
             <div class="lp-booking-pillars">
               <div><strong>Catálogo com fotos</strong><span>Escolha modelos prontos em 1 clique ou suba suas fotos, preços e destaque "Mais pedido".</span></div>
               <div><strong>Seus horários exatos</strong><span>Ligue e desligue cada horário aberto e bloqueie a pausa do almoço sem sobreposição.</span></div>
-              <div><strong>Sinal opcional sem erro</strong><span>Você escolhe se cobra sinal (50%, 30% ou qualquer %). O app gera o QR Pix oficial e mostra o valor exato do link de cada serviço no Mercado Pago ou InfinitePay.</span></div>
+              <div><strong>Valor exato por serviço</strong><span>O app gera o QR Code Pix e mostra quanto colocar no link de pagamento do Mercado Pago ou da InfinitePay. Se o valor mudar, você recebe um aviso.</span></div>
             </div>
 
             <div class="lp-inline-actions">
@@ -307,8 +308,8 @@ function renderShell() {
               <div>
                 <span>01</span>
                 <div>
-                  <strong>Configura 1 vez em Meu Site</strong>
-                  <p>Escolha a meta de selos, o prêmio (ex.: Design de Sobrancelhas grátis ou 30% OFF na manutenção) e ligue o carimbo automático ao finalizar o atendimento.</p>
+                  <strong>Clientes → Cartões Fidelidade</strong>
+                  <p>Configure o programa e veja o total de clientes, quantas têm selos, os prêmios prontos e o progresso de cada cartão.</p>
                 </div>
               </div>
               <div>
@@ -322,7 +323,7 @@ function renderShell() {
                 <span>03</span>
                 <div>
                   <strong>Cliente salva no celular sem app de loja</strong>
-                  <p>Baixa o Cartão PNG 1080×1920 estilo carteira digital, fixa na tela inicial do Android/iPhone e o sistema já nasce preparado para Carteira do Google (Google Wallet).</p>
+                  <p>A cliente pode baixar a imagem do cartão com QR Code ou adicionar o link à tela inicial do Android ou iPhone.</p>
                 </div>
               </div>
             </div>
@@ -330,7 +331,7 @@ function renderShell() {
             <div class="lp-inline-actions">
               <button type="button" class="lp-btn sm" id="loyaltyDemoStamp">+1 selo na prévia</button>
               <button type="button" class="lp-btn outline sm" id="loyaltyDemoReset">Reiniciar selos</button>
-              <a class="lp-text-link" href="./app/#clientes">Testar na ficha da cliente ↗</a>
+              <a class="lp-text-link" href="./app/#fidelidade">Abrir Cartões Fidelidade no app ↗</a>
             </div>
           </div>
 
@@ -409,22 +410,22 @@ function renderShell() {
     <section id="materiais" class="lp-band lp-stone-band">
       <div class="lp-wrap">
         <div class="lp-section-head">
-          <h2>Materiais Imprimíveis A4 — inclusos no Pro ou Só Arquivos no Essencial.</h2>
-          <p>Além do aplicativo, você tem acesso à Biblioteca A4 em escala real 1:1 com 50 Fichas de Treino (T01–T50), 50 Mapas (M01–M50) e 50 Atividades práticas (A01–A50). No Plano Pro já vai tudo incluso; no Essencial você leva só os arquivos.</p>
+          <h2>23 materiais A4 para o seu estúdio.</h2>
+          <p>São 165 páginas por edição. Os 18 materiais incluem fichas de estúdio, mapas e atividades. Outros 5 módulos reúnem as fichas de treino. A biblioteca acompanha o Pro e pode ser adquirida separadamente no Essencial.</p>
         </div>
 
         <div class="lp-a4-highlights">
           <div><strong>50 Fichas de Treino</strong><span>T01 a T50 em 5 módulos na aba Fichas</span></div>
           <div><strong>50 Mapas 1:1</strong><span>M01 a M50 por olho, efeitos e sobrancelhas</span></div>
           <div><strong>50 Atividades Práticas</strong><span>A01 a A50 · pinça, fans e moldes reais</span></div>
-          <div><strong>18 Arquivos A4</strong><span>Prontos para imprimir com o nome do estúdio</span></div>
+          <div><strong>23 materiais A4</strong><span>Prontos para imprimir com o nome do estúdio</span></div>
         </div>
 
         <div class="lp-kit-toolbar">
           <div class="lp-kit-filters" id="kitFilters" role="tablist" aria-label="Filtrar materiais por categoria"></div>
           <div class="lp-embla-controls">
             <button type="button" class="lp-nav-arrow" id="kitPrev" aria-label="Material anterior">←</button>
-            <span class="lp-embla-count" id="kitCount">01 / 18</span>
+            <span class="lp-embla-count" id="kitCount">01 / 23</span>
             <button type="button" class="lp-nav-arrow" id="kitNext" aria-label="Próximo material">→</button>
           </div>
         </div>
@@ -452,7 +453,7 @@ function renderShell() {
       <div class="lp-wrap">
         <div class="lp-section-head">
           <h2>Escolha levar só os Arquivos A4 ou o Aplicativo Completo + Arquivos.</h2>
-          <p>${B.isPreviewMode ? 'Pagamento único, sem mensalidade. Prévia com valores configuráveis — nenhuma cobrança é processada até a conexão do gateway de pagamento.' : 'Pagamento único, sem mensalidade, com liberação automática pelo e-mail da compra e garantia integral de ' + B.guaranteeDays + ' dias.'}</p>
+          <p>${B.isPreviewMode ? 'Pagamento único, sem mensalidade. Nesta prévia, nenhuma cobrança é processada.' : 'Pagamento único, sem mensalidade, com liberação automática pelo e-mail da compra e garantia integral de ' + B.guaranteeDays + ' dias.'}</p>
         </div>
 
         <div class="lp-plans-grid">
@@ -612,7 +613,7 @@ function selectEyeShape(shapeName) {
   $('#visagismoOut').innerHTML = `<strong>${esc(rec.style)}</strong> · Curva ${esc(rec.curve)} · ${rec.z.join('-')} mm`
 }
 
-// ---------- 2. Seletor vivo de temas + estrutura real do /agendar/ com sinal 50% ----------
+// ---------- 2. Seletor vivo de temas + estrutura real do /agendar/ com sinal opcional ----------
 let activeTheme = MINI_SITE_THEMES[0]
 let msFontMode = 'editorial'
 let msRadius = activeTheme.radius
@@ -621,6 +622,7 @@ let msServiceId = MINI_SITE_DEMO_SERVICES[0].id
 let msDayIdx = 0
 let msSlotIdx = 1
 let msConfirmed = false
+let msPercent = 50
 
 const msCategories = ['Todos', ...new Set(MINI_SITE_DEMO_SERVICES.map(s => s.category))]
 
@@ -646,8 +648,8 @@ function renderMiniSite() {
   msServiceId = pickedService.id
   const pickedDay = MINI_SITE_DEMO_DAYS[msDayIdx] || MINI_SITE_DEMO_DAYS[0]
   const pickedSlot = pickedDay.slots[msSlotIdx] || pickedDay.slots[0]
-  const depositValue = pickedService.price * 0.5
-  const balanceValue = pickedService.price - depositValue
+  const studio = { depositConfig: {enabled: msPercent > 0, percent: msPercent} }
+  const {amount: depositValue, balance: balanceValue} = deposit(studio, pickedService)
 
   box.innerHTML = `
     <div class="lp-ms-cover">
@@ -675,7 +677,7 @@ function renderMiniSite() {
             <span>
               ${sv.featured ? '<em class="lp-ms-badge">Mais pedido</em>' : ''}
               <b>${esc(sv.name)}</b>
-              <small>${esc(sv.duration)} · Sinal 50% ${money(sv.price * 0.5)}</small>
+              <small>${esc(sv.duration)} · ${msPercent ? 'Sinal ' + money(deposit(studio, sv).amount) : 'Sem sinal'}</small>
             </span>
             <span class="lp-ms-price">${money(sv.price)}</span>
           </button>
@@ -697,14 +699,17 @@ function renderMiniSite() {
         `).join('')}
       </div>
 
-      <div class="lp-ms-deposit">
-        <div>
-          <strong>Sinal de 50%: ${money(depositValue)}</strong>
-          <small>Saldo no estúdio: ${money(balanceValue)} · QR Code Pix, Mercado Pago ou InfinitePay</small>
-        </div>
+      <div class="lp-ms-cats" role="group" aria-label="Simular sinal">
+        <button type="button" class="lp-ms-cat" data-ms-percent="0" aria-label="Sem sinal">Sem sinal</button>
+        <button type="button" class="lp-ms-cat" data-ms-percent="30" aria-label="Sinal de 30%">30%</button>
+        <button type="button" class="lp-ms-cat" data-ms-percent="50" aria-label="Sinal de 50%">50%</button>
+      </div>
+      <div class="lp-ms-deposit" aria-live="polite">
+        <strong>${msPercent ? 'Sinal de '+msPercent+'% · '+money(depositValue) : 'Sem sinal'}</strong>
+        <small>Saldo no estúdio · ${money(balanceValue)}${msPercent ? ' · Pix, Mercado Pago ou InfinitePay' : ''}</small>
       </div>
 
-      ${msConfirmed ? `
+      ${msConfirmed && msPercent ? `
         <div class="lp-ms-pix-box">
           <div class="lp-ms-pix-qr">${qrSvg(`PIX-DEMO-STUDIO-AURORA-${pickedService.id}-${depositValue.toFixed(2)}`)}</div>
           <div class="lp-ms-pix-copy">
@@ -716,7 +721,7 @@ function renderMiniSite() {
       ` : ''}
 
       <button type="button" class="lp-ms-cta" id="msDemoCta">
-        ${msConfirmed ? 'Horário reservado na prévia · alterar' : `Reservar ${pickedSlot} · Sinal ${money(depositValue)}`}
+        ${msConfirmed ? 'Horário reservado na prévia · alterar' : `Reservar ${pickedSlot} · ${msPercent ? 'Sinal '+money(depositValue) : 'Sem sinal'}`}
       </button>
     </div>
   `
@@ -727,6 +732,17 @@ function renderMiniSite() {
     <div><small>Tipografia</small><strong>${msFontMode === 'moderna' ? 'Grotesca Moderna' : esc(t.fontLabel)}</strong></div>
   `
 
+  box.querySelectorAll('[data-ms-percent]').forEach(b => {
+    const selected = Number(b.dataset.msPercent) === msPercent
+    b.classList.toggle('is-picked', selected)
+    b.setAttribute('aria-pressed', String(selected))
+    b.onclick = () => {
+      msPercent = Number(b.dataset.msPercent)
+      msConfirmed = false
+      renderMiniSite()
+      box.querySelector('[data-ms-percent][aria-pressed=true]').focus({preventScroll:true})
+    }
+  })
   box.querySelectorAll('[data-ms-cat]').forEach(b => {
     b.onclick = () => { msCat = b.dataset.msCat; msConfirmed = false; renderMiniSite() }
   })
@@ -772,14 +788,13 @@ function renderLoyaltyDemo() {
         `).join('')}
       </div>
       <div class="lp-pass-qr-row">
-        <div class="lp-pass-qr">${qrSvg('https://lessalash.exemplo/fidelidade/?studio=studio-aurora&card=demo')}</div>
+        <div class="lp-pass-qr">${qrSvg(new URL('./fidelidade/', location.href).href)}</div>
         <div class="lp-pass-meta">
           <strong>Conferência rápida na bancada</strong>
-          <small>Link exclusivo da cliente: /fidelidade/?v=1</small>
+          <small><a href="./fidelidade/">Abrir cartão de demonstração ↗</a></small>
           <div class="lp-pass-pills">
             <span>Salvar Cartão PNG</span>
             <span>Tela Inicial</span>
-            <span>Google Wallet (pronto)</span>
           </div>
         </div>
       </div>
@@ -986,13 +1001,13 @@ function renderWaModeStrip() {
     tBadge.classList.remove('is-manual')
     rBadge.textContent = 'Pré-programado · 10:00'
     rBadge.classList.remove('is-manual')
-    hint.textContent = 'No modo Automático, as mensagens de amanhã e retorno ficam pré-programadas para disparo em segundo plano ao conectar a WhatsApp Cloud API oficial (com botão manual de fallback na fila).'
+    hint.textContent = 'No modo automático, programe confirmações e retornos. O envio depende da conexão com a API oficial do WhatsApp. Você também pode enviar manualmente.'
   } else {
     tBadge.textContent = 'Manual · 1 clique'
     tBadge.classList.add('is-manual')
     rBadge.textContent = 'Manual · 1 clique'
     rBadge.classList.add('is-manual')
-    hint.textContent = 'No modo Manual, o app monta a fila de amanhã e de manutenção com os dados de cada cliente e abre seu WhatsApp pronto em 1 clique — sem mensalidade e sem risco de bloqueio.'
+    hint.textContent = 'No modo Manual, o app monta a fila de amanhã e de manutenção com os dados de cada cliente e abre seu WhatsApp pronto com um toque.'
   }
 }
 
