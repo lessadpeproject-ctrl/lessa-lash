@@ -1,3 +1,4 @@
+import {needsOnboarding,openOnboarding} from './onboarding.js'
 import {installButton} from './install-pwa.js'
 import {openHours} from './studio-tools.js'
 import {checkCatalog,enrich} from './catalog.js'
@@ -73,9 +74,9 @@ function render(){
  const authBtnLabel=authState.user
   ?(authState.activePlan?`${planLabel(authState.activePlan)} ativo`:'Minha conta')
   :'Entrar com minha compra'
- main.innerHTML=`<aside><a href="../">${logo}</a><nav>${tabs.map((t,i)=>`<a href="#${t.toLowerCase()}" class="${tab()===i?'selected':''}">${icon(tabIcons[i])}${i===4?'Meu Site':t}</a>`).join('')}</nav><small>${authState.activePlan?`${planLabel(authState.activePlan)} · ${esc(authState.user?.email||'')}`:isSupabaseConfigured()?'Modo demonstração · Nuvem pronta':'Prévia local'}<br>Use apenas dados fictícios na prévia.</small></aside>
+ main.innerHTML=`<aside><a href="../">${logo}</a><nav>${tabs.map((t,i)=>`<a href="#${t.toLowerCase()}" class="${tab()===i?'selected':''}">${icon(tabIcons[i])}${i===4?'Meu Site':t}</a>`).join('')}</nav><small>${authState.activePlan?`${planLabel(authState.activePlan)} · ${esc(authState.user?.email||'')}`:demo&&isSupabaseConfigured()?'Modo demonstração · Nuvem pronta':'Prévia local'}<br>Use apenas dados fictícios na prévia.</small></aside>
  <div class="desk stack"><header class="row spread"><div class="row"><span class="avatar">${esc(s.pro[0]||s.name[0])}</span><b>${esc(s.name)}</b></div><div class="row">${installButton()}<button type="button" data-do="purchaseAccess" class="auth-btn${authState.activePlan?' active':''}">${esc(authBtnLabel)}</button><button data-do="config" aria-label="Configurações">${icon(5)}</button></div></header>
- ${demo?`<div class="banner row spread"><span>${authState.activePlan?`${planLabel(authState.activePlan)} liberado · Dados de demonstração ainda ativos`:'Modo demonstração aberto sem login · Use dados fictícios'}</span><button data-do="config">Configurar estúdio</button></div>`:'<small>Prévia neste navegador · Use apenas dados fictícios</small>'}
+ ${needsOnboarding(db,authState)||demo?`<div class="banner row spread ${authState.activePlan?'warn':''}"><span>${authState.activePlan?`${planLabel(authState.activePlan)} liberado · Conclua o cadastro do seu estúdio`:'Modo demonstração aberto sem login · Use dados fictícios'}</span><button data-do="configureStudio">Configurar meu estúdio</button></div>`:'<small>Prévia neste navegador · Use apenas dados fictícios</small>'}
  ${[today,agenda,clientView,cashView,siteView,library][tab()](ctx)}</div>`
  loadArt()
 }
@@ -135,9 +136,17 @@ function newEvent(){
 function serviceRow(s={id:crypto.randomUUID(),duration:90,price:0,interval:20}){
  return `<fieldset data-service="${s.id}" class="two">${field('Serviço','service',s.name,'text','required')}${field('Duração (min)','duration',s.duration,'number','min="1" max="1440" required')}${price(s.price)}${field('Retorno (dias)','interval',s.interval,'number','min="1" max="180" required')}<button type="button" data-do="removeService">Remover serviço</button></fieldset>`
 }
+function configureStudio(){
+ const revision=db.rev||0
+ openOnboarding(db,async result=>{
+  db=await change(d=>Object.assign(d,result),revision)
+  todaySub='resumo'
+  render()
+ })
+}
 function config(){
  const s=db.studio
- modal('Configurações',`<form class="stack" data-form="settings"><div class="two">${field('Estúdio','name',s.name,'text','required maxlength="40"')}${field('Profissional','pro',s.pro)}${phoneField(s.phone,false)}${field('Instagram','insta',s.insta)}${field('Endereço curto','address',s.address)}${field('Chave Pix · apenas fictícia','pix',s.pix)}${field('Abertura','start',s.start,'time','required')}${field('Fechamento','end',s.end,'time','required')}</div><h3>Serviços</h3><div id="services" class="stack">${db.services.map(serviceRow).join('')}</div><button type="button" data-do="addService">＋ Serviço</button><button class="primary">Salvar configurações</button></form><hr><div class="row">${zero}<button data-do="restore">Restaurar dados de demonstração</button></div>`)
+ modal('Configurações',`<button type="button" data-do="configureStudio">Assistente inicial do estúdio</button><hr><form class="stack" data-form="settings"><div class="two">${field('Estúdio','name',s.name,'text','required maxlength="40"')}${field('Profissional','pro',s.pro)}${phoneField(s.phone,false)}${field('Instagram','insta',s.insta)}${field('Endereço curto','address',s.address)}${field('Chave Pix · apenas fictícia','pix',s.pix)}${field('Abertura','start',s.start,'time','required')}${field('Fechamento','end',s.end,'time','required')}</div><h3>Serviços</h3><div id="services" class="stack">${db.services.map(serviceRow).join('')}</div><button type="button" data-do="addService">＋ Serviço</button><button class="primary">Salvar configurações</button></form><hr><div class="row">${zero}<button data-do="restore">Restaurar dados de demonstração</button></div>`)
 }
 function reset(demo){
  modal(demo?'Restaurar demo':'Começar meu estúdio',`<p>Esta ação substitui todos os dados locais, inclusive fichas, fotos e caixa. Não será possível desfazer.</p><br><button data-do="replace" data-id="${+demo}" class="primary">Confirmar substituição</button>`)
@@ -151,12 +160,12 @@ function purchaseAccess(){
   modal('Minha compra · Lessa Lash',`<div class="stack">${planText}${activeItems.length?`<div class="line"><small>Licenças ativas: ${activeItems.map(i=>planLabel(i.plan_code)).join(', ')}</small></div>`:''}<div class="row"><button type="button" data-do="refreshAccess" class="primary">Verificar compras agora</button><button type="button" data-do="signOutPurchase">Sair da conta</button></div></div>`)
   return
  }
- modal('Entrar com minha compra',`<form class="stack" data-form="magicLink"><p>Informe o mesmo e-mail usado na compra da Lessa Lash. Enviaremos um link mágico de acesso sem senha. O Modo Demonstração continua livre mesmo sem entrar.</p>${field('E-mail da compra','email','','email','required placeholder="voce@exemplo.com"')}<button class="primary">Enviar link de acesso</button></form>`)
+ modal('Entrar com minha compra',`<form class="stack" data-form="magicLink"><p>Informe o mesmo e-mail usado na compra da Lessa Lash. Enviaremos um link mágico de acesso sem senha. Ao entrar pelo link do e-mail com a compra ativa, você poderá preencher o cadastro do seu estúdio.</p>${field('E-mail da compra','email','','email','required placeholder="voce@exemplo.com"')}<button class="primary">Enviar link de acesso</button><button type="button" data-do="configureStudio">Preencher cadastro do estúdio agora</button></form>`)
 }
 const actions={
  openHours:()=>openHours(db.studio,v=>save(d=>Object.assign(d.studio,v))),
- newEvent,config,purchaseAccess,
- refreshAccess:async()=>{await syncPurchaseAccess(null,false);$('dialog').close()},
+ newEvent,config,purchaseAccess,configureStudio,
+ refreshAccess:async()=>{await syncPurchaseAccess(null,false);$('dialog').close();if(needsOnboarding(db,authState))configureStudio()},
  signOutPurchase:()=>{clearAuthSession();authState={session:null,user:null,entitlements:[],activePlan:null,loading:false};$('dialog').close();render();toast('Sessão encerrada. Modo demonstração ativo.')},
  filter:id=>{windowDays=+id;render()},
  todaySub:id=>{todaySub=id;render()},
@@ -168,7 +177,7 @@ const actions={
  complete:id=>modal('Concluir atendimento',`<form class="stack" data-form="finish" data-id="${id}">${price(db.events.find(e=>e.id===id).service.price,'amount','Valor recebido (R$)')}<button class="primary">Lançar no caixa</button></form>`),
  addService:()=>$('#services').insertAdjacentHTML('beforeend',serviceRow()),
  removeService:(_,b)=>{if($('#services').children.length>1)b.closest('fieldset').remove();else toast('Mantenha um serviço.',true)},
- reset:()=>reset(false),restore:()=>reset(true),replace:id=>{focus=day();windowDays=0;todaySub='resumo';return save(d=>Object.assign(d,seed(!!+id),{site:null,publication:null}))},
+ reset:()=>reset(false),restore:()=>reset(true),replace:id=>{focus=day();windowDays=0;todaySub='resumo';return save(d=>Object.assign(d,seed(!!+id),{site:null,publication:null,onboardingCompleted:false,onboardingCompletedAt:null}))},
  ...clientActions(ctx),...cashActions(ctx),...waActions(ctx),...siteActions(ctx),...materialActions(ctx)
 }
 const forms={
@@ -215,9 +224,17 @@ render()
  }else if(authState.session){
   await syncPurchaseAccess(authState.session,true)
  }
- if(new URLSearchParams(location.search).get('entrar')==='1'&&!authState.user){
-  purchaseAccess()
+ const url=new URL(location.href)
+ const login=url.searchParams.get('entrar')==='1'
+ const setup=url.searchParams.get('configurar')==='1'
+ if(login||setup){
+  url.searchParams.delete('entrar')
+  url.searchParams.delete('configurar')
+  history.replaceState(history.state,'',url)
  }
+ if(login&&!authState.user){
+  purchaseAccess()
+ }else if(setup||needsOnboarding(db,authState))configureStudio()
 })()
 if('serviceWorker' in navigator){
  async function install(){

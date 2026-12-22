@@ -58,7 +58,7 @@ export function trainingCard(item,studio){
  let url
  try{url=new URL(item.file.replace(/^(?:\.\.\/|\.\/)?materiais\//,''),catalog)}catch{return ''}
  if(url.origin!==catalog.origin||!url.pathname.startsWith(new URL('.',catalog).pathname)||url.username||url.password)return ''
- url.search=new URLSearchParams({ficha:item.code,studio:studio.name})
+ url.search=new URLSearchParams({ficha:item.code,studio:studio.name,pro:studio.pro||''})
  const open=esc(url.href)
  url.searchParams.set('print','1')
  return `<article class="panel stack"><span class="kicker">${esc(item.code)} · ${esc(item.level)}</span>

@@ -1,4 +1,4 @@
-const cacheName='lash-local-v13'
+const cacheName='lash-local-v14'
 const vendor=[
  './vendor/gsap.min.js','./vendor/ScrollTrigger.min.js','./vendor/Flip.min.js',
  './vendor/lenis.min.js','./vendor/lenis.css',
@@ -13,7 +13,7 @@ const editorial=[
 const shell=[
  './','./app/','./agendar/','./fidelidade/','./obrigado/','./termos/','./privacidade/','./reembolso/','./manifest.webmanifest',
  ...['tokens','landing','app','print','legal'].map(n=>'./css/'+n+'.css'),
- ...['app','booking','loyalty','loyalty-page','pix-brcode','install-pwa','studio-tools','catalog','model-editor','brand-config','clients','eye-map','finance','landing','landing-data','legal-page','materials','qr','sales-tracking','seed-data','signature-pad','site-builder','storage','supabase-client','ui-utils','whatsapp'].map(n=>'./js/'+n+'.js'),
+ ...['app','onboarding','booking','loyalty','loyalty-page','pix-brcode','install-pwa','studio-tools','catalog','model-editor','brand-config','clients','eye-map','finance','landing','landing-data','legal-page','materials','qr','sales-tracking','seed-data','signature-pad','site-builder','storage','supabase-client','ui-utils','whatsapp'].map(n=>'./js/'+n+'.js'),
  ...vendor,
  ...editorial,
  ...["meu-site-modelos","agendar-vitrine","hoje-whatsapp","agenda","mapa-olhar","caixa-fichas"].map(n=>'./assets/screens/screen-'+n+'.webp'),

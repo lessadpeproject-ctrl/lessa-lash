@@ -128,6 +128,7 @@ export function paymentPanel(s,service,reference){
    pix=qrSvg(code,{label:'Pix do sinal'})+copyBtn(code,'Pix Copia e Cola')
   }catch{pix=`<small>QR indisponível. Confira os dados com o estúdio.</small>${copyBtn(s.pix,'Copiar chave Pix')}`}
  }
+ if(!pix&&!link&&!d.handle)return `<article class="stack payment"><h2>Sinal de ${money(amount)}</h2><small>Combine o pagamento com o estúdio para confirmar a reserva.</small>${wa(s.phone||'','Como posso pagar o sinal de '+money(amount)+' para '+service.name+'?','Perguntar pelo WhatsApp')}</article>`
  const proof=`Olá! Quero enviar o comprovante do sinal de ${money(amount)} para ${service.name}.`
  return `<article class="stack payment"><h2>Sinal de ${money(amount)}</h2><small>Saldo no estúdio · ${money(balance)}</small>
  ${pix}${link?`<a class="btn primary" href="${esc(link.href)}" target="_blank" rel="noreferrer">Pagar sinal de ${money(amount)} via ${link.label} ↗</a><small>Confira o valor e o recebedor antes de pagar.</small>`:d.handle?`<b>InfinitePay · $${esc(d.handle)}</b>${wa(s.phone||'','Pode enviar o link InfinitePay para o sinal de '+money(amount)+'?','Solicitar link InfinitePay')}`:''}
