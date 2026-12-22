@@ -55,7 +55,7 @@ const plans = B.planMode === 'dual'
         pro: true,
         items: [
           'Aplicativo Lessa Lash instalável na tela inicial (Android e iPhone)',
-          'Link na Bio com 5 temas, horários exatos e Sinal de 50% (QR Pix, Mercado Pago e InfinitePay)',
+          'Link na Bio com 5 temas, horários exatos e Sinal configurável (50%, 30% ou qualquer % com valor calculado por serviço)',
           'Central WhatsApp (Automático pré-programado ou Manual 1 clique) + Agenda inteligente',
           'Cartão Fidelidade Digital com link da cliente, QR Code e download PNG',
           'Mapa do Olhar (Cílios + Sobrancelhas I·A·C), Caixa com despesas e Alerta da Cola',
@@ -163,7 +163,7 @@ function renderShell() {
       <div class="lp-wrap">
         <div class="lp-section-head">
           <h2>Link na Bio &amp; Agendamento Online com sinal de 50%.</h2>
-          <p>Sua cliente filtra seus trabalhos com foto, escolhe apenas os dias e horários que você abriu e já recebe o QR Code Pix oficial de 50% ou link do Mercado Pago e InfinitePay.</p>
+          <p>Sua cliente filtra seus trabalhos com foto, escolhe apenas os dias e horários que você abriu e, se você ativar o sinal (50%, 30% ou qualquer %), o app já gera o QR Code Pix oficial e calcula o valor exato do link de cada serviço no Mercado Pago ou InfinitePay.</p>
         </div>
 
         <div class="lp-theme-grid">
@@ -207,7 +207,7 @@ function renderShell() {
             <div class="lp-booking-pillars">
               <div><strong>Catálogo com fotos</strong><span>Escolha modelos prontos em 1 clique ou suba suas fotos, preços e destaque "Mais pedido".</span></div>
               <div><strong>Seus horários exatos</strong><span>Ligue e desligue cada horário aberto e bloqueie a pausa do almoço sem sobreposição.</span></div>
-              <div><strong>Sinal 50% sem taxa extra</strong><span>QR Code Pix oficial automático + opção de link ou InfiniteTag do Mercado Pago e InfinitePay.</span></div>
+              <div><strong>Sinal opcional sem erro</strong><span>Você escolhe se cobra sinal (50%, 30% ou qualquer %). O app gera o QR Pix oficial e mostra o valor exato do link de cada serviço no Mercado Pago ou InfinitePay.</span></div>
             </div>
 
             <div class="lp-inline-actions">

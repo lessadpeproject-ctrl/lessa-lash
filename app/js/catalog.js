@@ -48,7 +48,7 @@ export function checkCatalog({services,studio:s}){
  if(d?.handle&&!/^[a-z0-9_-]{1,60}$/i.test(d.handle))throw Error('Confira sua InfiniteTag sem $.')
  if(d?.enabled){
   if(!s.pix&&!d.link&&!d.handle&&visible(services).some(x=>!x.paymentUrl))throw Error('Configure uma forma de pagamento para todos os serviços visíveis.')
-  if(d.type==='fixed'?!(d.fixed>0):![20,30,50,100].includes(d.percent))throw Error('Confira o valor do sinal.')
+  if(d.type==='fixed'?!(d.fixed>0):!(Number.isFinite(d.percent)&&d.percent>=1&&d.percent<=100))throw Error('Confira o valor do sinal.')
   if(s.pix)brCode({key:s.pix,name:d.receiver||s.name,city:d.city,cents:1})
  }
  if(s.loyaltyConfig?.enabled&&!s.loyaltyConfig.reward.trim())throw Error('Informe o prêmio de fidelidade.')

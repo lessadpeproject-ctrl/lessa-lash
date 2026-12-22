@@ -22,12 +22,36 @@ export function brCode({key,name,city,cents,txid='***'}){
  return payload+crc16(payload)
 }
 export function deposit(studio,service){
- const d=studio.depositConfig
- const total=Math.round(Number(service?.price||0)*100)
- const enabled=d?.enabled??!!studio.pix
- const requested=d?.type==='fixed'?Math.round(d.fixed*100):Math.round(total*(d?.percent??50)/100)
- const cents=enabled?Math.max(0,Math.min(total,requested)):0
+ const d=studio?.depositConfig
+ const total=Math.max(0,Math.round(Number(service?.price||0)*100))
+ const enabled=d?Boolean(d.enabled):Boolean(studio?.pix)
+ if(!enabled||!total)return {cents:0,amount:0,balance:total/100,percent:0}
+ const rawPct=Number(d?.percent)
+ const pct=Number.isFinite(rawPct)?Math.max(1,Math.min(100,rawPct)):50
+ const requested=d?.type==='fixed'?Math.round(Math.max(0,Number(d?.fixed||0))*100):Math.round(total*pct/100)
+ const cents=Math.max(0,Math.min(total,requested))
  return {cents,amount:cents/100,balance:(total-cents)/100,percent:total?Math.round(10000*cents/total)/100:0}
+}
+export function depositGuide(studio,service){
+ const d=studio?.depositConfig
+ const enabled=d?Boolean(d.enabled):Boolean(studio?.pix)
+ const calc=deposit(studio,service)
+ const rawUrl=String(service?.paymentUrl||'').trim()
+ const link=paymentLink(rawUrl)
+ const invalidUrl=Boolean(rawUrl&&!link)
+ const savedCents=service?.paymentUrlCents
+ const staleLink=Boolean(enabled&&link&&typeof savedCents==='number'&&Number.isFinite(savedCents)&&savedCents>0&&savedCents!==calc.cents)
+ return {
+  enabled,
+  cents:calc.cents,
+  amount:calc.amount,
+  balance:calc.balance,
+  percent:calc.percent,
+  link,
+  staleLink,
+  previousAmount:staleLink?savedCents/100:null,
+  invalidUrl
+ }
 }
 export function paymentLink(value){
  if(!value)return null

@@ -274,7 +274,7 @@ export const APP_MODULES = [
   ['02', 'Agenda & Horários', 'agenda', 'Visão diária/semanal, escolha exata dos horários abertos, bloqueio de almoço e trava de conflitos.'],
   ['03', 'Mapa Cílios + Sobrancelhas', 'clientes', 'Mapa de cílios + diagrama I·A·C de sobrancelhas, anamnese digital e Cartão Fidelidade da cliente.'],
   ['04', 'Caixa, Despesas & Cola', 'caixa', 'Entradas, despesas por categoria, fixas mensais, reposição de estoque e alerta de validade da cola.'],
-  ['05', 'Meu Site & Sinal 50%', 'site', 'Link próprio, catálogo visual com fotos, 5 temas, QR Pix 50% automático, Mercado Pago e InfinitePay.'],
+  ['05', 'Meu Site & Sinal', 'site', 'Link próprio, catálogo visual com fotos, 5 temas, sinal opcional (qualquer % com valor exato por serviço), QR Pix, Mercado Pago e InfinitePay.'],
   ['06', 'Biblioteca A4 (Inclusa no Pro)', 'fichas', '18 materiais A4 + 50 Fichas de Treino + 50 Mapas + 50 Atividades 1:1 já com o nome do seu estúdio.']
 ]
 
@@ -328,7 +328,7 @@ export function transitionWaSimulation(state, action) {
 export const FAQ_ITEMS = (guaranteeDays = 7) => [
   ['O aplicativo funciona no Android, no iPhone e no computador?', 'Sim. Você adiciona o Lessa Lash direto na tela inicial do Android (Chrome) ou do iPhone (Safari) com o guia passo a passo dentro do próprio app, além de abrir normalmente no computador.'],
   ['Como funciona o WhatsApp Automático vs. Manual?', 'Na Central WhatsApp você escolhe entre modo Manual (1 clique para abrir a mensagem pronta no WhatsApp) ou Automático pré-programado para confirmações de amanhã e retornos de manutenção. O modo Manual funciona imediatamente sem custo; o envio em segundo plano roda assim que o número oficial WhatsApp Cloud API for conectado na nuvem.'],
-  ['Como funciona o sinal de 50% no agendamento?', 'No app você liga o sinal (50%, 30%, 20%, 100% ou valor fixo). O seu link de agendamento gera automaticamente o QR Code Pix oficial e o Copia e Cola com o valor exato do sinal, além de aceitar seu link ou InfiniteTag do Mercado Pago e InfinitePay para cartão e Pix.'],
+  ['Como funciona o sinal no agendamento?', 'Você decide se quer cobrar sinal ou não e escolhe qualquer porcentagem (50%, 30%, 40%, 100% ou valor fixo). No Pix, o app gera automaticamente o QR Code oficial e o Copia e Cola; para Mercado Pago e InfinitePay, o app calcula e mostra o valor exato do link de cada serviço e avisa se você mudar o preço ou a porcentagem depois.'],
   ['A cliente consegue salvar o Cartão Fidelidade no celular?', 'Sim. Cada cliente recebe um link próprio com os selos e QR Code de conferência, pode baixar o cartão em imagem PNG de carteira digital, fixar na tela inicial e a arquitetura já está pronta para Carteira do Google (Google Wallet).'],
   ['Posso comprar só os arquivos imprimíveis A4 ou só o aplicativo?', 'No Plano Essencial (R$ 19,90) você leva apenas os arquivos imprimíveis A4 (18 materiais, 50 Fichas de Treino, 50 Mapas e 50 Atividades 1:1). No Plano Pro (R$ 37,90) você leva o Aplicativo Completo + toda a Biblioteca A4 como bônus, em pagamento único.'],
   ['Como funciona a garantia?', `Pagamento único, sem mensalidade, com garantia integral de ${guaranteeDays} dias após a compra (CDC Art. 49). Nesta prévia, nenhuma cobrança é processada.`]

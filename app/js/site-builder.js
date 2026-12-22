@@ -1,5 +1,5 @@
 import {studioTools,openHours,editTool,estimate} from './studio-tools.js'
-import {editor,identity,editDraft,bindEditor} from './model-editor.js'
+import {editor,identity,editDraft,bindEditor,refreshDepositGuides} from './model-editor.js'
 import {gallery,checkCatalog,visible,handleFallback} from './catalog.js'
 import {rpc} from './supabase-client.js'
 import {$,esc,money,wa,digits,field,values,toast,slugify,download} from './ui-utils.js'
@@ -69,7 +69,7 @@ export function siteView({db,account}){
  <div class="qrbox"><div id="qr">${qrSvg(link)}</div><button type="button" data-do="qrDownload">Baixar QR Code</button></div></section>
  <div class="seg"><button type="button" data-do="siteMode" data-id="edit" class="on">Editar</button><button type="button" data-do="siteMode" data-id="view">Ver prévia</button></div>
  <div class="builder" id="builder"><form class="stack" id="siteForm" data-form="saveSite">
- ${editor(draft.services)}${identity(draft.studio)}${studioTools(draft)}
+ ${editor(draft.services,draft.studio)}${identity(draft.studio)}${studioTools(draft)}
  <section class="panel stack"><h2>1 · Estilo pronto</h2><div class="themes">${themes.map(t=>`<label class="theme"><input type="radio" name="theme" value="${t.id}" ${sd.theme===t.id?'checked':''}><span class="sw" style="background:${t.bg};border-color:${t.border}"><i style="background:${t.accent}"></i><i style="background:${t.text}"></i></span><b>${t.name}</b></label>`).join('')}</div></section>
  <section class="panel stack"><h2>2 · Cor, botões e fonte</h2><div class="two"><label>Cor de destaque<input type="color" name="accent" value="${sd.accent}"></label>${radios('Fonte dos títulos','font',[['editorial','Editorial'],['moderna','Moderna']],sd.font)}</div>${radios('Formato dos botões','button',[['round','Arredondado'],['pill','Pílula'],['square','Editorial reto']],sd.button)}</section>
  <section class="panel stack"><h2>3 · Fotos</h2><div class="two">${one('avatar','Foto de perfil ou logo')}${one('cover','Foto de capa')}</div><label>Galeria · até 4 fotos<input type="file" accept="image/*" multiple data-upload="gallery"></label><div class="thumbs" id="thumbs">${thumbs()}</div></section>
@@ -83,11 +83,23 @@ export function siteActions(ctx){
  const preview=id=>{
   const el=$('#sitePreview');if(!el)return
   estimate(draft)
+  refreshDepositGuides(draft)
   el.innerHTML=sitePreview(draft,sd)
   const target=id&&[...el.querySelectorAll('[data-work]')].find(c=>c.dataset.work===id)
   if(target)el.scrollTop+=target.getBoundingClientRect().top-el.getBoundingClientRect().top-130
  }
  bindEditor(()=>draft,preview)
+ document.addEventListener('click',e=>{
+  const pctBtn=e.target.closest('#deposit [data-pct]')
+  if(!pctBtn||!draft)return
+  const pct=Number(pctBtn.dataset.pct)
+  const cfg=draft.studio.depositConfig??={enabled:true,type:'percent',percent:50,receiver:draft.studio.name}
+  cfg.type='percent';cfg.percent=pct
+  const typeSel=$('#deposit [name=type]'),pctInput=$('#deposit [name=percent]')
+  if(typeSel)typeSel.value='percent'
+  if(pctInput)pctInput.value=String(pct)
+  preview()
+ })
  const link=()=>{
   const url=ctx.db.publication?.url||siteLink({...ctx.db,site:sd})
   $('#siteUrl').textContent=url;$('#copyLink').dataset.copy=url;$('#openSite').href=url;$('#qr').innerHTML=qrSvg(url)

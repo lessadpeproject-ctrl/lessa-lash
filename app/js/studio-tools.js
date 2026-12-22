@@ -1,8 +1,10 @@
 import {esc,modal,field,select,money,copyBtn,wa,toast} from './ui-utils.js'
 import {clock,minutes} from './storage.js'
-import {deposit,brCode,paymentLink} from './pix-brcode.js'
+import {deposit,depositGuide,brCode,paymentLink} from './pix-brcode.js'
+import {visible} from './catalog.js'
 import {qrSvg} from './qr.js'
 
+const brl=n=>'R$ '+Number(n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})
 const toggle=(title,key,on)=>`<label class="switch"><input type="checkbox" name="${key}" ${on?'checked':''}><span></span>${title}</label>`
 export function openHours(s,save){
  if(!s.start||!s.end||s.start>=s.end)return toast('Confira o expediente.',true)
@@ -40,21 +42,29 @@ export function openHours(s,save){
 
 export function studioTools({studio:s,services}){
  const d=s.depositConfig||{enabled:!!s.pix,percent:50,type:'percent'},l=s.loyaltyConfig
+ const pct=Number.isFinite(Number(d.percent))?Math.max(1,Math.min(100,Number(d.percent))):50
  return `<section class="panel stack" data-tool="depositConfig" id="deposit"><h2>Sinal e pagamento</h2>
- ${toggle('Cobrar sinal no agendamento','enabled',d.enabled)}
- <div class="two">${select('Cálculo','type',[['percent','Percentual'],['fixed','Valor fixo']],d.type)}
- ${select('Percentual','percent',[50,30,20,100].map(n=>[n,n+'%']),d.percent)}
- ${field('Valor fixo (R$)','fixed',d.fixed||'','number','min="0" max="999999" step=".01"')}
+ ${toggle('Cobrar sinal antes do atendimento','enabled',d.enabled)}
+ <p class="deposit-off" id="depositOffNote" ${d.enabled?'hidden':''}>Sinal desligado · Suas clientes agendam sem pagamento prévio e acertam 100% no estúdio.</p>
+ <div class="stack" id="depositBody" ${d.enabled?'':'hidden'}>
+ <div class="two">${select('Cálculo','type',[['percent','Percentual (%)'],['fixed','Valor fixo (R$)']],d.type||'percent')}
  ${select('Simular serviço','simulate',services.map(x=>[x.id,x.name]))}</div>
+ <div class="stack" id="depositPctWrap">
+ <div class="row pct-chips">${[20,30,40,50,100].map(n=>`<button type="button" data-pct="${n}" aria-pressed="${pct===n}">${n}%</button>`).join('')}</div>
+ ${field('Porcentagem personalizada (1% a 100%)','percent',pct,'number','min="1" max="100" step="any"')}
+ </div>
+ ${field('Valor fixo (R$)','fixed',d.fixed||'','number','min="0" max="999999" step=".01"')}
  <output class="estimate" id="depositTotal"></output>
+ <div class="stack deposit-summary" id="depositServices"></div>
  <small>Use a chave Pix de Identidade e horários. Preencha os dados do recebedor para gerar o QR Code. Em testes, use dados fictícios.</small>
  <div class="two">${field('Recebedor','receiver',d.receiver||s.name)}${field('Cidade','city',d.city)}</div>
- <b>Cartão + Pix</b><p>Mercado Pago e InfinitePay são duas opções simples. Cole o link público geral ou substitua por serviço. Confira os valores no provedor.</p>
- ${field('Link de pagamento','link',d.link,'url','placeholder="https://"')}
+ <b>Cartão + Pix</b><p>Mercado Pago e InfinitePay são duas opções simples. Crie links com o valor exato de cada serviço em Meus Trabalhos &amp; Modelos ou cole um link geral abaixo.</p>
+ ${field('Link de pagamento geral (opcional)','link',d.link,'url','placeholder="https://"')}
  ${field('InfiniteTag sem $','handle',d.handle,'text','pattern="[a-zA-Z0-9_\\-]+"')}
  <small>Só com a tag, a cliente pede o link pelo WhatsApp. Para abrir o pagamento direto, cole o link. Nunca cole credenciais.</small>
  <details><summary>Conectar via API oficial (Mercado Pago / InfinitePay)</summary>
- <p>1. Configure a conta no provedor. 2. No servidor, crie o pedido com o valor do sinal via Checkout Pro ou Pix do Mercado Pago, ou envie a tag e os itens para /links da InfinitePay. 3. Valide a transação no provedor (na InfinitePay, /payment_check) antes de confirmar. Esta prévia usa conferência manual.</p></details></section>
+ <p>1. Configure a conta no provedor. 2. No servidor, crie o pedido com o valor do sinal via Checkout Pro ou Pix do Mercado Pago, ou envie a tag e os itens para /links da InfinitePay. 3. Valide a transação no provedor (na InfinitePay, /payment_check) antes de confirmar. Esta prévia usa conferência manual.</p></details>
+ </div></section>
  <section class="panel stack" data-tool="loyaltyConfig" id="loyalty"><h2>Cartão Fidelidade Digital</h2>
  ${toggle('Ativar fidelidade','enabled',l.enabled)}
  ${select('Meta de selos','goal',[5,6,8,10],l.goal)}
@@ -66,17 +76,46 @@ export function editTool(el,draft){
  const key=el.closest('[data-tool]')?.dataset.tool
  if(!key||el.name==='simulate')return
  const cfg=draft.studio[key]??={type:'percent',percent:50,enabled:!!draft.studio.pix,receiver:draft.studio.name}
- cfg[el.name]=el.type==='checkbox'?el.checked:['percent','fixed','goal'].includes(el.name)?Number(el.value):el.value.trim()
+ if(el.type==='checkbox')cfg[el.name]=el.checked
+ else if(el.name==='percent'){
+  const n=Number(el.value)
+  cfg.percent=Number.isFinite(n)?Math.max(1,Math.min(100,n)):50
+ }else if(['fixed','goal'].includes(el.name)){
+  cfg[el.name]=Number(el.value)
+ }else{
+  cfg[el.name]=el.value.trim()
+ }
 }
 export function estimate(draft){
  const out=document.querySelector('#depositTotal')
  if(!out)return
+ const d=draft.studio.depositConfig||{enabled:!!draft.studio.pix,percent:50,type:'percent'}
+ const on=Boolean(d.enabled)
+ const body=document.querySelector('#depositBody'),off=document.querySelector('#depositOffNote')
+ if(body)body.hidden=!on
+ if(off)off.hidden=on
  const picker=document.querySelector('[name=simulate]'),id=picker.value
  picker.innerHTML=draft.services.map(s=>`<option value="${esc(s.id)}" ${s.id===id?'selected':''}>${esc(s.name)}</option>`).join('')
- const {amount,balance}=deposit(draft.studio,draft.services.find(x=>x.id===picker.value))
- out.textContent=`Sinal ${money(amount)} · No estúdio ${money(balance)}`
- const fixed=document.querySelector('#deposit [name=type]').value==='fixed'
- for(const n of ['percent','fixed'])document.querySelector('#deposit [name='+n+']').closest('label').hidden=(n==='percent')===fixed
+ const chosen=draft.services.find(x=>x.id===picker.value)||draft.services[0]
+ const {amount,balance}=deposit(draft.studio,chosen)
+ out.textContent=on?`Sinal ${brl(amount)} · Restante no estúdio ${brl(balance)}`:'Sinal desligado'
+ const fixed=(d.type||'percent')==='fixed'
+ const pctWrap=document.querySelector('#depositPctWrap')
+ if(pctWrap)pctWrap.hidden=fixed
+ const fixedLabel=document.querySelector('#deposit [name=fixed]')?.closest('label')
+ if(fixedLabel)fixedLabel.hidden=!fixed
+ document.querySelectorAll('#deposit [data-pct]').forEach(b=>b.setAttribute('aria-pressed',!fixed&&Number(b.dataset.pct)===Number(d.percent)))
+ const listEl=document.querySelector('#depositServices')
+ if(listEl){
+  const generalLink=paymentLink(d.link)
+  const items=visible(draft.services)
+  listEl.innerHTML=`<b>Valor do sinal por serviço (${items.length})</b>`+items.map(sv=>{
+   const g=depositGuide(draft.studio,sv)
+   const badge=g.staleLink?'<span class="badge warn-badge">Atualizar link!</span>':g.link||generalLink?'<span class="badge ok-badge">Link pronto</span>':'<span class="badge">Só Pix</span>'
+   const guideText=g.cents>0?`Crie link de <b>${brl(g.amount)}</b>`:'Preço R$ 0,00'
+   return `<div class="line row spread"><span><b>${esc(sv.name)}</b><small>${brl(sv.price)} → ${guideText}</small></span>${badge}</div>`
+  }).join('')
+ }
 }
 export function paymentPanel(s,service,reference){
  const d=s.depositConfig||{}, {cents,amount,balance}=deposit(s,service)

@@ -89,7 +89,9 @@ main.onsubmit=async e=>{
    applyTheme(site)
    const msg=`Oi! Sou ${name}. Agendei ${booked.serviceName} para ${date(when)} às ${time} no ${booked.studioName}. Podemos confirmar?`
    const retry='./?estudio='+encodeURIComponent(site.slug)+'&online=1'
-   main.innerHTML=`<div class="site"><section class="panel stack s-confirm">${check}<h1>${booked.pixKey||deposit(db.studio,service).cents?'Aguardando sinal':'Agendamento confirmado'}</h1><p>${esc(booked.serviceName)} · ${date(when)} às ${time}${site.blocks.prices&&booked.price!=null?' · '+money(booked.price):''}</p><p>Reserva registrada no estúdio.</p>${paymentPanel({...db.studio,pix:booked.pixKey||''},{...service,price:booked.price??service.price},booked.id||'')}${wa(booked.studioPhone,msg,'Enviar confirmação por WhatsApp')||copyBtn(msg,'Copiar confirmação')}<a href="${retry}">Agendar outro horário</a></section></div>`
+   const bookedStudio={...db.studio,pix:booked.pixKey||''},bookedService={...service,price:booked.price??service.price}
+   const hasDeposit=deposit(bookedStudio,bookedService).cents>0
+   main.innerHTML=`<div class="site"><section class="panel stack s-confirm">${check}<h1>${hasDeposit?'Aguardando sinal':'Agendamento confirmado'}</h1><p>${esc(booked.serviceName)} · ${date(when)} às ${time}${site.blocks.prices&&booked.price!=null?' · '+money(booked.price):''}</p><p>Reserva registrada no estúdio.</p>${paymentPanel(bookedStudio,bookedService,booked.id||'')}${wa(booked.studioPhone,msg,'Enviar confirmação por WhatsApp')||copyBtn(msg,'Copiar confirmação')}<a href="${retry}">Agendar outro horário</a></section></div>`
    scrollTo(0,0)
    return
   }

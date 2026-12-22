@@ -1,4 +1,4 @@
-const cacheName='lash-local-v12'
+const cacheName='lash-local-v13'
 const vendor=[
  './vendor/gsap.min.js','./vendor/ScrollTrigger.min.js','./vendor/Flip.min.js',
  './vendor/lenis.min.js','./vendor/lenis.css',
