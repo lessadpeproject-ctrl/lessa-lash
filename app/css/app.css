@@ -419,3 +419,75 @@ dialog:has(#setup)>div:first-child{margin-bottom:10px}
  .setup-list>div{grid-template-columns:1fr 105px}
  .setup-done button{width:100%}
 }
+
+/* Gestão de clientes e fidelidade */
+.client-stats .panel{padding:15px 20px;display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:2px 12px}
+.client-stats b{grid-column:1/-1}
+.client-stats strong{margin:0}
+.client-stats small{color:inherit}
+
+.client-tabs{margin-bottom:-5px}
+#profileList{gap:4px}
+#profileList>b{font-size:12px;color:var(--text-muted);padding:4px 8px}
+#profileList [data-do=profile]{width:100%;gap:9px}
+#profileList .avatar{flex:none;width:32px;height:32px}
+#profileList [data-do=profile]>span+span{flex:1}
+#profileList small{font-weight:500}
+.card-progress{display:grid;gap:6px;flex:1;font-size:13px}
+.card-progress .meter{display:block;height:6px;background:#eaded5}
+.card-progress .meter i{background:var(--accent-hover)}
+.card-progress.is-ready{color:#216449}
+.card-progress.is-ready i{background:var(--success)}
+#profileList .card-progress{font-size:11px;gap:4px;margin-top:4px}
+#profileList .meter{height:4px;background:#e1d2c6}
+.loyalty-panel,#cardResults{gap:13px}
+.program{padding:14px 20px;border-left:4px solid var(--accent)}
+.program h2{font:700 26px/1.1 var(--serif);margin:2px 0}
+#searchCards{margin:0}
+.pass-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,304px),1fr));gap:14px;align-items:start}
+.client-pass{padding:18px;gap:14px}
+.client-pass.ready{border-color:#abc8b4;background:linear-gradient(150deg,#f1faf4,white 60%)}
+.client-pass .stamps{margin-inline:auto;max-width:350px;grid-template-columns:repeat(var(--cols),1fr);gap:8px}
+.client-pass .stamps span{max-width:46px;font-size:14px}
+.client-pass .stamps .inked{font-size:21px}
+.client-pass.ready .stamps .inked{background:var(--success)}
+.pass-count{display:flex;align-items:center;gap:12px}
+.pass-grid .client-pass h2{font-size:24px}
+.pass-grid .client-pass .stamps{grid-template-columns:repeat(6,1fr);gap:6px}
+.pass-grid :is(.stamps[data-goal="5"],.stamps[data-goal="10"]){grid-template-columns:repeat(5,1fr);max-width:245px}
+.pass-grid .stamps[data-goal="8"]{grid-template-columns:repeat(4,1fr);max-width:196px}
+.pass-state{font-size:11px;font-weight:700;color:#844635;background:var(--bg-subtle);border-radius:20px;padding:5px 9px}
+.ready .pass-state{color:#1c5e41;background:#ddefe3}
+.pass-actions,.pass-share{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.pass-actions button,.pass-share>*{padding:8px 11px;font-size:12px;min-height:44px}
+.pass-grid .pass-actions{gap:5px}
+.pass-grid .pass-actions button{padding-inline:6px}
+.pass-grid .pass-actions [data-id="-1"]{min-width:40px}
+@media(min-width:961px){.profiles>section{max-height:85dvh}}
+.pass-grid .pass-actions .open-profile{padding-inline:2px}
+.pass-actions [data-id="1"]{background:var(--bg-subtle);color:#7c392e}
+.pass-actions [data-id="-1"]{min-width:44px}
+.pass-actions [data-id=redeem]:enabled{color:white;background:var(--success);border-color:var(--success)}
+.pass-actions .open-profile{background:none;border:none;color:#894437;margin-left:auto}
+.pass-share{border-top:1px solid var(--border);padding-top:6px;justify-content:space-between}
+.pass-share>*{background:none;border:0;padding:6px 2px;color:#764337;text-decoration:none;font-weight:700}
+.pass-share .green{color:#226949}
+.pass-share>*:hover,.pass-actions .open-profile:hover{text-decoration:underline;color:var(--text-main)}
+@media(max-width:680px){
+ .clients-title>.row{width:100%}
+ .clients-title button{flex:1;padding-inline:5px}
+ .client-stats{grid-template-columns:repeat(3,1fr);gap:6px}
+ .client-stats .panel,.client-stats .panel:last-child{grid-column:auto;display:flex;flex-direction:column;align-items:flex-start;justify-content:start;padding:11px;gap:0;border-radius:14px}
+ .client-stats b{line-height:1.3;min-height:2.6em}
+ .client-stats strong{font-size:clamp(16px,4.6vw,21px)}
+ .client-stats small{font-size:11px}
+ .client-stats [data-stat=withStamps]:has(small:empty) strong{font-size:clamp(13px,4vw,17px)}
+ .client-tabs button{padding-inline:4px;font-size:12px}
+ .client-tabs button:last-child{flex:1.3}
+ .program{padding:14px;gap:4px}
+ .program button{background:none;border:0;padding:0;color:#894437;min-height:36px}
+ .pass-filters{display:grid;grid-template-columns:1fr 1fr}
+ .pass-filters button{padding-inline:4px}
+ .client-pass{padding:15px}
+ .profiles>section{max-height:310px}
+}

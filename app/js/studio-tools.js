@@ -65,12 +65,9 @@ export function studioTools({studio:s,services}){
  <details><summary>Conectar via API oficial (Mercado Pago / InfinitePay)</summary>
  <p>1. Configure a conta no provedor. 2. No servidor, crie o pedido com o valor do sinal via Checkout Pro ou Pix do Mercado Pago, ou envie a tag e os itens para /links da InfinitePay. 3. Valide a transação no provedor (na InfinitePay, /payment_check) antes de confirmar. Esta prévia usa conferência manual.</p></details>
  </div></section>
- <section class="panel stack" data-tool="loyaltyConfig" id="loyalty"><h2>Cartão Fidelidade Digital</h2>
- ${toggle('Ativar fidelidade','enabled',l.enabled)}
- ${select('Meta de selos','goal',[5,6,8,10],l.goal)}
- ${field('Prêmio','reward',l.reward)}${field('Regra ou validade','rule',l.rule)}
- ${toggle('Somar +1 selo automaticamente ao concluir atendimento','auto',l.auto)}
- <small>Compartilhe pela ficha da cliente. Cada link local mostra os selos no momento da cópia.</small></section>`
+ <section class="panel stack" id="loyalty"><h2>Cartão Fidelidade</h2>
+ <p>${l.enabled?`Ativo · ${l.goal} selos para ganhar ${esc(l.reward)}`:'Desligado'}</p>
+ <a href="#fidelidade">Gerenciar cartões em Clientes →</a></section>`
 }
 export function editTool(el,draft){
  const key=el.closest('[data-tool]')?.dataset.tool
@@ -80,7 +77,7 @@ export function editTool(el,draft){
  else if(el.name==='percent'){
   const n=Number(el.value)
   cfg.percent=Number.isFinite(n)?Math.max(1,Math.min(100,n)):50
- }else if(['fixed','goal'].includes(el.name)){
+ }else if(el.name==='fixed'){
   cfg[el.name]=Number(el.value)
  }else{
   cfg[el.name]=el.value.trim()

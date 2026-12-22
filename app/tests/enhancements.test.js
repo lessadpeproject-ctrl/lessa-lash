@@ -52,3 +52,68 @@ test('Cadastro preserva registros próprios e permite manter exemplos ou editar 
  assert.deepEqual(cleared.clients.map(c=>c.id),['minha'])
  assert.equal(cleared.ledger[0].amount,25)
 })
+
+import {loyaltySummary,loyaltyList,clientCard} from '../js/loyalty.js'
+import {stampClient} from '../js/storage.js'
+import {prepareDemoCards} from '../js/seed-data.js'
+
+test('Clientes conta pessoas, cartões parciais, prêmios, selos e resgates da demo',()=>{
+ const db=seed(),p=db.studio.loyaltyConfig
+ assert.ok(p.enabled&&p.auto)
+ assert.equal(p.goal,6)
+ assert.deepEqual(loyaltySummary(db.clients,p.goal),{
+  total:6,withStamps:5,stamps:17,progress:4,ready:1,empty:1,redemptions:1
+ })
+ assert.equal(loyaltySummary(db.clients,5).ready,2)
+ assert.equal(loyaltySummary(db.clients,8).ready,0)
+ assert.equal(seed(false).studio.loyaltyConfig.enabled,false)
+ assert.equal(loyaltySummary([],6).total,0)
+ const clean=applyOnboarding(db,setupInput)
+ assert.equal(clean.clients.length,0)
+ assert.equal(clean.studio.loyaltyConfig.enabled,false)
+})
+test('Fidelidade filtra por grupo, acento e WhatsApp, com mais selos primeiro e desempate pelo nome',()=>{
+ const {clients}=seed()
+ const ids=(q,group)=>loyaltyList(clients,6,q,group).map(c=>c.id)
+ assert.deepEqual(ids('','ready'),['0'])
+ assert.deepEqual(ids('','progress'),['1','2','3','4'])
+ assert.deepEqual(ids('','empty'),['5'])
+ assert.deepEqual(ids('(11) 00000-0002'),['2'])
+ assert.deepEqual(ids('lÁuRa'),['1'])
+ assert.deepEqual(ids('Clara','ready'),[])
+ clients[2].stamps=5
+ assert.deepEqual(ids(''),['0','2','1','3','4','5'])
+ assert.equal(clients[1].id,'1')
+})
+test('Ação de fidelidade usa o id do cartão, preserva excedentes e não afeta outra cliente',()=>{
+ const db=seed(),[marina,laura]=db.clients
+ const before=structuredClone(marina)
+ assert.match(clientCard(db,laura,'teste',true),/data-client="1" data-id="1"/)
+ assert.throws(()=>stampClient(db,'inexistente',1),/Cliente/)
+ stampClient(db,laura.id,1)
+ assert.equal(loyaltySummary(db.clients,6).ready,2)
+ stampClient(db,laura.id,1)
+ stampClient(db,laura.id,'redeem')
+ assert.equal(laura.stamps,1)
+ assert.equal(laura.redemptions.length,1)
+ assert.throws(()=>stampClient(db,laura.id,'redeem'),/faltam/)
+ stampClient(db,laura.id,-1)
+ stampClient(db,laura.id,-1)
+ assert.equal(laura.stamps,0)
+ db.studio.loyaltyConfig.enabled=false
+ assert.throws(()=>stampClient(db,laura.id,1),/em Clientes/)
+ assert.deepEqual(before,marina)
+})
+test('Só a demo antiga sem histórico recebe exemplos de fidelidade uma vez',()=>{
+ const db=seed()
+ db.studio.loyaltyConfig.enabled=false
+ assert.equal(prepareDemoCards(db),false)
+ for(const c of db.clients){delete c.cardRef;delete c.stamps;delete c.redemptions}
+ db.studio.loyaltyConfig.goal=10
+ assert.equal(prepareDemoCards(db),false)
+ db.studio.loyaltyConfig.goal=6
+ assert.equal(prepareDemoCards(db),true)
+ assert.equal(prepareDemoCards(db),false)
+ assert.equal(db.clients[0].stamps,6)
+ assert.equal(prepareDemoCards(seed(false)),false)
+})

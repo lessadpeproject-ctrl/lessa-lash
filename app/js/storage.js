@@ -1,11 +1,17 @@
 import {deposit} from './pix-brcode.js'
 import {normalize,openDay} from './catalog.js'
-import {seed} from './seed-data.js'
+import {seed,prepareDemoCards} from './seed-data.js'
 import {day,age} from './ui-utils.js'
 export const key='lash.studio.v1'
 export async function read(){
  const raw=localStorage.getItem(key)
- if(raw)return normalize(JSON.parse(raw))
+ if(raw){
+  const saved=JSON.parse(raw)
+  const upgraded=prepareDemoCards(saved)
+  normalize(saved)
+  if(upgraded)localStorage.setItem(key,JSON.stringify(saved))
+  return saved
+ }
  const db=seed();localStorage.setItem(key,JSON.stringify(db));return db
 }
 // Serialized read-modify-write. Reject stale forms from other tabs.
@@ -67,8 +73,13 @@ export function radar(db){
  }).sort((a,b)=>b.days-a.days)
 }
 
+export function stampClient(db,id,action){
+ const client=db.clients.find(c=>c.id===id)
+ if(!client)throw Error('Cliente não encontrada. Abra os cartões novamente.')
+ stamp(client,db.studio.loyaltyConfig,action)
+}
 export function stamp(client,program,action){
- if(!program?.enabled)throw Error('Ative a fidelidade em Meu Site.')
+ if(!program?.enabled)throw Error('Ative o cartão fidelidade em Clientes.')
  const count=client.stamps||0
  if(action==='redeem'){
   if(count<program.goal)throw Error('Ainda faltam selos.')

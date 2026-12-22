@@ -142,7 +142,12 @@ export function siteActions(ctx){
    sync()
    if(!slugify(sd.slug))throw Error('Escolha um nome para o link.')
    checkCatalog(draft)
-   return ctx.save(d=>{Object.assign(d,structuredClone(draft));d.site=structuredClone(sd)},'Site salvo · link atualizado')
+   return ctx.save(d=>{
+    const {studio,services}=structuredClone(draft)
+    d.studio={...studio,loyaltyConfig:d.studio.loyaltyConfig}
+    d.services=services
+    d.site=structuredClone(sd)
+   },'Site salvo · link atualizado')
   },
   publishCatalog:async(_,button)=>{
    if(!ctx.account.activePlan||!$('#siteForm').reportValidity())return
@@ -154,7 +159,7 @@ export function siteActions(ctx){
     const snapshot=structuredClone({...draft,site:sd})
     const result=await rpc('publish_studio_catalog',{p_catalog:snapshot,p_previous:ctx.db.publication?.id||null},ctx.account.session.access_token)
     const url=siteLink(snapshot)+'&online=1'
-    await ctx.save(d=>Object.assign(d,snapshot,{publication:{id:result,url}}),'Catálogo publicado · abra a versão publicada para compartilhar')
+    await ctx.save(d=>Object.assign(d,snapshot,{studio:{...snapshot.studio,loyaltyConfig:d.studio.loyaltyConfig},publication:{id:result,url}}),'Catálogo publicado · abra a versão publicada para compartilhar')
    }finally{button.disabled=false}
   },
   qrDownload:async()=>{

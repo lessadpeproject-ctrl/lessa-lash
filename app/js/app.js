@@ -25,6 +25,7 @@ const tabs=['Hoje','Agenda','Clientes','Caixa','Site','Fichas']
 const tabIcons=[0,1,2,3,8,4]
 const tab=()=>{
  if(location.hash==='#whatsapp')return 0
+ if(location.hash==='#fidelidade')return tabs.indexOf('Clientes')
  return Math.max(0,tabs.findIndex(t=>'#'+t.toLowerCase()===location.hash))
 }
 const main=$('main')
@@ -68,7 +69,7 @@ const price=(v,name='price',title='Preço (R$)')=>field(title,name,v,'number','m
 const addBtn='<button data-do="newEvent" class="primary">＋ Novo agendamento</button>'
 const zero='<button data-do="reset">Zerar e começar meu estúdio</button>'
 const stats=list=>`<div class="three stats">${list.map(([k,v],i)=>`<div class="panel${i===(tab()===3?2:1)?' highlight':''}"><div class="row spread">${k}${icon((tab()===3?[6,7,3]:[1,3,2])[i])}</div><strong>${v}</strong></div>`).join('')}</div>`
-const ctx={get account(){return authState},get db(){return db},render,save,stats,price,find}
+const ctx={get showCards(){return location.hash==='#fidelidade'},get account(){return authState},get db(){return db},render,save,stats,price,find}
 function render(){
  const {studio:s,demo}=db
  const authBtnLabel=authState.user

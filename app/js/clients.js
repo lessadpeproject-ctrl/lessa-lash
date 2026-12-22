@@ -1,5 +1,5 @@
-import {clientCard} from './loyalty.js'
-import {stamp} from './storage.js'
+import {clientCard,loyaltySummary,loyaltyList,matchesClient,progress} from './loyalty.js'
+import {stampClient} from './storage.js'
 import {compose} from './whatsapp.js'
 import {$,esc,field,phoneField,select,day,date,modal,wa,toast,digits,values,slugify,download} from './ui-utils.js'
 import {BRAND_CONFIG as B} from './brand-config.js'
@@ -76,10 +76,69 @@ function refresh(){
  draft.z.forEach((n,i)=>$('[name=z'+i+']').value=n)
  for(const k of ['curve','thick'])if(draft[k])$('[data-form=saveMap] [name='+k+']').value=draft[k]
 }
-export function clientView({db,find}){
- const c=find(selected)||db.clients[0]
+let clientQuery='',cardQuery='',cardFilter='total',focusProfile=false
+const labels={total:'Todas',ready:'Prêmio pronto',progress:'Em andamento',empty:'Sem selos'}
+const configure=(text='Configurar cartão')=>`<button data-do="loyaltySettings">${text}</button>`
+const clientCount=n=>n===1?'1 cliente':n+' clientes'
+function metrics(t,enabled){
+ const metric=(key,title,value,hint,highlight=false)=>`<div class="panel ${highlight?'highlight':''}" data-stat="${key}"><b>${title}</b><strong>${value}</strong><small>${hint}</small></div>`
+ return `<div class="three stats client-stats">
+ ${metric('total','Total de clientes',t.total,t.total===1?'cadastrada':'cadastradas')}
+ ${metric('withStamps','Com selos',enabled?t.withStamps+' de '+t.total:'Desligado',enabled?t.stamps+(t.stamps===1?' selo':' selos'):'')}
+ ${metric('ready','Prêmios prontos',enabled?t.ready:'—',t.redemptions+(t.redemptions===1?' resgate':' resgates'),enabled&&t.ready>0)}
+ </div>`
+}
+function profileList(db){
+ const p=db.studio.loyaltyConfig,list=db.clients.filter(c=>matchesClient(c,clientQuery))
+ return `<b aria-live="polite">${clientQuery.trim()?list.length+' de ':''}${clientCount(db.clients.length)}</b>
+ ${list.map(c=>`<button data-do="profile" class="${selected===c.id?'chosen':''}" data-id="${esc(c.id)}">
+ <span class="avatar">${esc(c.name[0])}</span><span>${esc(c.name)}<small>${esc(c.phone)}</small>
+ ${p.enabled?progress(c,p.goal,'list'):''}</span></button>`).join('')||'<small>Sem resultados</small>'}`
+}
+function cardList(db){
+ const p=db.studio.loyaltyConfig
+ const matched=db.clients.filter(c=>matchesClient(c,cardQuery))
+ const t=loyaltySummary(matched,p.goal)
+ const list=loyaltyList(matched,p.goal,'',cardFilter)
+ return `<div class="row filters pass-filters">${Object.entries(labels).map(([key,label])=>`<button data-do="filterCards" data-id="${key}" aria-pressed="${key===cardFilter}" class="${key===cardFilter?'active':''}">${label} (${t[key]})</button>`).join('')}</div>
+ <div class="pass-grid">${list.map(c=>clientCard(db,c,compose(db,'fidelidade',{client:c}),true)).join('')||`<p>${db.clients.length?'Nenhuma cliente nesta seleção.':'Cadastre sua primeira cliente para começar.'}</p>`}</div>
+ <small>Na prévia local, o link mostra o saldo no momento da cópia. Reenvie após atualizar os selos.</small>`
+}
+function cardPanel(db){
+ const p=db.studio.loyaltyConfig
+ if(!p.enabled)return `<section class="panel stack"><h2>Cartão fidelidade desligado</h2><p>Os selos e resgates já registrados ficam guardados.</p>${configure('Ativar cartão fidelidade agora')}</section>`
+ return `<section class="stack loyalty-panel">
+ <div class="panel program row spread"><div><span class="kicker">Meta de ${p.goal} selos</span><h2>${esc(p.reward)}</h2>
+ <small>${esc(p.rule?.replace(/\.$/,''))}${p.rule?' · ':''}${p.auto?'Soma automática':'Soma manual'}</small></div>${configure()}</div>
+ <input type="search" id="searchCards" aria-label="Buscar cartões" placeholder="Buscar por nome ou WhatsApp" value="${esc(cardQuery)}">
+ <div id="cardResults" class="stack">${cardList(db)}</div></section>`
+}
+export function clientView({db,find,showCards}){
+ const c=find(selected)||db.clients[0],p=db.studio.loyaltyConfig
  selected=c?.id
- return `<div class="row spread"><h1>Clientes</h1><button data-do="newClient" class="primary">＋ Nova cliente</button></div><div class="profiles"><section class="panel stack"><input type="search" id="search" aria-label="Buscar clientes" placeholder="Nome ou WhatsApp">${db.clients.map(x=>`<button data-do="profile" class="${x.id===selected?'chosen':''}" data-id="${x.id}"><span class="avatar">${esc(x.name[0])}</span><span>${esc(x.name)}<small>${esc(x.phone)}</small></span></button>`).join('')}<small id="empty" hidden>Sem resultados</small></section>${c?profile(c,db):'<p>Cadastre a primeira cliente para montar o mapa.</p>'}</div>`
+ const t=loyaltySummary(db.clients,p.goal)
+ if(!showCards&&focusProfile){
+  focusProfile=false
+  requestAnimationFrame(()=>$('.profiles>.stack:last-child')?.scrollIntoView({block:'start'}))
+ }
+ const badge=p.enabled&&(t.ready||t.withStamps)
+ return `<div class="row spread clients-title"><h1>Clientes</h1><div class="row">${configure()}<button data-do="newClient" class="primary">＋ Nova cliente</button></div></div>
+ ${metrics(t,p.enabled)}
+ <div class="subtabs client-tabs" role="tablist" aria-label="Gestão de clientes">
+ <button role="tab" aria-selected="${!showCards}" data-do="clientTab" data-id="clientes" class="${showCards?'':'active'}">Fichas e Mapas</button>
+ <button role="tab" aria-selected="${showCards}" data-do="clientTab" data-id="fidelidade" class="${showCards?'active':''}">Cartões Fidelidade${badge?` <span class="badge" aria-label="${badge} ${t.ready?'com prêmio':'com selos'}">${badge}</span>`:''}</button></div>
+ ${showCards?cardPanel(db):`<div class="profiles"><section class="panel stack"><input type="search" id="search" aria-label="Buscar clientes" placeholder="Nome ou WhatsApp" value="${esc(clientQuery)}"><div id="profileList" class="stack">${profileList(db)}</div></section>${c?profile(c,db):'<p>Cadastre a primeira cliente para montar o mapa.</p>'}</div>`}`
+}
+function loyaltySettings(p){
+ const toggle=(key,title)=>`<label class="switch"><input type="checkbox" role="switch" name="${key}" ${p[key]?'checked':''}><span></span>${title}</label>`
+ modal('Configurar Cartão Fidelidade',`<form data-form="saveLoyalty" class="stack">
+ ${toggle('enabled','Ativar cartão fidelidade')}
+ ${select('Meta de selos','goal',[5,6,8,10].map(n=>[n,n+' selos']),p.goal)}
+ ${field('Nome do prêmio','reward',p.reward)}
+ ${field('Regra ou validade','rule',p.rule)}
+ ${toggle('auto','+1 selo automático ao concluir atendimento')}
+ <small>Alterar a meta ou desativar o programa mantém os selos e resgates já registrados.</small>
+ <button class="primary">Salvar cartão</button></form>`)
 }
 export function clientActions({find,save,render}){
  const ctx=arguments[0]
@@ -97,11 +156,8 @@ export function clientActions({find,save,render}){
     $('#browDiagram').innerHTML=browSVG(brow)
    }
   }
-  if(e.target.id==='search'){
-   let q=e.target.value.toLowerCase(),found=0
-   document.querySelectorAll('[data-do=profile]').forEach(b=>{let c=find(b.dataset.id);b.hidden=!c.name.toLowerCase().includes(q)&&!(digits(q)&&c.phone.includes(digits(q)));if(!b.hidden)found++})
-   $('#empty').hidden=!!found
-  }
+  if(el.id==='search'){clientQuery=el.value;$('#profileList').innerHTML=profileList(ctx.db)}
+  if(el.id==='searchCards'){cardQuery=el.value;$('#cardResults').innerHTML=cardList(ctx.db)}
   if(e.target.matches('[data-compare]'))e.target.parentElement.style.setProperty('--pos',e.target.value+'%')
  })
  document.addEventListener('change',async e=>{
@@ -139,9 +195,32 @@ export function clientActions({find,save,render}){
  return {
   mapMode:id=>{mode=id;render();$('[data-form=saveMap]').scrollIntoView({block:'start'})},
   browPreset:setArc,
-  stamp:id=>save(d=>stamp(d.clients.find(c=>c.id===selected),d.studio.loyaltyConfig,id==='redeem'?id:Number(id)),id==='redeem'?'Prêmio resgatado':'Selos atualizados'),
+  clientTab:id=>{location.hash=id},
+  viewProfile:(_,button)=>{
+   selected=button.dataset.client;clientQuery='';focusProfile=true;location.hash='clientes'
+  },
+  filterCards:id=>{
+   cardFilter=id
+   $('#cardResults').innerHTML=cardList(ctx.db)
+   $('.pass-filters [aria-pressed=true]').focus({preventScroll:true})
+  },
+  loyaltySettings:()=>loyaltySettings(ctx.db.studio.loyaltyConfig),
+  saveLoyalty:(v,f)=>save(d=>{
+   const enabled=f.elements.enabled.checked,goal=Number(v.goal),reward=v.reward.trim()
+   if(enabled&&!reward)throw Error('Informe o nome do prêmio.')
+   if(![5,6,8,10].includes(goal))throw Error('Escolha a meta de selos.')
+   d.studio.loyaltyConfig={...d.studio.loyaltyConfig,enabled,goal,reward,rule:v.rule.trim(),auto:f.elements.auto.checked}
+  },'Cartão atualizado'),
+  stamp:async(id,button)=>{
+   const client=button.dataset.client
+   await save(d=>stampClient(d,client,id==='redeem'?id:Number(id)),id==='redeem'?'Prêmio resgatado':'Selos atualizados')
+   if(ctx.showCards){
+    const card=[...document.querySelectorAll('[data-card]')].find(el=>el.dataset.card===client)
+    ;(card||$('.pass-filters')).scrollIntoView({block:'nearest'})
+   }
+  },
   profile:id=>{selected=id;render();$('.profiles>.stack:last-child').scrollIntoView({block:'start'})},
-  newClient:()=>edit(),editClient:()=>edit(current()),
+  newClient:()=>{clientQuery=cardQuery='';cardFilter='total';edit()},editClient:()=>edit(current()),
   saveClient:(v,f)=>save(d=>{
    if(!v.name.trim()||d.clients.some(c=>c.phone===v.phone&&c.id!==f.dataset.id))throw Error('Confira o nome ou o WhatsApp já cadastrado.')
    const c=d.clients.find(c=>c.id===f.dataset.id)
