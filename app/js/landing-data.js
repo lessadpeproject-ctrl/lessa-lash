@@ -94,7 +94,7 @@ export const MINI_SITE_THEMES = [
     font: 'Cormorant, Georgia, serif',
     fontLabel: 'Editorial Serifada',
     radius: '4px',
-    cover: 'bancada-app-caderno-lifestyle.webp',
+    cover: 'hero-lash-atendimento.webp',
     title: 'Seu olhar, desenhado sob medida',
     bio: 'Atendimento individual com Mapa do Olhar registrado em cada sessão e manutenção acompanhada.'
   },

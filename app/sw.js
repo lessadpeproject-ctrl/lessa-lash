@@ -1,4 +1,4 @@
-const cacheName='lash-local-v10'
+const cacheName='lash-local-v11'
 const vendor=[
  './vendor/gsap.min.js','./vendor/ScrollTrigger.min.js','./vendor/Flip.min.js',
  './vendor/lenis.min.js','./vendor/lenis.css',
@@ -7,7 +7,7 @@ const vendor=[
  './vendor/auto-animate.min.js'
 ]
 const editorial=[
- 'bancada-app-caderno-lifestyle','brow-lamination-editorial','capa-kit-lash',
+ 'bancada-app-caderno-lifestyle','brow-lamination-editorial','capa-kit-lash','hero-lash-atendimento',
  'mapping-boneca','mapping-esquilo','mapping-fox','mapping-gatinho','mapping-natural','mapping-wispy-brasileiro'
 ].map(n=>'./assets/editorial/'+n+'.webp')
 const shell=[

@@ -140,7 +140,7 @@ function renderShell() {
         </div>
 
         <div class="lp-hero-media">
-          <img id="heroPhoto" src="${editorialUrl('bancada-app-caderno-lifestyle.webp')}" alt="Bancada de lash designer com aplicativo Lessa Lash no celular e caderno de treino aberto" fetchpriority="high" decoding="async">
+          <img id="heroPhoto" src="${editorialUrl('hero-lash-atendimento.webp')}" alt="Lash designer realizando extensão de cílios em cliente no estúdio Lessa Lash" fetchpriority="high" decoding="async">
           <span class="lp-hero-caption">App na tela inicial · Android &amp; iPhone</span>
           <div class="lp-hero-widget" id="heroWidget">
             <div class="lp-widget-top">
