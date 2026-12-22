@@ -28,7 +28,7 @@ export function samples(studio){
 }
 
 const catalog=new URL('../../materiais/catalogo.json',import.meta.url)
-const categories=['Todas','Lash Design','Sobrancelhas','Estúdio & Fichas','Guias & Scripts']
+const categories=['Todas','Lash Design','Sobrancelhas','Estúdio & Fichas','Guias & Scripts','50 Fichas de Treino']
 const waiting='Catálogo sendo finalizado pelo especialista de materiais'
 let category=0
 
@@ -53,9 +53,48 @@ function card(item,s){
  <a class="btn" target="_blank" rel="noreferrer" href="${esc(url.href)}">Imprimir A4</a></div></article>`}
 }
 
+export function trainingCard(item,studio){
+ if(!/^T(0[1-9]|[1-4]\d|50)$/.test(item?.code)||!item.file)return ''
+ let url
+ try{url=new URL(item.file.replace(/^(?:\.\.\/|\.\/)?materiais\//,''),catalog)}catch{return ''}
+ if(url.origin!==catalog.origin||!url.pathname.startsWith(new URL('.',catalog).pathname)||url.username||url.password)return ''
+ url.search=new URLSearchParams({ficha:item.code,studio:studio.name})
+ const open=esc(url.href)
+ url.searchParams.set('print','1')
+ return `<article class="panel stack"><span class="kicker">${esc(item.code)} · ${esc(item.level)}</span>
+ <h2>${esc(item.title)}</h2><small>${esc(item.module)}</small><p>${esc(item.summary)}</p>
+ <div class="row"><a class="btn primary" href="${open}" rel="noreferrer" target="_blank">Abrir ficha ↗</a><a class="btn" href="${esc(url.href)}" rel="noreferrer" target="_blank">Imprimir A4</a></div></article>`
+}
+async function training(){
+ try{
+  const res=await fetch(new URL('../../materiais/fichas-treino-50.json',import.meta.url),{cache:'no-store'})
+  if(res.ok&&res.status!==204){
+   const data=await res.json()
+   if(Array.isArray(data.modules)&&Array.isArray(data.items))return data
+  }
+ }catch{}
+ return {modules:[],items:[]}
+}
+function showTraining(el,data,studio){
+ const tools=$('#trainingTools')
+ tools.hidden=false
+ tools.innerHTML=`<input type="search" aria-label="Buscar ficha" placeholder="Buscar por código, nome ou técnica"><div class="row filters">${[{id:'',name:'Todos'},...data.modules].map(m=>`<button data-module="${esc(m.id)}">${esc(m.name)}</button>`).join('')}</div>`
+ let module=''
+ const clean=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+ function draw(){
+  const q=clean($('input',tools).value.trim())
+  tools.querySelectorAll('[data-module]').forEach(b=>b.classList.toggle('active',b.dataset.module===module))
+  el.innerHTML=data.items.filter(i=>(!module||String(i.moduleId)===module)&&clean([i.code,i.title,i.level,i.module,i.summary].join(' ')).includes(q)).map(i=>trainingCard(i,studio)).join('')||
+   (data.items.length?'Nenhuma ficha encontrada.':'<div>Fichas em preparação ou sem conexão. <button data-do="reloadCatalog">Atualizar catálogo</button></div>')
+ }
+ tools.oninput=draw
+ tools.onclick=e=>{if('module' in e.target.dataset){module=e.target.dataset.module;draw()}}
+ draw()
+}
 async function load(ctx){
  const el=$('#materials')
  if(!el)return
+ const extra=training()
  let data=[]
  try{
   const response=await fetch(catalog,{cache:'no-store'})
@@ -65,7 +104,9 @@ async function load(ctx){
    if(Array.isArray(list))data=list.map(item=>card(item,ctx.db.studio)).filter(Boolean)
   }
  }catch{/* O catálogo é opcional e pode ficar indisponível offline. */}
+ const fichas=await extra
  if(!el.isConnected)return
+ if(category===5)return showTraining(el,fichas,ctx.db.studio)
  const visible=data.filter(c=>!category||c.group===category)
  el.innerHTML=visible.map(c=>c.html).join('')||`<section class="shelf"><div class="stack"><span class="kicker">${categories[category]} · ${esc(ctx.db.studio.name)}</span>
  <h2>${data.length?'Nenhum material nesta categoria':waiting}</h2>
@@ -76,7 +117,7 @@ export function library(ctx){
  queueMicrotask(()=>load(ctx))
  return `<div class="row spread"><h1>Fichas e materiais</h1><button data-do="config">Personalizar estúdio</button></div>
  <div class="row filters">${categories.map((c,i)=>`<button class="${category===i?'active':''}" aria-pressed="${category===i}" data-do="category" data-id="${i}">${c}</button>`).join('')}</div>
- <div id="materials" class="lib" aria-live="polite">Buscando materiais…</div>
+ <div id="trainingTools" class="stack" hidden></div><div id="materials" class="lib" aria-live="polite">Buscando materiais…</div>
  <a class="panel row spread intakeLink" href="#clientes"><div class="row">${icon(2)}<div><h3>Anamnese digital</h3><small>Selecione uma cliente para preencher, assinar ou imprimir.</small></div></div>Clientes →</a>`
 }
 

@@ -1,8 +1,8 @@
 # Lessa Lash | Biblioteca A4
 
-**18 materiais, 110 páginas por edição (inclui 50 mapas M01 a M50 e 50 atividades práticas A01 a A50).** Extraia o ZIP inteiro antes de abrir os arquivos. Em `PDF/` ficam os 18 PDFs coloridos. Em `PDF/PB/` ficam as mesmas folhas em versão econômica. Para personalizar, abra um HTML em `materiais/imprimiveis/`. Mantenha as pastas `app/` e `materiais/` lado a lado.
+**23 materiais, 165 páginas por edição (inclui 50 fichas de treino T01 a T50, 50 mapas M01 a M50 e 50 atividades práticas A01 a A50).** Extraia o ZIP inteiro antes de abrir os arquivos. Em `PDF/` ficam os 23 PDFs coloridos. Em `PDF/PB/` ficam as mesmas folhas em versão econômica. Para personalizar, abra um HTML em `materiais/imprimiveis/`. Mantenha as pastas `app/` e `materiais/` lado a lado.
 
-Comece pelo guia de duas páginas em `00-Boas-Vindas-Lessa-Lash.pdf`, na raiz do ZIP. Ele acompanha as duas edições e fica fora da contagem de 110 páginas. Escolha uma edição para imprimir.
+Comece pelo guia de duas páginas em `00-Boas-Vindas-Lessa-Lash.pdf`, na raiz do ZIP. Ele acompanha as duas edições e fica fora da contagem de 165 páginas. Escolha uma edição para imprimir.
 
 ## Índice de impressão
 
@@ -26,6 +26,17 @@ Comece pelo guia de duas páginas em `00-Boas-Vindas-Lessa-Lash.pdf`, na raiz do
 | caderno-atividades-sobrancelha-visagismo | 7 | Coleção Prática Pro Atividades Vol. 3: capa com régua 50 mm, índice e 12 atividades de sobrancelhas 1:1, simetria, fios realistas, degradê a lápis, lamination e desafio combinado (A39 a A50). |
 | catalogo-modelos-precos | 4 | Oito estilos em quatro duplas. Marque serviços e preencha valores, duração, cuidados e link. |
 | kit-placa-qrcode-agendamento | 2 | Duas placas na folha 1 e quatro cartões de retorno na folha 2. Corte no tracejado após imprimir em A4 a 100%. |
+| fichas-treino-mod1-pinca-cola | 11 | T01 a T10 · Pinça, cola e base perfeita. |
+| fichas-treino-mod2-fios-fans | 11 | T11 a T20 · Fios tecnológicos Y/W e fans. |
+| fichas-treino-mod3-mappings-1para1 | 11 | T21 a T30 · Mappings práticos 1:1 na bancada. |
+| fichas-treino-mod4-camadas-velocidade | 11 | T31 a T40 · Camadas, retenção e velocidade. |
+| fichas-treino-mod5-sobrancelhas-brow | 11 | T41 a T50 · Sobrancelhas, henna e Brow Lamination. |
+
+## Prática de bancada
+
+Os cinco módulos de treino ocupam 55 páginas. Cada um tem uma capa com índice e régua de 50 mm, seguida por dez fichas de uma página. As três rodadas pertencem à mesma ficha. Imprima apenas a página do código escolhido no índice. Para repetir, ajuste o número de cópias na impressão.
+
+Os PDFs 19 a 23 são a sequência de módulos do arquivo de entrega. Use A4 a 100% e confira a régua física antes de trabalhar com os moldes. No módulo 3, cada pad mede 46 mm de largura. As medidas são referências gráficas de treino. Não use as pranchas para definir carga segura, distância clínica ou conduta em uma cliente.
 
 ## Personalizar e imprimir
 
@@ -43,9 +54,17 @@ Comece pelo guia de duas páginas em `00-Boas-Vindas-Lessa-Lash.pdf`, na raiz do
 - Em **Meu Site**, use **Baixar QR Code**. Na prévia do kit, escolha **Inserir QR nas placas**. O arquivo original do app (1200 × 1500 px) tem recorte automático. Também é possível usar uma imagem quadrada com margem branca. A imagem fica no navegador, sem envio. Alterar o link escrito não muda o QR. Se trocar o endereço, baixe a nova imagem.
 - Nos PDFs prontos, cole o QR quadrado com sua borda branca no quadro de 60 × 60 mm. Não comprima a arte vertical inteira. Imprima uma prova, teste a câmera e divida a A4 ao meio para obter duas placas em formato A5. Para os cartões, faça os dois cortes centrais.
 
+## Abrir uma única ficha
+
+O índice `fichas-treino-50.json` contém os cinco módulos e os 50 códigos. Abra o caminho indicado em `items[].file` com o parâmetro `ficha` correspondente. Exemplo de impressão econômica da T01
+
+`imprimiveis/fichas-treino-mod1-pinca-cola.html?ficha=T01&eco=1&print=1`
+
+Para conferir antes de imprimir, omita `print=1`. O botão **Ver módulo completo (10 fichas)** restaura a capa e as dez folhas. Ele preserva o nome do estúdio, o contato e o modo de cor atual. Um código inexistente ou de outro módulo mantém o documento completo. O filtro usa `studio-inject.js` e `fichas-treino.css`.
+
 ## Integração local
 
-O catálogo mantém `version`, `categories` e `items`. Resolva `file` e `previewImage` em relação a `materiais/catalogo.json`. As dezoito prévias reproduzem a primeira página. Os treze itens complementares usam `featured: false`. Não filtre por esse campo para listar a biblioteca completa.
+O catálogo mantém `version`, `categories` e `items`. Resolva `file` e `previewImage` em relação a `materiais/catalogo.json`. As 23 prévias reproduzem a primeira página. Os 18 itens complementares usam `featured: false`. Não filtre por esse campo para listar a biblioteca completa.
 
 Todos usam `print-editorial.css` e `studio-inject.js`. A segunda coleção acrescenta `colecao.css` e, nos três materiais com edição, `campos.js`. A Coleção Prática Pro acrescenta `mapas.css` (50 Mapas, M01 a M50) e `atividades.css` (50 Atividades, A01 a A50). Os materiais 17 e 18 acrescentam `bancada.css`, `bancada.js` e reutilizam `campos.js`. O ZIP contém apenas as fontes, suas licenças e imagens necessárias em `app/assets/`. Os HTMLs funcionam localmente sem compilação.
 

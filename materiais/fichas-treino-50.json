@@ -1,0 +1,488 @@
+{
+  "version": 1,
+  "total": 50,
+  "modules": [
+    {
+      "id": "mod1",
+      "name": "Pinça, Cola & Base",
+      "range": "T01–T10",
+      "file": "imprimiveis/fichas-treino-mod1-pinca-cola.html"
+    },
+    {
+      "id": "mod2",
+      "name": "Fios Y/W & Fans",
+      "range": "T11–T20",
+      "file": "imprimiveis/fichas-treino-mod2-fios-fans.html"
+    },
+    {
+      "id": "mod3",
+      "name": "Mappings 1:1 na Bancada",
+      "range": "T21–T30",
+      "file": "imprimiveis/fichas-treino-mod3-mappings-1para1.html"
+    },
+    {
+      "id": "mod4",
+      "name": "Camadas, Retenção & Velocidade",
+      "range": "T31–T40",
+      "file": "imprimiveis/fichas-treino-mod4-camadas-velocidade.html"
+    },
+    {
+      "id": "mod5",
+      "name": "Sobrancelhas, Henna & Brow",
+      "range": "T41–T50",
+      "file": "imprimiveis/fichas-treino-mod5-sobrancelhas-brow.html"
+    }
+  ],
+  "items": [
+    {
+      "code": "T01",
+      "title": "Firmeza com pinça curva e reta",
+      "moduleId": "mod1",
+      "module": "Pinça, Cola & Base",
+      "level": "Iniciante",
+      "summary": "Apoie o antebraço e relaxe os ombros.",
+      "file": "imprimiveis/fichas-treino-mod1-pinca-cola.html"
+    },
+    {
+      "code": "T02",
+      "title": "Microgota progressiva a lápis",
+      "moduleId": "mod1",
+      "module": "Pinça, Cola & Base",
+      "level": "Iniciante",
+      "summary": "Simule gotas com grafite.",
+      "file": "imprimiveis/fichas-treino-mod1-pinca-cola.html"
+    },
+    {
+      "code": "T03",
+      "title": "Acoplamento de 2 mm na base",
+      "moduleId": "mod1",
+      "module": "Pinça, Cola & Base",
+      "level": "Iniciante",
+      "summary": "Use a marca de 2 mm como referência gráfica de contato no fio fictício.",
+      "file": "imprimiveis/fichas-treino-mod1-pinca-cola.html"
+    },
+    {
+      "code": "T04",
+      "title": "Pálpebra · referência de 0,5 mm",
+      "moduleId": "mod1",
+      "module": "Pinça, Cola & Base",
+      "level": "Iniciante",
+      "summary": "Neste desenho, a linha inferior representa a pálpebra.",
+      "file": "imprimiveis/fichas-treino-mod1-pinca-cola.html"
+    },
+    {
+      "code": "T05",
+      "title": "Direção de 90° na reta e no arco",
+      "moduleId": "mod1",
+      "module": "Pinça, Cola & Base",
+      "level": "Iniciante",
+      "summary": "Faça uma perpendicular à base em cada ponto.",
+      "file": "imprimiveis/fichas-treino-mod1-pinca-cola.html"
+    },
+    {
+      "code": "T06",
+      "title": "Isolamento · cruzados e fios bebês",
+      "moduleId": "mod1",
+      "module": "Pinça, Cola & Base",
+      "level": "Intermediário",
+      "summary": "Siga cada traço até a origem antes de circular um fio adulto.",
+      "file": "imprimiveis/fichas-treino-mod1-pinca-cola.html"
+    },
+    {
+      "code": "T07",
+      "title": "Canto interno delicado",
+      "moduleId": "mod1",
+      "module": "Pinça, Cola & Base",
+      "level": "Iniciante",
+      "summary": "Comece no canto interno indicado por I.",
+      "file": "imprimiveis/fichas-treino-mod1-pinca-cola.html"
+    },
+    {
+      "code": "T08",
+      "title": "Canto externo sem queda",
+      "moduleId": "mod1",
+      "module": "Pinça, Cola & Base",
+      "level": "Intermediário",
+      "summary": "Compare três finais de desenho.",
+      "file": "imprimiveis/fichas-treino-mod1-pinca-cola.html"
+    },
+    {
+      "code": "T09",
+      "title": "Stickies e excesso de adesivo",
+      "moduleId": "mod1",
+      "module": "Pinça, Cola & Base",
+      "level": "Intermediário",
+      "summary": "Localize os fios desenhados que ficaram unidos e diferencie uma ligação entre bases de um simples cruzamento.",
+      "file": "imprimiveis/fichas-treino-mod1-pinca-cola.html"
+    },
+    {
+      "code": "T10",
+      "title": "Desafio de base limpa",
+      "moduleId": "mod1",
+      "module": "Pinça, Cola & Base",
+      "level": "Intermediário",
+      "summary": "Faça três rodadas de um minuto a lápis.",
+      "file": "imprimiveis/fichas-treino-mod1-pinca-cola.html"
+    },
+    {
+      "code": "T11",
+      "title": "Y alinhado · Volume Brasileiro",
+      "moduleId": "mod2",
+      "module": "Fios Y/W & Fans",
+      "level": "Iniciante",
+      "summary": "Trace uma haste e bifurque as pontas na mesma altura.",
+      "file": "imprimiveis/fichas-treino-mod2-fios-fans.html"
+    },
+    {
+      "code": "T12",
+      "title": "Fios W · 3D, 4D e 5D",
+      "moduleId": "mod2",
+      "module": "Fios Y/W & Fans",
+      "level": "Intermediário",
+      "summary": "Faça um estudo gráfico de ramificações.",
+      "file": "imprimiveis/fichas-treino-mod2-fios-fans.html"
+    },
+    {
+      "code": "T13",
+      "title": "Leques 2D simétricos",
+      "moduleId": "mod2",
+      "module": "Fios Y/W & Fans",
+      "level": "Iniciante",
+      "summary": "Desenhe os dois lados com a mesma distância até o eixo.",
+      "file": "imprimiveis/fichas-treino-mod2-fios-fans.html"
+    },
+    {
+      "code": "T14",
+      "title": "Leques 3D com base fina",
+      "moduleId": "mod2",
+      "module": "Fios Y/W & Fans",
+      "level": "Iniciante",
+      "summary": "Trace o fio central antes dos laterais.",
+      "file": "imprimiveis/fichas-treino-mod2-fios-fans.html"
+    },
+    {
+      "code": "T15",
+      "title": "Leques 4D e 5D na fita",
+      "moduleId": "mod2",
+      "module": "Fios Y/W & Fans",
+      "level": "Intermediário",
+      "summary": "Coloque fita de treino sobre as linhas inferiores.",
+      "file": "imprimiveis/fichas-treino-mod2-fios-fans.html"
+    },
+    {
+      "code": "T16",
+      "title": "Leques 6D · controle de largura",
+      "moduleId": "mod2",
+      "module": "Fios Y/W & Fans",
+      "level": "Avançado",
+      "summary": "Mantenha seis pontas em cada leque.",
+      "file": "imprimiveis/fichas-treino-mod2-fios-fans.html"
+    },
+    {
+      "code": "T17",
+      "title": "Spikes fechados · Wet Look e Wispy",
+      "moduleId": "mod2",
+      "module": "Fios Y/W & Fans",
+      "level": "Intermediário",
+      "summary": "Reúna os traços de cada mecha em uma ponta estreita.",
+      "file": "imprimiveis/fichas-treino-mod2-fios-fans.html"
+    },
+    {
+      "code": "T18",
+      "title": "Pontas e intervalos uniformes",
+      "moduleId": "mod2",
+      "module": "Fios Y/W & Fans",
+      "level": "Intermediário",
+      "summary": "Use a grade como um pente.",
+      "file": "imprimiveis/fichas-treino-mod2-fios-fans.html"
+    },
+    {
+      "code": "T19",
+      "title": "Textura híbrida · Y e spikes",
+      "moduleId": "mod2",
+      "module": "Fios Y/W & Fans",
+      "level": "Avançado",
+      "summary": "Crie uma legenda de duas formas.",
+      "file": "imprimiveis/fichas-treino-mod2-fios-fans.html"
+    },
+    {
+      "code": "T20",
+      "title": "Revisão técnica dos leques",
+      "moduleId": "mod2",
+      "module": "Fios Y/W & Fans",
+      "level": "Avançado",
+      "summary": "Faça uma auditoria visual dos exemplos.",
+      "file": "imprimiveis/fichas-treino-mod2-fios-fans.html"
+    },
+    {
+      "code": "T21",
+      "title": "Fio a fio clássico · 1:1",
+      "moduleId": "mod3",
+      "module": "Mappings 1:1 na Bancada",
+      "level": "Iniciante",
+      "summary": "Curva C como referência.",
+      "file": "imprimiveis/fichas-treino-mod3-mappings-1para1.html"
+    },
+    {
+      "code": "T22",
+      "title": "Boneca · 1:1",
+      "moduleId": "mod3",
+      "module": "Mappings 1:1 na Bancada",
+      "level": "Iniciante",
+      "summary": "Curva CC como referência.",
+      "file": "imprimiveis/fichas-treino-mod3-mappings-1para1.html"
+    },
+    {
+      "code": "T23",
+      "title": "Gatinho · 1:1",
+      "moduleId": "mod3",
+      "module": "Mappings 1:1 na Bancada",
+      "level": "Iniciante",
+      "summary": "Com a curva C como referência, alongue o terço lateral.",
+      "file": "imprimiveis/fichas-treino-mod3-mappings-1para1.html"
+    },
+    {
+      "code": "T24",
+      "title": "Esquilo · 1:1",
+      "moduleId": "mod3",
+      "module": "Mappings 1:1 na Bancada",
+      "level": "Intermediário",
+      "summary": "Use CC como referência.",
+      "file": "imprimiveis/fichas-treino-mod3-mappings-1para1.html"
+    },
+    {
+      "code": "T25",
+      "title": "Fox Eye · curvas L e M em 1:1",
+      "moduleId": "mod3",
+      "module": "Mappings 1:1 na Bancada",
+      "level": "Intermediário",
+      "summary": "Simule uma direção lateral com setas.",
+      "file": "imprimiveis/fichas-treino-mod3-mappings-1para1.html"
+    },
+    {
+      "code": "T26",
+      "title": "Wispy / Kim K · 1:1",
+      "moduleId": "mod3",
+      "module": "Mappings 1:1 na Bancada",
+      "level": "Avançado",
+      "summary": "Desenhe a base em C e os picos em CC como hipótese de treino.",
+      "file": "imprimiveis/fichas-treino-mod3-mappings-1para1.html"
+    },
+    {
+      "code": "T27",
+      "title": "Anime / Manga Lash · 1:1",
+      "moduleId": "mod3",
+      "module": "Mappings 1:1 na Bancada",
+      "level": "Avançado",
+      "summary": "Use D como referência de desenho.",
+      "file": "imprimiveis/fichas-treino-mod3-mappings-1para1.html"
+    },
+    {
+      "code": "T28",
+      "title": "Delineador · 1:1",
+      "moduleId": "mod3",
+      "module": "Mappings 1:1 na Bancada",
+      "level": "Intermediário",
+      "summary": "Use C no início e L no terço externo como exemplo.",
+      "file": "imprimiveis/fichas-treino-mod3-mappings-1para1.html"
+    },
+    {
+      "code": "T29",
+      "title": "Olho descendente · 1:1",
+      "moduleId": "mod3",
+      "module": "Mappings 1:1 na Bancada",
+      "level": "Avançado",
+      "summary": "Estude o efeito de antecipar o pico em um desenho de canto baixo.",
+      "file": "imprimiveis/fichas-treino-mod3-mappings-1para1.html"
+    },
+    {
+      "code": "T30",
+      "title": "Assimetria entre olhos · 1:1",
+      "moduleId": "mod3",
+      "module": "Mappings 1:1 na Bancada",
+      "level": "Avançado",
+      "summary": "No caso fictício, o olho direito tem o ponto alto mais lateral.",
+      "file": "imprimiveis/fichas-treino-mod3-mappings-1para1.html"
+    },
+    {
+      "code": "T31",
+      "title": "Mapa em três camadas",
+      "moduleId": "mod4",
+      "module": "Camadas, Retenção & Velocidade",
+      "level": "Intermediário",
+      "summary": "Parta da linha média e use o mesmo conjunto de zonas nos três níveis.",
+      "file": "imprimiveis/fichas-treino-mod4-camadas-velocidade.html"
+    },
+    {
+      "code": "T32",
+      "title": "Top Line · contorno reto",
+      "moduleId": "mod4",
+      "module": "Camadas, Retenção & Velocidade",
+      "level": "Intermediário",
+      "summary": "Faça os fios desenhados terminar na mesma linha, apesar das diferenças entre as raízes.",
+      "file": "imprimiveis/fichas-treino-mod4-camadas-velocidade.html"
+    },
+    {
+      "code": "T33",
+      "title": "Mix de curvaturas C, CC e D",
+      "moduleId": "mod4",
+      "module": "Camadas, Retenção & Velocidade",
+      "level": "Intermediário",
+      "summary": "Distinga as três curvas em perfil.",
+      "file": "imprimiveis/fichas-treino-mod4-camadas-velocidade.html"
+    },
+    {
+      "code": "T34",
+      "title": "Transição de C para L ou M",
+      "moduleId": "mod4",
+      "module": "Camadas, Retenção & Velocidade",
+      "level": "Avançado",
+      "summary": "Compare os perfis em relação à mesma linha de base.",
+      "file": "imprimiveis/fichas-treino-mod4-camadas-velocidade.html"
+    },
+    {
+      "code": "T35",
+      "title": "Ponte visual sobre falhas",
+      "moduleId": "mod4",
+      "module": "Camadas, Retenção & Velocidade",
+      "level": "Avançado",
+      "summary": "Identifique a lacuna e desenhe alternativas de direção nas laterais.",
+      "file": "imprimiveis/fichas-treino-mod4-camadas-velocidade.html"
+    },
+    {
+      "code": "T36",
+      "title": "Preenchimento por quadrantes",
+      "moduleId": "mod4",
+      "module": "Camadas, Retenção & Velocidade",
+      "level": "Intermediário",
+      "summary": "Divida a linha em quatro partes e numere os blocos.",
+      "file": "imprimiveis/fichas-treino-mod4-camadas-velocidade.html"
+    },
+    {
+      "code": "T37",
+      "title": "Manutenção simulada · 15 dias",
+      "moduleId": "mod4",
+      "module": "Camadas, Retenção & Velocidade",
+      "level": "Avançado",
+      "summary": "Em uma ficha fictícia de retorno, classifique as bases.",
+      "file": "imprimiveis/fichas-treino-mod4-camadas-velocidade.html"
+    },
+    {
+      "code": "T38",
+      "title": "Ritmo em 30, 60 e 90 minutos",
+      "moduleId": "mod4",
+      "module": "Camadas, Retenção & Velocidade",
+      "level": "Intermediário",
+      "summary": "Use três marcos cumulativos para observar seu ritmo na fita.",
+      "file": "imprimiveis/fichas-treino-mod4-camadas-velocidade.html"
+    },
+    {
+      "code": "T39",
+      "title": "Diário de clima e adesivo",
+      "moduleId": "mod4",
+      "module": "Camadas, Retenção & Velocidade",
+      "level": "Intermediário",
+      "summary": "Registre as leituras do ambiente e compare com a faixa informada pelo fabricante do adesivo.",
+      "file": "imprimiveis/fichas-treino-mod4-camadas-velocidade.html"
+    },
+    {
+      "code": "T40",
+      "title": "Atendimento simulado com tempo",
+      "moduleId": "mod4",
+      "module": "Camadas, Retenção & Velocidade",
+      "level": "Avançado",
+      "summary": "Faça uma simulação em papel do início ao fim.",
+      "file": "imprimiveis/fichas-treino-mod4-camadas-velocidade.html"
+    },
+    {
+      "code": "T41",
+      "title": "Pontos I, A e C · 1:1",
+      "moduleId": "mod5",
+      "module": "Sobrancelhas, Henna & Brow",
+      "level": "Iniciante",
+      "summary": "Use pares de treino de 54 mm.",
+      "file": "imprimiveis/fichas-treino-mod5-sobrancelhas-brow.html"
+    },
+    {
+      "code": "T42",
+      "title": "Simetria com linha e paquímetro",
+      "moduleId": "mod5",
+      "module": "Sobrancelhas, Henna & Brow",
+      "level": "Iniciante",
+      "summary": "Use o eixo central como referência.",
+      "file": "imprimiveis/fichas-treino-mod5-sobrancelhas-brow.html"
+    },
+    {
+      "code": "T43",
+      "title": "Arco suave e arco marcado",
+      "moduleId": "mod5",
+      "module": "Sobrancelhas, Henna & Brow",
+      "level": "Iniciante",
+      "summary": "Mantenha a distância entre início e cauda.",
+      "file": "imprimiveis/fichas-treino-mod5-sobrancelhas-brow.html"
+    },
+    {
+      "code": "T44",
+      "title": "Fios realistas por zona",
+      "moduleId": "mod5",
+      "module": "Sobrancelhas, Henna & Brow",
+      "level": "Iniciante",
+      "summary": "Comece com a mão leve.",
+      "file": "imprimiveis/fichas-treino-mod5-sobrancelhas-brow.html"
+    },
+    {
+      "code": "T45",
+      "title": "Degradê de henna a lápis",
+      "moduleId": "mod5",
+      "module": "Sobrancelhas, Henna & Brow",
+      "level": "Iniciante",
+      "summary": "Use apenas grafite para simular o efeito ombré.",
+      "file": "imprimiveis/fichas-treino-mod5-sobrancelhas-brow.html"
+    },
+    {
+      "code": "T46",
+      "title": "Cauda fina e contínua",
+      "moduleId": "mod5",
+      "module": "Sobrancelhas, Henna & Brow",
+      "level": "Intermediário",
+      "summary": "Trace duas linhas que convergem na ponta.",
+      "file": "imprimiveis/fichas-treino-mod5-sobrancelhas-brow.html"
+    },
+    {
+      "code": "T47",
+      "title": "Assimetria de sobrancelhas",
+      "moduleId": "mod5",
+      "module": "Sobrancelhas, Henna & Brow",
+      "level": "Avançado",
+      "summary": "Compare os dois lados do caso fictício antes de desenhar.",
+      "file": "imprimiveis/fichas-treino-mod5-sobrancelhas-brow.html"
+    },
+    {
+      "code": "T48",
+      "title": "Brow Lamination · 45°, 60° e 75°",
+      "moduleId": "mod5",
+      "module": "Sobrancelhas, Henna & Brow",
+      "level": "Intermediário",
+      "summary": "Treine no papel a inclinação dos fios em relação à horizontal.",
+      "file": "imprimiveis/fichas-treino-mod5-sobrancelhas-brow.html"
+    },
+    {
+      "code": "T49",
+      "title": "Harmonia de cílios e sobrancelhas",
+      "moduleId": "mod5",
+      "module": "Sobrancelhas, Henna & Brow",
+      "level": "Avançado",
+      "summary": "Use a mesma vertical para comparar o pico dos cílios e o arco da sobrancelha.",
+      "file": "imprimiveis/fichas-treino-mod5-sobrancelhas-brow.html"
+    },
+    {
+      "code": "T50",
+      "title": "Prova prática · Lash & Brow",
+      "moduleId": "mod5",
+      "module": "Sobrancelhas, Henna & Brow",
+      "level": "Avançado",
+      "summary": "Caso fictício com pedido de efeito leve e sobrancelha de arco suave.",
+      "file": "imprimiveis/fichas-treino-mod5-sobrancelhas-brow.html"
+    }
+  ]
+}

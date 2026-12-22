@@ -1,3 +1,4 @@
+import {deposit} from './pix-brcode.js'
 import {normalize,openDay} from './catalog.js'
 import {seed} from './seed-data.js'
 import {day,age} from './ui-utils.js'
@@ -12,7 +13,7 @@ export async function change(fn,revision){
  const task=async()=>{
   let data=await read()
   if(revision!==undefined && revision!==(data.rev||0))throw Error('Dados alterados em outra aba. Reabra o formulário.')
-  fn(data);data.rev=(data.rev||0)+1
+  fn(data);normalize(data);data.rev=(data.rev||0)+1
   try{localStorage.setItem(key,JSON.stringify(data))}catch{throw Error('Sem espaço no navegador. Reduza as fotos antes de salvar.')}
   return data
  }
@@ -29,6 +30,9 @@ export function slots(db,date,service){
  let list=[]
  for(let m=minutes(db.studio.start);m+service.duration<=minutes(db.studio.end);m+=30){
  let t=clock(m)
+ const {openSlots,pause}=db.studio
+ if(openSlots?.length&&!openSlots.includes(t))continue
+ if(pause?.enabled&&m<minutes(pause.end)&&m+service.duration>minutes(pause.start))continue
  if(new Date(date+'T'+t)>new Date()&&!conflict(db,date,t,service.duration))list.push(t)
  }
  return list
@@ -45,12 +49,14 @@ export function book(db,{client,name,phone,service,date,time},external=false){
  client=db.clients.find(c=>c.phone===phone)?.id
  if(!client){client=crypto.randomUUID();db.clients.push({id:client,name:name.trim(),phone,maps:[]})}
  }
- db.events.push({id:crypto.randomUUID(),client,service:{id:s.id,name:s.name,duration:s.duration,price:s.price,interval:s.interval},date,time,created:day(),status:external&&db.studio.pix?'Aguardando Sinal':'Confirmado'})
+ db.events.push({id:crypto.randomUUID(),client,service:{id:s.id,name:s.name,duration:s.duration,price:s.price,interval:s.interval},date,time,created:day(),status:external&&deposit(db.studio,s).cents?'Aguardando Sinal':'Confirmado'})
 }
 export function finish(db,id,amount){
  const e=db.events.find(a=>a.id===id)
  if(!e||['Concluído','Faltou'].includes(e.status)||e.date>day()||!Number.isFinite(amount)||amount<0)throw Error('Confira a data, o status e o valor recebido.')
  db.ledger.push({date:e.date,name:db.clients.find(c=>c.id===e.client).name+' · '+e.service.name,amount,event:id})
+ const program=db.studio.loyaltyConfig
+ if(program?.enabled&&program.auto)stamp(db.clients.find(c=>c.id===e.client),program,1)
  e.status='Concluído'
 }
 export function radar(db){
@@ -59,4 +65,14 @@ export function radar(db){
  if(!last||age(last.date)<last.service.interval)return []
  return [{...c,last,days:age(last.date)}]
  }).sort((a,b)=>b.days-a.days)
+}
+
+export function stamp(client,program,action){
+ if(!program?.enabled)throw Error('Ative a fidelidade em Meu Site.')
+ const count=client.stamps||0
+ if(action==='redeem'){
+  if(count<program.goal)throw Error('Ainda faltam selos.')
+  client.stamps=count-program.goal
+  client.redemptions=[...(client.redemptions||[]),{date:day(),reward:program.reward,goal:program.goal}]
+ }else if(action===1||action===-1)client.stamps=Math.max(0,count+action)
 }

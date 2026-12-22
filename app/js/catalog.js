@@ -1,3 +1,4 @@
+import {brCode,paymentLink} from './pix-brcode.js'
 import {esc,money} from './ui-utils.js'
 
 export const categories=['Extensão de Cílios','Manutenção','Sobrancelhas','Cuidados & Remoção']
@@ -30,12 +31,28 @@ export function enrich(s){
 }
 export function normalize(db){
  db.services=db.services.map(enrich)
+ if(db.studio.loyaltyConfig?.enabled)for(const c of db.clients||[])c.cardRef??=crypto.randomUUID().slice(0,8)
+ const s=db.studio
+ s.openSlots??=[]
+ s.pause??={enabled:false,start:'12:00',end:'13:30'}
+ s.loyaltyConfig??={enabled:false,goal:6,auto:true,reward:'Design de Sobrancelhas grátis',rule:'Um selo por atendimento concluído.'}
+ db.waSettings={tomorrowMode:'manual',tomorrowTime:'09:00',returnMode:'manual',returnTime:'10:00',overrides:{},...db.waSettings}
  db.studio.workDays??=[...week]
  return db
 }
 export const openDay=(studio,date)=>(studio.workDays??week).includes(new Date(date+'T12:00').getDay())
 export const visible=(services,category='')=>services.filter(s=>s.visibleOnSite!==false&&(!category||s.category===category))
 export function checkCatalog({services,studio:s}){
+ const d=s.depositConfig
+ if([d?.link,...services.map(x=>x.paymentUrl)].some(url=>url&&!paymentLink(url)))throw Error('Use um link público HTTPS do Mercado Pago ou InfinitePay.')
+ if(d?.handle&&!/^[a-z0-9_-]{1,60}$/i.test(d.handle))throw Error('Confira sua InfiniteTag sem $.')
+ if(d?.enabled){
+  if(!s.pix&&!d.link&&!d.handle&&visible(services).some(x=>!x.paymentUrl))throw Error('Configure uma forma de pagamento para todos os serviços visíveis.')
+  if(d.type==='fixed'?!(d.fixed>0):![20,30,50,100].includes(d.percent))throw Error('Confira o valor do sinal.')
+  if(s.pix)brCode({key:s.pix,name:d.receiver||s.name,city:d.city,cents:1})
+ }
+ if(s.loyaltyConfig?.enabled&&!s.loyaltyConfig.reward.trim())throw Error('Informe o prêmio de fidelidade.')
+ if(s.openSlots?.length&&!s.openSlots.some(t=>t>=s.start&&t<s.end))throw Error('Revise os horários abertos para o novo expediente.')
  if(!visible(services).length)throw Error('Mantenha pelo menos um trabalho visível no link.')
  if(!s.workDays.length||!s.start||!s.end||s.start>=s.end||!s.name.trim())throw Error('Confira o estúdio, os dias e o expediente.')
  if(services.some(x=>!x.name.trim()||!Number.isInteger(x.duration)||x.duration<1||x.duration>1440||!Number.isInteger(x.interval)||x.interval<1||x.interval>180||!Number.isFinite(x.price)||x.price<0||x.price>999999))throw Error('Confira nome, preço, duração e retorno dos trabalhos.')

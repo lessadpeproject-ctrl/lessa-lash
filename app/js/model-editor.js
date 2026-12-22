@@ -7,7 +7,7 @@ const action=(k,label,id='',attrs='')=>`<button type="button" data-model="${k}" 
 const labels=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb']
 export function identity(s){
  return `<section class="panel stack" id="identity"><h2>Identidade, contato e horários do estúdio</h2>
- <div class="two">${field('Estúdio','name',s.name,'text','required')}${field('Profissional','pro',s.pro)}${phoneField(s.phone,false)}${field('Instagram','insta',s.insta)}${field('Endereço','address',s.address)}${field('Chave Pix (opcional)','pix',s.pix)}${field('Abertura','start',s.start,'time','required')}${field('Fechamento','end',s.end,'time','required')}</div>
+ <button type="button" data-do="siteHours">Horários abertos</button><div class="two">${field('Estúdio','name',s.name,'text','required')}${field('Profissional','pro',s.pro)}${phoneField(s.phone,false)}${field('Instagram','insta',s.insta)}${field('Endereço','address',s.address)}${field('Chave Pix (opcional)','pix',s.pix)}${field('Abertura','start',s.start,'time','required')}${field('Fechamento','end',s.end,'time','required')}</div>
  <fieldset class="chips-field"><legend>Dias de atendimento</legend><div class="row">${week.map(d=>`<label class="chip"><input type="checkbox" name="workDay" value="${d}" ${s.workDays.includes(d)?'checked':''}><span>${labels[d]}</span></label>`).join('')}</div></fieldset></section>`
 }
 function row(s,i,list){
@@ -21,7 +21,7 @@ function row(s,i,list){
  <div class="row">${action('photos','Escolher foto pronta')}<label class="btn model-upload">Enviar minha foto<input type="file" accept="image/*" data-model-photo></label></div>
  <div class="model-options" hidden>${photos.map((p,j)=>action('pick',`<img src="${imageURL(p)}" alt="Foto ${j+1} · ${p.replaceAll('-',' ')}">`,j)).join('')}</div>
  <label>Descrição para a cliente<textarea name="description" rows="2" maxlength="200">${esc(s.description)}</textarea></label>
- <div class="model-numbers">${field('Preço (R$)','price',s.price,'number','required min="0" step=".01" max="999999"')}${field('Duração (min)','duration',s.duration,'number','required min="1" max="1440"')}${field('Retorno (dias)','interval',s.interval,'number','required min="1" max="180"')}</div>
+ ${field('Link de pagamento deste serviço (opcional)','paymentUrl',s.paymentUrl,'url','placeholder="Usar link geral"')}<div class="model-numbers">${field('Preço (R$)','price',s.price,'number','required min="0" step=".01" max="999999"')}${field('Duração (min)','duration',s.duration,'number','required min="1" max="1440"')}${field('Retorno (dias)','interval',s.interval,'number','required min="1" max="180"')}</div>
  <div class="row">${toggle('visibleOnSite','Mostrar no link',s)}${toggle('featured','Mais pedido',s)}</div>
  <div class="row">${action('up','↑ Subir',i,i?'':'disabled')}${action('down','↓ Descer',i,i===list.length-1?'disabled':'')}${action('remove','Excluir',i)}</div>
  </div></details>`

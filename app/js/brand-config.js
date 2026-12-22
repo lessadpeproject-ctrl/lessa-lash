@@ -1,6 +1,8 @@
 // Configuração comercial e de marca da Lessa Lash (agnóstica de gateway de pagamento).
 export const BRAND_CONFIG = {
   brandName: 'Lessa Lash',
+  googleWalletEnabled: false,
+  googleWalletEndpoint: '',
   slug: 'lessa-lash',
   tagline: 'Agenda, Mapa do Olhar e Kit Completo para Lash Designers',
   planMode: 'dual',

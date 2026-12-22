@@ -180,13 +180,102 @@ export const MINI_SITE_THEMES = [
   }
 ]
 
+export const MINI_SITE_DEMO_SERVICES = [
+  {
+    id: 'vol-br',
+    name: 'Volume Brasileiro (Y)',
+    category: 'Extensão de Cílios',
+    duration: '120 min',
+    price: 160,
+    featured: true,
+    image: 'mapping-wispy-brasileiro.webp',
+    desc: 'Fios em Y com textura macia e ótima retenção.'
+  },
+  {
+    id: 'fio-a-fio',
+    name: 'Fio a Fio Clássico',
+    category: 'Extensão de Cílios',
+    duration: '90 min',
+    price: 130,
+    featured: false,
+    image: 'mapping-natural.webp',
+    desc: 'Acabamento leve acompanhando o desenho natural.'
+  },
+  {
+    id: 'manut-15',
+    name: 'Manutenção 15 dias',
+    category: 'Manutenção',
+    duration: '75 min',
+    price: 95,
+    featured: false,
+    image: 'mapping-gatinho.webp',
+    desc: 'Reposição rápida para manter o olhar alinhado.'
+  },
+  {
+    id: 'brow-lam',
+    name: 'Brow Lamination',
+    category: 'Sobrancelhas',
+    duration: '80 min',
+    price: 145,
+    featured: true,
+    image: 'brow-lamination-editorial.webp',
+    desc: 'Alinhamento dos fios com mapa I · A · C e nutrição.'
+  }
+]
+
+export const MINI_SITE_DEMO_DAYS = [
+  { label: 'Ter', date: '22/12', slots: ['09:00', '11:00', '14:00', '16:00'] },
+  { label: 'Qua', date: '23/12', slots: ['08:30', '10:30', '14:30', '17:00'] },
+  { label: 'Qui', date: '24/12', slots: ['09:00', '11:30', '15:00', '17:30'] },
+  { label: 'Sáb', date: '26/12', slots: ['09:00', '10:30', '13:30', '15:30'] }
+]
+
+export const APP_SUBGROUPS = [
+  {
+    num: '01',
+    title: 'Mapa do Olhar (Cílios + Sobrancelhas)',
+    tag: 'Visagismo & I · A · C',
+    href: './app/#clientes',
+    summary: 'Registre o desenho de cílios (7 a 16 mm) e o mapa de sobrancelhas (pontos I, A e C, espessura e simetria) juntos na mesma ficha técnica da cliente.',
+    bullets: [
+      'Alternância direta: Cílios + Sobrancelhas, Só Cílios ou Só Sobrancelhas',
+      'Consultor de visagismo por formato de olho + 9 presets de cílios e 6 arcos',
+      'Cartão técnico PNG 1080×1350 pronto para salvar ou enviar'
+    ]
+  },
+  {
+    num: '02',
+    title: 'Caixa, Despesas & Alerta da Cola',
+    tag: 'Financeiro do Estúdio',
+    href: './app/#caixa',
+    summary: 'Controle entradas, sinais e todas as despesas da bancada sem planilha. Saiba seu lucro líquido real e há quantos dias a cola está aberta.',
+    bullets: [
+      'Atalhos 1 clique para aluguel, fios, cola nova, descartáveis e energia',
+      'Despesas fixas mensais repetíveis + resumo automático por categoria',
+      'Alerta visual de 25–30 dias da cola aberta + calculadora de preço por sessão'
+    ]
+  },
+  {
+    num: '03',
+    title: 'Na Tela Inicial do Android e iPhone',
+    tag: 'App Instalável · Sem Loja',
+    href: './app/#hoje',
+    summary: 'Funciona como aplicativo direto na tela inicial do seu celular, sem ocupar memória com loja de apps e sem pagar assinatura mensal.',
+    bullets: [
+      'Android (Chrome): botão "Instalar no celular" em 1 toque',
+      'iPhone (Safari): guia rápido em 3 passos (Compartilhar ↑ → Tela de Início)',
+      'Acesso instantâneo em tela cheia no celular, tablet ou computador'
+    ]
+  }
+]
+
 export const APP_MODULES = [
-  ['01', 'Hoje & WhatsApp', 'hoje', 'Radar de manutenção 15/20/25 dias e fila do dia com 8 modelos prontos em 1 clique.'],
-  ['02', 'Agenda Inteligente', 'agenda', 'Visão diária e semanal com bloqueio de sobreposição e fechamento direto no caixa.'],
-  ['03', 'Mapa do Olhar', 'clientes', 'Consultor de visagismo, 9 presets brasileiros, cartão PNG e ficha de sobrancelha.'],
-  ['04', 'Caixa & Cola', 'caixa', 'Entradas, despesas, cálculo real por sessão e alerta de validade da cola aberta.'],
-  ['05', 'Meu Mini-Site', 'site', 'Link próprio para a bio, 5 estilos prontos, galeria, regras e QR Code imprimível.'],
-  ['06', 'Biblioteca A4', 'fichas', '18 materiais em escala real (110 páginas) já preenchidos com os dados do seu estúdio.']
+  ['01', 'Hoje & WhatsApp', 'hoje', 'Fila do dia com escolha Automático (pré-programado) ou Manual em 1 clique para amanhã e retornos.'],
+  ['02', 'Agenda & Horários', 'agenda', 'Visão diária/semanal, escolha exata dos horários abertos, bloqueio de almoço e trava de conflitos.'],
+  ['03', 'Mapa Cílios + Sobrancelhas', 'clientes', 'Mapa de cílios + diagrama I·A·C de sobrancelhas, anamnese digital e Cartão Fidelidade da cliente.'],
+  ['04', 'Caixa, Despesas & Cola', 'caixa', 'Entradas, despesas por categoria, fixas mensais, reposição de estoque e alerta de validade da cola.'],
+  ['05', 'Meu Site & Sinal 50%', 'site', 'Link próprio, catálogo visual com fotos, 5 temas, QR Pix 50% automático, Mercado Pago e InfinitePay.'],
+  ['06', 'Biblioteca A4 (Inclusa no Pro)', 'fichas', '18 materiais A4 + 50 Fichas de Treino + 50 Mapas + 50 Atividades 1:1 já com o nome do seu estúdio.']
 ]
 
 export const FALLBACK_CATALOG = [
@@ -237,12 +326,12 @@ export function transitionWaSimulation(state, action) {
 }
 
 export const FAQ_ITEMS = (guaranteeDays = 7) => [
-  ['Funciona em Android, iPhone e computador?', 'Sim. O acesso acontece direto pelo navegador, sem precisar baixar aplicativo de loja. Você também pode salvar na tela inicial como atalho.'],
-  ['Como funciona a confirmação no WhatsApp?', 'No modo incluso do app, a Central WhatsApp monta sua fila do dia com 8 modelos editáveis e abre cada conversa pronta em 1 clique. O projeto também já está preparado para confirmação automática via API oficial da Meta.'],
-  ['Posso personalizar o meu link de agendamento?', 'Sim. Na aba Site você define o endereço do estúdio, escolhe entre os 5 temas prontos, adiciona fotos, regras e baixa o QR Code pronto para a bancada.'],
-  ['Como imprimo os 18 materiais em escala real 1:1?', 'Abra qualquer material na aba Fichas e clique em Imprimir A4 / Salvar PDF usando papel A4 e escala 100%, mantendo as medidas reais em milímetros.'],
-  ['Tem mensalidade?', 'Não. A proposta é pagamento único com acesso vitalício aos itens do plano escolhido. Nesta prévia, nenhuma cobrança é processada.'],
-  ['Como funciona a garantia?', `A oferta prevê ${guaranteeDays} dias após a compra para solicitar reembolso integral.`]
+  ['O aplicativo funciona no Android, no iPhone e no computador?', 'Sim. Você adiciona o Lessa Lash direto na tela inicial do Android (Chrome) ou do iPhone (Safari) com o guia passo a passo dentro do próprio app, além de abrir normalmente no computador.'],
+  ['Como funciona o WhatsApp Automático vs. Manual?', 'Na Central WhatsApp você escolhe entre modo Manual (1 clique para abrir a mensagem pronta no WhatsApp) ou Automático pré-programado para confirmações de amanhã e retornos de manutenção. O modo Manual funciona imediatamente sem custo; o envio em segundo plano roda assim que o número oficial WhatsApp Cloud API for conectado na nuvem.'],
+  ['Como funciona o sinal de 50% no agendamento?', 'No app você liga o sinal (50%, 30%, 20%, 100% ou valor fixo). O seu link de agendamento gera automaticamente o QR Code Pix oficial e o Copia e Cola com o valor exato do sinal, além de aceitar seu link ou InfiniteTag do Mercado Pago e InfinitePay para cartão e Pix.'],
+  ['A cliente consegue salvar o Cartão Fidelidade no celular?', 'Sim. Cada cliente recebe um link próprio com os selos e QR Code de conferência, pode baixar o cartão em imagem PNG de carteira digital, fixar na tela inicial e a arquitetura já está pronta para Carteira do Google (Google Wallet).'],
+  ['Posso comprar só os arquivos imprimíveis A4 ou só o aplicativo?', 'No Plano Essencial (R$ 19,90) você leva apenas os arquivos imprimíveis A4 (18 materiais, 50 Fichas de Treino, 50 Mapas e 50 Atividades 1:1). No Plano Pro (R$ 37,90) você leva o Aplicativo Completo + toda a Biblioteca A4 como bônus, em pagamento único.'],
+  ['Como funciona a garantia?', `Pagamento único, sem mensalidade, com garantia integral de ${guaranteeDays} dias após a compra (CDC Art. 49). Nesta prévia, nenhuma cobrança é processada.`]
 ]
 
 export const TOUR=[

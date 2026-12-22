@@ -1,6 +1,6 @@
-// Gerador de QR Code local (modo byte, correção M, versões 1 a 10). Sem bibliotecas nem APIs externas.
-const ECC=[0,10,16,26,18,24,16,18,22,22,26]
-const BLOCKS=[0,1,1,1,2,2,4,4,4,5,5]
+// Gerador de QR Code local (modo byte, correção M, versões 1 a 16). Sem bibliotecas nem APIs externas.
+const ECC=[0,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28]
+const BLOCKS=[0,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10]
 const bit=(x,i)=>((x>>>i)&1)!==0
 function mul(x,y){let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11d);z^=((y>>>i)&1)*x}return z}
 function divisor(degree){
@@ -26,8 +26,8 @@ const masks=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,x=>x%3===0,(x,y)=>(x+y)%3===0,(x,
 export function qrMatrix(text){
  const bytes=[...new TextEncoder().encode(String(text))]
  let v=1
- for(;v<=10;v++)if(4+(v<10?8:16)+bytes.length*8<=dataCodewords(v)*8)break
- if(v>10)throw Error('Link longo demais para o QR Code.')
+ for(;v<=16;v++)if(4+(v<10?8:16)+bytes.length*8<=dataCodewords(v)*8)break
+ if(v>16)throw Error('Link longo demais para o QR Code.')
  const cap=dataCodewords(v)*8,bits=[]
  const push=(val,len)=>{for(let i=len-1;i>=0;i--)bits.push((val>>>i)&1)}
  push(4,4);push(bytes.length,v<10?8:16);bytes.forEach(b=>push(b,8))

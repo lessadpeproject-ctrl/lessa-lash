@@ -1,0 +1,46 @@
+﻿/* Cada prancha de 180 unidades mede 180 mm na folha A4. */
+.sheet[hidden]{display:none!important}
+.sheet.ficha-unica{break-after:auto!important;page-break-after:auto!important}
+@media print{.sheet[hidden]{display:none!important}}
+.sheet article{padding:5mm 0 4mm;gap:2mm}
+.sheet header strong{max-width:62%}
+.sheet footer span{max-width:40%;overflow-wrap:anywhere}
+.sheet footer span:last-child{max-width:none}
+.sheet h1{font-size:28pt;line-height:1.06}
+.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:2mm}
+.topline small{font-size:8pt}
+.brief p{margin-top:2mm;line-height:1.4;font-size:10.3pt;max-width:174mm}
+.record{display:flex;align-items:center;justify-content:space-between;background:var(--soft);padding:2mm 3mm;gap:5mm;font-size:9pt;color:var(--muted)}
+.record div{flex:1;display:flex;align-items:baseline;gap:1.8mm}
+.record i,.obs i{display:block;flex:1;min-width:8mm;border-bottom:.22mm solid var(--rule)}
+.round{border-top:.23mm solid var(--gold);padding-top:2mm}
+.round h3{display:flex;gap:3mm;font-size:9.7pt;align-items:baseline;font-weight:600;line-height:1.2;margin:0 0 .8mm}
+.round h3 b{font-size:8.8pt;color:var(--rose)}
+.canvas{width:180mm;height:38mm;stroke-width:.33}
+.canvas text{font:600 3px PJ,Arial,sans-serif;fill:var(--muted);letter-spacing:.02px}
+.canvas .trace{stroke:var(--rule);stroke-dasharray:1 1;stroke-width:.29}
+.canvas .fine{stroke:var(--rule);stroke-width:.22}
+.canvas .ink{stroke:var(--ink);stroke-width:.38}
+.canvas .red{stroke:var(--rose);stroke-width:.42}
+.canvas .dot{fill:var(--rose);stroke:none}
+.canvas .tint{fill:var(--wash);stroke:none}
+.canvas .shade{fill:var(--soft);stroke:none}
+.control{border-top:.25mm solid var(--gold);padding-top:2mm;font-size:9pt}
+.control .checks{display:flex;gap:6mm;align-items:center;flex-wrap:wrap}
+.obs{display:flex;align-items:baseline;gap:2mm;margin:4mm 0 1mm}
+.obs b{color:var(--rose)}
+.safe{color:var(--muted);font-size:8.5pt;line-height:1.4}
+.banner{padding:5mm 5mm 4mm;background:var(--soft)}
+.banner h1{font-size:35pt}
+.banner .kicker{margin:0 0 2mm}
+.sample{border-bottom:.22mm solid var(--gold);padding:1mm 0}
+.indexline{display:grid;grid-template-columns:13mm 1fr 12mm;align-items:center;gap:1mm;font-size:10pt;min-height:9mm;border-bottom:.18mm solid var(--rule)}
+.indexline b{color:var(--rose);font-size:9pt}
+.indexline em{font-size:8.6pt;font-style:normal;color:var(--muted);text-align:right}
+.index h2{font-size:19pt;margin-bottom:1mm}
+.calibrate{display:grid;grid-template-columns:1fr 54mm;gap:6mm;align-items:center;font-size:9.5pt}
+.calibrate svg{width:50mm;stroke-width:.26;margin:auto}
+.calibrate small{text-align:center;font-size:8pt;margin-top:1mm}
+.calibrate b{color:var(--rose)}
+.module .safe{border-left:.6mm solid var(--clay);padding-left:3mm}
+@media screen and (max-width:500px){nav{gap:3px 8px}nav button{font-size:12px;min-height:36px}}

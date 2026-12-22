@@ -1,3 +1,5 @@
+import {installButton} from './install-pwa.js'
+import {openHours} from './studio-tools.js'
 import {checkCatalog,enrich} from './catalog.js'
 import {$,logo,esc,money,day,date,modal,field,phoneField,select,values,icon,toast,wa,copyBtn,loadArt} from './ui-utils.js'
 import {key,read,change,radar,book,finish,minutes,clock} from './storage.js'
@@ -5,7 +7,7 @@ import {seed} from './seed-data.js'
 import {clientView,clientActions} from './clients.js'
 import {cashView,cashActions} from './finance.js'
 import {library,materialActions} from './materials.js'
-import {waView,waActions,queue,compose} from './whatsapp.js'
+import {waView,waActions,modeLabel,queue,compose} from './whatsapp.js'
 import {siteView,siteActions,siteLink} from './site-builder.js'
 import {
  isSupabaseConfigured,
@@ -72,7 +74,7 @@ function render(){
   ?(authState.activePlan?`${planLabel(authState.activePlan)} ativo`:'Minha conta')
   :'Entrar com minha compra'
  main.innerHTML=`<aside><a href="../">${logo}</a><nav>${tabs.map((t,i)=>`<a href="#${t.toLowerCase()}" class="${tab()===i?'selected':''}">${icon(tabIcons[i])}${i===4?'Meu Site':t}</a>`).join('')}</nav><small>${authState.activePlan?`${planLabel(authState.activePlan)} · ${esc(authState.user?.email||'')}`:isSupabaseConfigured()?'Modo demonstração · Nuvem pronta':'Prévia local'}<br>Use apenas dados fictícios na prévia.</small></aside>
- <div class="desk stack"><header class="row spread"><div class="row"><span class="avatar">${esc(s.pro[0]||s.name[0])}</span><b>${esc(s.name)}</b></div><div class="row"><button type="button" data-do="purchaseAccess" class="auth-btn${authState.activePlan?' active':''}">${esc(authBtnLabel)}</button><button data-do="config" aria-label="Configurações">${icon(5)}</button></div></header>
+ <div class="desk stack"><header class="row spread"><div class="row"><span class="avatar">${esc(s.pro[0]||s.name[0])}</span><b>${esc(s.name)}</b></div><div class="row">${installButton()}<button type="button" data-do="purchaseAccess" class="auth-btn${authState.activePlan?' active':''}">${esc(authBtnLabel)}</button><button data-do="config" aria-label="Configurações">${icon(5)}</button></div></header>
  ${demo?`<div class="banner row spread"><span>${authState.activePlan?`${planLabel(authState.activePlan)} liberado · Dados de demonstração ainda ativos`:'Modo demonstração aberto sem login · Use dados fictícios'}</span><button data-do="config">Configurar estúdio</button></div>`:'<small>Prévia neste navegador · Use apenas dados fictícios</small>'}
  ${[today,agenda,clientView,cashView,siteView,library][tab()](ctx)}</div>`
  loadArt()
@@ -89,19 +91,19 @@ function today(){
  const waList=queue(db),pendingWa=waList.filter(i=>!i.sent).length
  const subtabs=`<div class="subtabs" role="tablist" aria-label="Visões da aba Hoje">
  <button type="button" role="tab" aria-selected="${todaySub==='resumo'}" data-do="todaySub" data-id="resumo" class="${todaySub==='resumo'?'active':''}">Resumo do Dia</button>
- <button type="button" role="tab" aria-selected="${todaySub==='wa'}" data-do="todaySub" data-id="wa" class="${todaySub==='wa'?'active':''}">${icon(9)}WhatsApp Automático${pendingWa?` <span class="badge">${pendingWa}</span>`:''}</button></div>`
+ <button type="button" role="tab" aria-selected="${todaySub==='wa'}" data-do="todaySub" data-id="wa" class="${todaySub==='wa'?'active':''}">${icon(9)}Central WhatsApp${pendingWa?` <span class="badge">${pendingWa}</span>`:''}</button></div>`
  const header=`<div class="row spread"><div><div class="kicker">${date(t,{weekday:'long',day:'numeric',month:'long'})}</div><h1>Olá, ${esc(s.pro||s.name)}!</h1></div>${addBtn}</div>${subtabs}`
  if(todaySub==='wa')return header+waView(ctx)
  return `${header}
  ${stats([['Atendimentos hoje',list.length],['Receita prevista',money(list.reduce((n,e)=>n+e.service.price,0))],['Manutenções pendentes',due.length]])}
- <div class="columns"><section class="panel stack"><h2>Radar de manutenção</h2><div class="row filters">${[0,15,20,25].map(n=>`<button data-do="filter" data-id="${n}" class="${windowDays===n?'active':''}">${n?n+' dias':'Todas'}</button>`).join('')}</div>
+ <div class="columns"><section class="panel stack"><div class="row spread"><h2>Radar de manutenção</h2><a href="#whatsapp">Ajustar retorno →</a></div>${modeLabel(db.waSettings,'return')}<div class="row filters">${[0,15,20,25].map(n=>`<button data-do="filter" data-id="${n}" class="${windowDays===n?'active':''}">${n?n+' dias':'Todas'}</button>`).join('')}</div>
  ${due.filter(c=>!windowDays||c.last.service.interval===windowDays).map(c=>{
  const booked=db.events.find(e=>e.client===c.id&&e.date>=t&&!['Concluído','Faltou'].includes(e.status))
  const msg=compose(db,c.days>=30?'resgate':'manutencao',{client:c,event:{...c.last,date:'',time:''},days:c.days})||`Oi, ${c.name}! Aqui é do ${s.name}. Faz ${c.days} dias desde nossa sessão. Como estão seus cílios? Vamos combinar a manutenção?`
  return contact(c,`Há ${c.days} dias · ${c.last.service.name}${booked?' · Agendada '+date(booked.date):''}`,msg)
  }).join('')||'<p>Nenhum retorno pendente nesse intervalo.</p>'}</section>
  <div class="stack"><section class="panel stack"><div class="row spread"><h2>Agenda de hoje</h2><a href="#agenda">Ver dia →</a></div>${list.map(e=>`<div class="row line timing"><b class="time">${e.time}</b><div>${esc(find(e.client).name)}<small>${esc(e.service.name)}</small></div></div>`).join('')||'<p>Dia livre.</p>'}</section></div></div>
- <section class="panel stack"><div class="row spread"><h2>Confirmar amanhã</h2><button type="button" data-do="todaySub" data-id="wa">Abrir Central WhatsApp →</button></div>${next.map(e=>{
+ <section class="panel stack"><div class="row spread"><div><h2>Confirmar amanhã</h2>${modeLabel(db.waSettings,'tomorrow')}</div><button type="button" data-do="todaySub" data-id="wa">Abrir Central WhatsApp →</button></div>${next.map(e=>{
  let c=find(e.client)
  const msg=compose(db,'lembrete',{client:c,event:e})||`Oi, ${c.name}! Podemos confirmar amanhã às ${e.time} no ${s.name}?`
  return contact(c,e.time+' · '+e.service.name,msg)
@@ -110,7 +112,7 @@ function today(){
 function agenda(){
  let url=siteLink(db)
  let first=weekly?day(-((new Date(focus+'T12:00').getDay()+6)%7),focus):focus
- return `<div class="row spread"><h1>Agenda</h1>${addBtn}</div>
+ return `<div class="row spread"><h1>Agenda</h1><div class="row"><button data-do="openHours">Horários abertos</button>${addBtn}</div></div>
  <section class="panel stack"><div class="row spread"><div class="row calendar"><button data-do="prev" aria-label="Anterior">←</button><input aria-label="Data da agenda" type="date" id="focus" value="${focus}"><button data-do="next" aria-label="Próximo">→</button><button data-do="now">Hoje</button></div><div class="row"><button data-do="daily" class="${weekly?'':'active'}">Dia</button><button data-do="weekly" class="${weekly?'active':''}">Semana</button></div></div>
  ${Array.from({length:weekly?7:1},(_,i)=>day(i,first)).map(d=>`<h3>${date(d)}</h3>${onDate(d).map(e=>`<div class="line row spread event"><div class="row"><b class="time">${e.time} <small>até ${clock(minutes(e.time)+e.service.duration)}</small></b><div><b>${esc(find(e.client).name)}</b><small>${esc(e.service.name)} · ${money(e.service.price)}</small></div></div>
  <span class="pill s${e.status[0]}${e.status[3]}">${e.status}</span>
@@ -152,6 +154,7 @@ function purchaseAccess(){
  modal('Entrar com minha compra',`<form class="stack" data-form="magicLink"><p>Informe o mesmo e-mail usado na compra da Lessa Lash. Enviaremos um link mágico de acesso sem senha. O Modo Demonstração continua livre mesmo sem entrar.</p>${field('E-mail da compra','email','','email','required placeholder="voce@exemplo.com"')}<button class="primary">Enviar link de acesso</button></form>`)
 }
 const actions={
+ openHours:()=>openHours(db.studio,v=>save(d=>Object.assign(d.studio,v))),
  newEvent,config,purchaseAccess,
  refreshAccess:async()=>{await syncPurchaseAccess(null,false);$('dialog').close()},
  signOutPurchase:()=>{clearAuthSession();authState={session:null,user:null,entitlements:[],activePlan:null,loading:false};$('dialog').close();render();toast('Sessão encerrada. Modo demonstração ativo.')},

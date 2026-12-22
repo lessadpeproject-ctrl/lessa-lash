@@ -1,6 +1,7 @@
 import { BRAND_CONFIG as B } from './brand-config.js'
 import { $, money, esc, modal } from './ui-utils.js'
 import { pad, shapes, advise } from './eye-map.js'
+import { qrSvg } from './qr.js'
 import {
   initSalesTracking,
   isRealCheckoutUrl,
@@ -11,6 +12,9 @@ import {
 import {
   LOOKBOOK_EFFECTS,
   MINI_SITE_THEMES,
+  MINI_SITE_DEMO_SERVICES,
+  MINI_SITE_DEMO_DAYS,
+  APP_SUBGROUPS,
   TOUR,
   FALLBACK_CATALOG,
   WA_SIM_INITIAL,
@@ -30,30 +34,32 @@ const plans = B.planMode === 'dual'
       {
         code: 'essential',
         name: 'Essencial',
-        tag: 'Biblioteca A4',
+        tag: 'Só Arquivos · Biblioteca A4',
         price: B.pricePlanEssential,
         checkoutUrl: B.checkoutUrlEssential,
         pro: false,
         items: [
-          '18 materiais imprimíveis em A4 (110 páginas)',
+          'Para quem quer levar apenas os arquivos imprimíveis A4',
+          '50 Fichas de Treino estruturadas em 5 módulos (T01 a T50)',
           '50 mapas (M01 a M50) por formato de olho, efeitos e sobrancelhas',
           '50 atividades de desenho, pinça, fans e moldes 1:1 (A01 a A50)',
-          'Fichas de anamnese, biossegurança, retenção, cardápio e guias'
+          '18 materiais A4 em escala real 100% (anamnese, biossegurança e guias)'
         ]
       },
       {
         code: 'pro',
         name: 'Pro',
-        tag: 'Sistema completo + Biblioteca A4',
+        tag: 'Aplicativo Completo + Arquivos A4',
         price: B.pricePlanPro,
         checkoutUrl: B.checkoutUrlPro,
         pro: true,
         items: [
-          'Tudo do Plano Essencial (18 materiais A4 · 110 páginas · 1:1)',
-          'Web App vitalício com Agenda, Radar de Manutenção e Caixa',
-          'Mapa do Olhar com Consultor de Visagismo e cartão PNG',
-          'Central WhatsApp com 8 modelos editáveis e fila do dia',
-          'Mini-site próprio com 5 temas, galeria e QR Code de bancada'
+          'Aplicativo Lessa Lash instalável na tela inicial (Android e iPhone)',
+          'Link na Bio com 5 temas, horários exatos e Sinal de 50% (QR Pix, Mercado Pago e InfinitePay)',
+          'Central WhatsApp (Automático pré-programado ou Manual 1 clique) + Agenda inteligente',
+          'Cartão Fidelidade Digital com link da cliente, QR Code e download PNG',
+          'Mapa do Olhar (Cílios + Sobrancelhas I·A·C), Caixa com despesas e Alerta da Cola',
+          'Bônus incluso: toda a Biblioteca A4 (18 materiais + 50 Fichas de Treino + 50 Mapas + 50 Atividades 1:1)'
         ]
       }
     ]
@@ -61,13 +67,13 @@ const plans = B.planMode === 'dual'
       {
         code: 'pro',
         name: 'Completo',
-        tag: 'Acesso vitalício',
+        tag: 'Aplicativo + Arquivos A4',
         price: B.priceMain,
         checkoutUrl: B.checkoutUrlPro,
         pro: true,
         items: [
-          '18 materiais imprimíveis em A4 (110 páginas · 50 mapas + 50 atividades 1:1)',
-          'Web App completo com Agenda, Mapa do Olhar, WhatsApp, Mini-Site e Caixa'
+          'Aplicativo completo instalável no Android e iPhone (Link na Bio, Sinal 50%, WhatsApp, Fidelidade, Mapa e Caixa)',
+          'Bônus incluso: 18 materiais imprimíveis A4 + 50 Fichas de Treino + 50 Mapas + 50 Atividades 1:1'
         ]
       }
     ]
@@ -94,18 +100,19 @@ function browDiagram(points) {
 function renderShell() {
   const faq = FAQ_ITEMS(B.guaranteeDays)
   $('#lpRoot').innerHTML = `
-    <div class="lp-announce">18 materiais A4 (110 pág.) · 50 mapas · 50 atividades 1:1 · App vitalício</div>
+    <div class="lp-announce">Aplicativo na tela inicial (Android &amp; iPhone) · Pagamento único · Biblioteca A4 inclusa no Plano Pro</div>
 
     <header class="lp-header">
       <div class="lp-header-inner">
-        <nav class="lp-nav" aria-label="Navegação principal">
-          <a href="#lookbook"><span>01</span>Visagismo</a>
-          <a href="#temas"><span>02</span>Temas</a>
-          <a href="#materiais"><span>03</span>Materiais</a>
-          <a href="#agenda"><span>04</span>Agenda</a>
-          <a href="#tour"><span>05</span>Tour</a>
-        </nav>
         <a class="lp-brand" href="#top">${brand}</a>
+        <nav class="lp-nav" aria-label="Navegação principal">
+          <a href="#temas"><span>01</span>Agendamento</a>
+          <a href="#agenda"><span>02</span>WhatsApp</a>
+          <a href="#fidelidade"><span>03</span>Fidelidade</a>
+          <a href="#lookbook"><span>04</span>Mapa &amp; App</a>
+          <a href="#materiais"><span>05</span>Arquivos A4</a>
+          <a href="#tour"><span>06</span>Tour</a>
+        </nav>
         <div class="lp-head-actions">
           <a class="lp-text-link" href="./app/">Abrir app ↗</a>
           <a class="lp-btn sm" href="#oferta">Planos</a>
@@ -117,23 +124,24 @@ function renderShell() {
       <div class="lp-hero-grid">
         <div class="lp-hero-copy">
           <div class="lp-hero-main">
-            <h1 class="lp-reveal">A precisão técnica <span>do seu estúdio.</span></h1>
-            <p class="lp-hero-lead lp-reveal">Mapa do Olhar com visagismo, agenda que confirma pelo WhatsApp, mini-site com link próprio e 18 materiais imprimíveis em A4 em escala real 1:1.</p>
+            <span class="lp-eyebrow lp-reveal">App instalável · Android &amp; iPhone · Pagamento único</span>
+            <h1 class="lp-reveal">O aplicativo completo <span>do seu estúdio Lash.</span></h1>
+            <p class="lp-hero-lead lp-reveal">Link na bio com sinal de 50% no Pix, confirmação no WhatsApp (automática ou manual), Cartão Fidelidade, Mapa de Cílios e Sobrancelhas e Caixa com alerta da cola — direto na tela inicial do celular. No Plano Pro, toda a Biblioteca A4 vai junto.</p>
             <div class="lp-hero-cta lp-reveal">
-              <a class="lp-btn champagne" href="#oferta">Ver planos vitalícios</a>
-              <a class="lp-text-link" href="./app/">Explorar prévia do app ↗</a>
+              <a class="lp-btn champagne" href="#oferta">Quero o aplicativo</a>
+              <a class="lp-text-link" href="./app/">Testar o app agora ↗</a>
             </div>
           </div>
           <div class="lp-hero-specs lp-reveal">
-            <div><strong>18 arquivos A4</strong><span>110 páginas · moldes 1:1</span></div>
-            <div><strong>50 + 50</strong><span>Mapas e atividades práticas</span></div>
-            <div><strong>Pagamento único</strong><span>Android, iPhone e PC</span></div>
+            <div><strong>Android &amp; iPhone</strong><span>Atalho direto na tela inicial</span></div>
+            <div><strong>Sinal 50% + WhatsApp</strong><span>QR Pix, Mercado Pago e fila</span></div>
+            <div><strong>Pagamento único</strong><span>Pro com App + Arquivos A4</span></div>
           </div>
         </div>
 
         <div class="lp-hero-media">
-          <img id="heroPhoto" src="${editorialUrl('bancada-app-caderno-lifestyle.webp')}" alt="Bancada editorial de lash designer com pinças, caderno de treino aberto e aplicativo" fetchpriority="high" decoding="async">
-          <span class="lp-hero-caption">Kit físico A4 + Web App</span>
+          <img id="heroPhoto" src="${editorialUrl('bancada-app-caderno-lifestyle.webp')}" alt="Bancada de lash designer com aplicativo Lessa Lash no celular e caderno de treino aberto" fetchpriority="high" decoding="async">
+          <span class="lp-hero-caption">App na tela inicial · Android &amp; iPhone</span>
           <div class="lp-hero-widget" id="heroWidget">
             <div class="lp-widget-top">
               <span>Agenda · Amanhã 09:00</span>
@@ -142,7 +150,7 @@ function renderShell() {
             <div class="lp-widget-body">
               <div>
                 <strong>Marina Reis</strong>
-                <small>Volume Brasileiro (Y) · Studio Aurora</small>
+                <small>Volume Brasileiro (Y) · Sinal 50% pronto</small>
               </div>
               <button type="button" class="lp-widget-btn" id="heroQuickConfirm">Confirmar ✓</button>
             </div>
@@ -151,53 +159,11 @@ function renderShell() {
       </div>
     </section>
 
-    <section id="lookbook" class="lp-band lp-dark-band">
-      <div class="lp-wrap">
-        <div class="lp-section-head">
-          <h2>Passe por cada técnica e veja o mapa responder.</h2>
-          <p>Toque ou passe o mouse nos efeitos mais pedidos em estúdio para revelar a foto macro, as medidas por zona em milímetros e a leitura de visagismo.</p>
-        </div>
-
-        <div class="lp-lookbook-grid">
-          <div class="lp-look-list" id="lookList" role="tablist" aria-label="Efeitos do lookbook">
-            ${LOOKBOOK_EFFECTS.map((ef, i) => `
-              <button type="button" class="lp-look-item ${i === 0 ? 'is-active' : ''}" role="tab" aria-selected="${i === 0}" data-look="${ef.id}">
-                <span class="lp-look-num">${ef.index}</span>
-                <span class="lp-look-name">
-                  <strong>${esc(ef.name)}</strong>
-                  <small>${esc(ef.family)}</small>
-                </span>
-                <span class="lp-look-arrow" aria-hidden="true">→</span>
-              </button>
-            `).join('')}
-          </div>
-
-          <figure class="lp-look-stage">
-            <img id="lookPhoto" src="${editorialUrl(LOOKBOOK_EFFECTS[0].image)}" alt="${esc(LOOKBOOK_EFFECTS[0].alt)}" decoding="async">
-            <figcaption class="lp-look-meta-bar">
-              <span id="lookMetaCurve">Curva ${esc(LOOKBOOK_EFFECTS[0].curve)}</span>
-              <span id="lookMetaThick">${esc(LOOKBOOK_EFFECTS[0].thickness)}</span>
-            </figcaption>
-          </figure>
-
-          <div class="lp-look-spec" id="lookSpec" aria-live="polite"></div>
-        </div>
-
-        <div class="lp-visagismo-bar">
-          <span>Testar formato de olho</span>
-          <div class="lp-shape-chips" id="shapeChips">
-            ${shapes.map((s, i) => `<button type="button" class="lp-shape-chip ${i === 0 ? 'is-active' : ''}" data-shape="${esc(s)}">${esc(s)}</button>`).join('')}
-          </div>
-          <div class="lp-visagismo-out" id="visagismoOut" aria-live="polite"></div>
-        </div>
-      </div>
-    </section>
-
     <section id="temas" class="lp-band">
       <div class="lp-wrap">
         <div class="lp-section-head">
-          <h2>Cinco identidades prontas para o link da sua bio.</h2>
-          <p>Escolha o clima do seu estúdio, ajuste tipografia e formato dos botões e gere o QR Code para a bancada, sem depender de mensalidade.</p>
+          <h2>Link na Bio &amp; Agendamento Online com sinal de 50%.</h2>
+          <p>Sua cliente filtra seus trabalhos com foto, escolhe apenas os dias e horários que você abriu e já recebe o QR Code Pix oficial de 50% ou link do Mercado Pago e InfinitePay.</p>
         </div>
 
         <div class="lp-theme-grid">
@@ -238,14 +204,21 @@ function renderShell() {
               </div>
             </div>
 
-            <div>
-              <a class="lp-btn outline" href="./app/#site">Personalizar com meu nome no app ↗</a>
+            <div class="lp-booking-pillars">
+              <div><strong>Catálogo com fotos</strong><span>Escolha modelos prontos em 1 clique ou suba suas fotos, preços e destaque "Mais pedido".</span></div>
+              <div><strong>Seus horários exatos</strong><span>Ligue e desligue cada horário aberto e bloqueie a pausa do almoço sem sobreposição.</span></div>
+              <div><strong>Sinal 50% sem taxa extra</strong><span>QR Code Pix oficial automático + opção de link ou InfiniteTag do Mercado Pago e InfinitePay.</span></div>
+            </div>
+
+            <div class="lp-inline-actions">
+              <a class="lp-btn sm" href="./app/#site">Montar meu link no app ↗</a>
+              <a class="lp-btn outline sm" href="./agendar/">Testar página /agendar/ ↗</a>
             </div>
           </div>
 
           <div class="lp-device">
             <div class="lp-device-bar">
-              <span>Prévia ao vivo</span>
+              <span>Prévia real · /agendar/</span>
               <span class="lp-device-url">/agendar/?estudio=studio-aurora</span>
             </div>
             <div class="lp-minisite" id="miniSitePreview"></div>
@@ -254,11 +227,197 @@ function renderShell() {
       </div>
     </section>
 
+    <section id="agenda" class="lp-band lp-stone-band">
+      <div class="lp-wrap">
+        <div class="lp-section-head">
+          <h2>Confirmação no WhatsApp + Agenda sincronizada.</h2>
+          <p>Toque nos botões da conversa abaixo para ver a agenda atualizar. No app, você escolhe o modo Automático (pré-programado) ou Manual em 1 clique para confirmações de amanhã e retornos de manutenção.</p>
+        </div>
+
+        <div class="lp-wa-mode-strip" id="waModeStrip">
+          <div class="lp-wa-mode-card">
+            <div class="lp-wa-mode-top">
+              <strong>Confirmação de amanhã</strong>
+              <span class="lp-wa-mode-badge" id="waBadgeTomorrow">Pré-programado · 09:00</span>
+            </div>
+            <p>Todas as clientes marcadas para o dia seguinte, com opção de alternar individualmente na fila.</p>
+          </div>
+          <div class="lp-wa-mode-card">
+            <div class="lp-wa-mode-top">
+              <strong>Retorno &amp; Manutenção</strong>
+              <span class="lp-wa-mode-badge is-manual" id="waBadgeReturn">Manual · 1 clique</span>
+            </div>
+            <p>Acompanha o prazo de cada trabalho (15, 20, 25 dias e resgate 30+ dias) sem esquecer nenhuma cliente.</p>
+          </div>
+          <div class="lp-wa-mode-switch">
+            <span>Simular modo no app:</span>
+            <div class="lp-seg-btns" id="waModeToggle">
+              <button type="button" class="is-active" data-wa-demo-mode="auto">Automático</button>
+              <button type="button" data-wa-demo-mode="manual">Manual 1 clique</button>
+            </div>
+            <small id="waModeHint">Modo Automático pré-programado roda em segundo plano ao conectar a WhatsApp Cloud API oficial; o botão Manual funciona na hora.</small>
+          </div>
+        </div>
+
+        <div class="lp-sim-grid">
+          <div class="lp-wa-phone">
+            <div class="lp-wa-topbar">
+              <div class="lp-wa-avatar" aria-hidden="true">SA</div>
+              <div class="lp-wa-contact">
+                <strong>Studio Aurora · ${brand}</strong>
+                <span>online</span>
+              </div>
+              <span class="lp-wa-badge-pill">WhatsApp</span>
+            </div>
+            <div class="lp-wa-canvas">
+              <div class="lp-wa-date-chip">HOJE</div>
+              <div class="lp-wa-thread" id="waThread" aria-live="polite"></div>
+            </div>
+            <div class="lp-wa-actions" id="waActions"></div>
+          </div>
+
+          <div class="lp-sim-panel">
+            <div class="lp-sim-head">
+              <div>
+                <strong>Agenda · Studio Aurora</strong>
+                <small>Horários de amanhã · escolha exata de horários abertos</small>
+              </div>
+              <span class="lp-sim-tag" id="agendaCounter">2 de 3 confirmados</span>
+            </div>
+            <div class="lp-agenda-list" id="agendaList"></div>
+            <div class="lp-agenda-foot">
+              <span>Ao confirmar ou pedir remarcação no WhatsApp, o status aparece na hora na sua agenda.</span>
+              <a class="lp-text-link" href="./app/#whatsapp">Abrir Central WhatsApp ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fidelidade" class="lp-band">
+      <div class="lp-wrap">
+        <div class="lp-section-head">
+          <h2>Cartão Fidelidade Digital que a cliente guarda no celular.</h2>
+          <p>Defina a meta (5, 6, 8 ou 10 selos), o prêmio do seu estúdio e carimbe automaticamente ao concluir cada atendimento. Cada cliente recebe um link exclusivo com QR Code.</p>
+        </div>
+
+        <div class="lp-loyalty-grid">
+          <div class="lp-loyalty-copy">
+            <div class="lp-loyalty-steps">
+              <div>
+                <span>01</span>
+                <div>
+                  <strong>Configura 1 vez em Meu Site</strong>
+                  <p>Escolha a meta de selos, o prêmio (ex.: Design de Sobrancelhas grátis ou 30% OFF na manutenção) e ligue o carimbo automático ao finalizar o atendimento.</p>
+                </div>
+              </div>
+              <div>
+                <span>02</span>
+                <div>
+                  <strong>Envia no WhatsApp em 1 clique</strong>
+                  <p>Direto da ficha da cliente você soma selos, registra resgates e envia o link exclusivo do cartão com as cores do seu estúdio.</p>
+                </div>
+              </div>
+              <div>
+                <span>03</span>
+                <div>
+                  <strong>Cliente salva no celular sem app de loja</strong>
+                  <p>Baixa o Cartão PNG 1080×1920 estilo carteira digital, fixa na tela inicial do Android/iPhone e o sistema já nasce preparado para Carteira do Google (Google Wallet).</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lp-inline-actions">
+              <button type="button" class="lp-btn sm" id="loyaltyDemoStamp">+1 selo na prévia</button>
+              <button type="button" class="lp-btn outline sm" id="loyaltyDemoReset">Reiniciar selos</button>
+              <a class="lp-text-link" href="./app/#clientes">Testar na ficha da cliente ↗</a>
+            </div>
+          </div>
+
+          <div class="lp-loyalty-stage" id="loyaltyDemoCard" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lookbook" class="lp-band lp-dark-band">
+      <div class="lp-wrap">
+        <div class="lp-section-head">
+          <h2>Mapa do Olhar (Cílios + Sobrancelhas I·A·C) na palma da mão.</h2>
+          <p>Passe pelos efeitos mais pedidos em estúdio para ver foto macro, medidas por zona em milímetros e o diagrama de sobrancelhas I · A · C. No app, cílios e sobrancelhas ficam juntos na ficha da cliente.</p>
+        </div>
+
+        <div class="lp-lookbook-grid">
+          <div class="lp-look-list" id="lookList" role="tablist" aria-label="Efeitos do lookbook">
+            ${LOOKBOOK_EFFECTS.map((ef, i) => `
+              <button type="button" class="lp-look-item ${i === 0 ? 'is-active' : ''}" role="tab" aria-selected="${i === 0}" data-look="${ef.id}">
+                <span class="lp-look-num">${ef.index}</span>
+                <span class="lp-look-name">
+                  <strong>${esc(ef.name)}</strong>
+                  <small>${esc(ef.family)}</small>
+                </span>
+                <span class="lp-look-arrow" aria-hidden="true">→</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <figure class="lp-look-stage">
+            <img id="lookPhoto" src="${editorialUrl(LOOKBOOK_EFFECTS[0].image)}" alt="${esc(LOOKBOOK_EFFECTS[0].alt)}" decoding="async">
+            <figcaption class="lp-look-meta-bar">
+              <span id="lookMetaCurve">Curva ${esc(LOOKBOOK_EFFECTS[0].curve)}</span>
+              <span id="lookMetaThick">${esc(LOOKBOOK_EFFECTS[0].thickness)}</span>
+            </figcaption>
+          </figure>
+
+          <div class="lp-look-spec" id="lookSpec" aria-live="polite"></div>
+        </div>
+
+        <div class="lp-visagismo-bar">
+          <span>Testar formato de olho</span>
+          <div class="lp-shape-chips" id="shapeChips">
+            ${shapes.map((s, i) => `<button type="button" class="lp-shape-chip ${i === 0 ? 'is-active' : ''}" data-shape="${esc(s)}">${esc(s)}</button>`).join('')}
+          </div>
+          <div class="lp-visagismo-out" id="visagismoOut" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recursos" class="lp-band">
+      <div class="lp-wrap">
+        <div class="lp-section-head">
+          <h2>Cada parte da rotina organizada em subgrupos claros.</h2>
+          <p>Mapa de cílios e sobrancelhas juntos, controle real de caixa e despesas da bancada, alerta da cola e atalho instalável no Android e no iPhone.</p>
+        </div>
+        <div class="lp-subgroups-grid">
+          ${APP_SUBGROUPS.map(g => `
+            <article class="lp-subgroup-card">
+              <div class="lp-subgroup-top">
+                <span class="lp-subgroup-num">${esc(g.num)}</span>
+                <span class="lp-subgroup-tag">${esc(g.tag)}</span>
+              </div>
+              <h3>${esc(g.title)}</h3>
+              <p>${esc(g.summary)}</p>
+              <ul>
+                ${g.bullets.map(b => `<li>${esc(b)}</li>`).join('')}
+              </ul>
+              <a class="lp-text-link" href="${esc(g.href)}">Abrir no aplicativo ↗</a>
+            </article>
+          `).join('')}
+        </div>
+      </div>
+    </section>
+
     <section id="materiais" class="lp-band lp-stone-band">
       <div class="lp-wrap">
         <div class="lp-section-head">
-          <h2>Folheie os 18 materiais A4 antes de imprimir.</h2>
-          <p>110 páginas prontas para impressão em papel A4 (escala 100%), somando 50 mapas (M01 a M50) e 50 atividades de desenho, pinça e moldes 1:1 (A01 a A50). Arraste para o lado ou clique para ampliar.</p>
+          <h2>Materiais Imprimíveis A4 — inclusos no Pro ou Só Arquivos no Essencial.</h2>
+          <p>Além do aplicativo, você tem acesso à Biblioteca A4 em escala real 1:1 com 50 Fichas de Treino (T01–T50), 50 Mapas (M01–M50) e 50 Atividades práticas (A01–A50). No Plano Pro já vai tudo incluso; no Essencial você leva só os arquivos.</p>
+        </div>
+
+        <div class="lp-a4-highlights">
+          <div><strong>50 Fichas de Treino</strong><span>T01 a T50 em 5 módulos na aba Fichas</span></div>
+          <div><strong>50 Mapas 1:1</strong><span>M01 a M50 por olho, efeitos e sobrancelhas</span></div>
+          <div><strong>50 Atividades Práticas</strong><span>A01 a A50 · pinça, fans e moldes reais</span></div>
+          <div><strong>18 Arquivos A4</strong><span>Prontos para imprimir com o nome do estúdio</span></div>
         </div>
 
         <div class="lp-kit-toolbar">
@@ -270,51 +429,16 @@ function renderShell() {
           </div>
         </div>
 
-        <div class="lp-embla" id="kitEmbla" aria-roledescription="carrossel" aria-label="Vitrine dos 18 materiais A4">
+        <div class="lp-embla" id="kitEmbla" aria-roledescription="carrossel" aria-label="Vitrine dos materiais A4">
           <div class="lp-embla-track" id="kitTrack"></div>
         </div>
         <div class="lp-embla-progress" aria-hidden="true"><i id="kitBar"></i></div>
       </div>
     </section>
 
-    <section id="agenda" class="lp-band">
-      <div class="lp-wrap">
-        <div class="lp-section-head">
-          <h2>Clique na mensagem e veja a agenda atualizar.</h2>
-          <p>Teste o fluxo de confirmação abaixo. No app, a Central WhatsApp organiza sua fila diária com 8 gatilhos editáveis e já tem backend preparado para a API oficial da Meta.</p>
-        </div>
-
-        <div class="lp-sim-grid">
-          <div class="lp-sim-panel">
-            <div class="lp-sim-head">
-              <div>
-                <strong>${brand} · Confirmação</strong>
-                <small>Simulação interativa · dados ilustrativos</small>
-              </div>
-              <span class="lp-sim-tag">WhatsApp</span>
-            </div>
-            <div class="lp-wa-thread" id="waThread" aria-live="polite"></div>
-            <div class="lp-wa-actions" id="waActions"></div>
-          </div>
-
-          <div class="lp-sim-panel">
-            <div class="lp-sim-head">
-              <div>
-                <strong>Agenda · Studio Aurora</strong>
-                <small>Horários de amanhã</small>
-              </div>
-              <span class="lp-sim-tag" id="agendaCounter">2 de 3 confirmados</span>
-            </div>
-            <div class="lp-agenda-list" id="agendaList"></div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
     <section id="tour" class="lp-band">
       <div class="lp-wrap">
-        <div class="lp-section-head"><h2>Como funciona por dentro</h2><p>Telas reais do sistema com dados de demonstração. Escolha uma etapa e toque na imagem para ver os detalhes.</p></div>
+        <div class="lp-section-head"><h2>Como funciona por dentro</h2><p>Telas reais do aplicativo com dados de demonstração. Escolha uma etapa e toque na imagem para ampliar.</p></div>
         <div class="tour-layout">
           <div id="tour-stage" aria-live="polite"></div>
           <div class="tour-steps" aria-label="Etapas da demonstração">
@@ -327,8 +451,8 @@ function renderShell() {
     <section id="oferta" class="lp-band lp-stone-band">
       <div class="lp-wrap">
         <div class="lp-section-head">
-          <h2>Um único pagamento. Sem mensalidade.</h2>
-          <p>${B.isPreviewMode ? 'Prévia com valores configuráveis. Nenhuma cobrança é processada até a conexão do gateway de pagamento.' : 'Pagamento único com liberação automática pelo e-mail da compra e garantia integral de ' + B.guaranteeDays + ' dias.'}</p>
+          <h2>Escolha levar só os Arquivos A4 ou o Aplicativo Completo + Arquivos.</h2>
+          <p>${B.isPreviewMode ? 'Pagamento único, sem mensalidade. Prévia com valores configuráveis — nenhuma cobrança é processada até a conexão do gateway de pagamento.' : 'Pagamento único, sem mensalidade, com liberação automática pelo e-mail da compra e garantia integral de ' + B.guaranteeDays + ' dias.'}</p>
         </div>
 
         <div class="lp-plans-grid">
@@ -380,7 +504,7 @@ function renderShell() {
         <div class="lp-footer-inner">
           <div class="lp-footer-brand">
             <strong>${brand}</strong>
-            <small>Agenda, Mapa do Olhar, Mini-Site e Biblioteca A4 em escala 1:1</small>
+            <small>Aplicativo instalável para Lash Designers (Android &amp; iPhone) + Biblioteca A4 em escala 1:1</small>
           </div>
           <div class="lp-footer-cta">
             <a class="lp-btn outline-dark sm" href="./agendar/">Ver exemplo de agendamento ↗</a>
@@ -488,19 +612,17 @@ function selectEyeShape(shapeName) {
   $('#visagismoOut').innerHTML = `<strong>${esc(rec.style)}</strong> · Curva ${esc(rec.curve)} · ${rec.z.join('-')} mm`
 }
 
-// ---------- 2. Seletor vivo de temas do mini-site ----------
+// ---------- 2. Seletor vivo de temas + estrutura real do /agendar/ com sinal 50% ----------
 let activeTheme = MINI_SITE_THEMES[0]
 let msFontMode = 'editorial'
 let msRadius = activeTheme.radius
-let msServiceIdx = 0
+let msCat = 'Todos'
+let msServiceId = MINI_SITE_DEMO_SERVICES[0].id
+let msDayIdx = 0
 let msSlotIdx = 1
+let msConfirmed = false
 
-const demoServices = [
-  ['Volume Brasileiro (Y)', '120 min', 'R$ 160,00'],
-  ['Manutenção 15–20 dias', '75 min', 'R$ 95,00'],
-  ['Fio a Fio Clássico', '90 min', 'R$ 130,00']
-]
-const demoSlots = ['09:00', '10:30', '14:00', '16:30']
+const msCategories = ['Todos', ...new Set(MINI_SITE_DEMO_SERVICES.map(s => s.category))]
 
 function renderMiniSite() {
   const t = activeTheme
@@ -517,6 +639,16 @@ function renderMiniSite() {
   box.style.setProperty('--ms-font', fontStack)
   box.style.setProperty('--ms-radius', msRadius)
 
+  const filtered = msCat === 'Todos'
+    ? MINI_SITE_DEMO_SERVICES
+    : MINI_SITE_DEMO_SERVICES.filter(s => s.category === msCat)
+  const pickedService = filtered.find(s => s.id === msServiceId) || filtered[0] || MINI_SITE_DEMO_SERVICES[0]
+  msServiceId = pickedService.id
+  const pickedDay = MINI_SITE_DEMO_DAYS[msDayIdx] || MINI_SITE_DEMO_DAYS[0]
+  const pickedSlot = pickedDay.slots[msSlotIdx] || pickedDay.slots[0]
+  const depositValue = pickedService.price * 0.5
+  const balanceValue = pickedService.price - depositValue
+
   box.innerHTML = `
     <div class="lp-ms-cover">
       <img src="${editorialUrl(t.cover)}" alt="Capa do mini-site no tema ${esc(t.name)}" decoding="async">
@@ -529,24 +661,63 @@ function renderMiniSite() {
           <small>Jardins · São Paulo · @aurora.exemplo</small>
         </div>
       </div>
-      <div>
-        <div class="lp-ms-title">${esc(t.title)}</div>
-        <p class="lp-ms-bio">${esc(t.bio)}</p>
+
+      <div class="lp-ms-cats" role="tablist" aria-label="Categorias de serviço">
+        ${msCategories.map(cat => `
+          <button type="button" class="lp-ms-cat ${cat === msCat ? 'is-picked' : ''}" data-ms-cat="${esc(cat)}">${esc(cat)}</button>
+        `).join('')}
       </div>
+
       <div class="lp-ms-services">
-        ${demoServices.map(([name, dur, price], i) => `
-          <button type="button" class="lp-ms-service ${i === msServiceIdx ? 'is-picked' : ''}" data-ms-sv="${i}">
-            <img src="${editorialUrl(["mapping-wispy-brasileiro.webp","mapping-gatinho.webp","mapping-natural.webp"][i])}" alt=""><span>${esc(name)} <small>· ${dur}</small></span>
-            <span>${price}</span>
+        ${filtered.map(sv => `
+          <button type="button" class="lp-ms-service ${sv.id === pickedService.id ? 'is-picked' : ''}" data-ms-sv="${esc(sv.id)}">
+            <img src="${editorialUrl(sv.image)}" alt="">
+            <span>
+              ${sv.featured ? '<em class="lp-ms-badge">Mais pedido</em>' : ''}
+              <b>${esc(sv.name)}</b>
+              <small>${esc(sv.duration)} · Sinal 50% ${money(sv.price * 0.5)}</small>
+            </span>
+            <span class="lp-ms-price">${money(sv.price)}</span>
           </button>
         `).join('')}
       </div>
-      <div class="lp-ms-slots">
-        ${demoSlots.map((slot, i) => `
+
+      <div class="lp-ms-days" aria-label="Dias abertos pela profissional">
+        ${MINI_SITE_DEMO_DAYS.map((d, i) => `
+          <button type="button" class="lp-ms-day ${i === msDayIdx ? 'is-picked' : ''}" data-ms-day="${i}">
+            <small>${esc(d.label)}</small>
+            <strong>${esc(d.date)}</strong>
+          </button>
+        `).join('')}
+      </div>
+
+      <div class="lp-ms-slots" aria-label="Horários livres">
+        ${pickedDay.slots.map((slot, i) => `
           <button type="button" class="lp-ms-slot ${i === msSlotIdx ? 'is-picked' : ''}" data-ms-slot="${i}">${slot}</button>
         `).join('')}
       </div>
-      <button type="button" class="lp-ms-cta" id="msDemoCta">Reservar ${demoSlots[msSlotIdx]} · ${esc(demoServices[msServiceIdx][0].split(' ')[0])}</button>
+
+      <div class="lp-ms-deposit">
+        <div>
+          <strong>Sinal de 50%: ${money(depositValue)}</strong>
+          <small>Saldo no estúdio: ${money(balanceValue)} · QR Code Pix, Mercado Pago ou InfinitePay</small>
+        </div>
+      </div>
+
+      ${msConfirmed ? `
+        <div class="lp-ms-pix-box">
+          <div class="lp-ms-pix-qr">${qrSvg(`PIX-DEMO-STUDIO-AURORA-${pickedService.id}-${depositValue.toFixed(2)}`)}</div>
+          <div class="lp-ms-pix-copy">
+            <strong>Prévia do Sinal (${money(depositValue)})</strong>
+            <small>${esc(pickedService.name)} · ${esc(pickedDay.label)} ${esc(pickedDay.date)} às ${pickedSlot}</small>
+            <span class="lp-ms-pay-tags">QR Pix Copia e Cola · Mercado Pago · InfinitePay</span>
+          </div>
+        </div>
+      ` : ''}
+
+      <button type="button" class="lp-ms-cta" id="msDemoCta">
+        ${msConfirmed ? 'Horário reservado na prévia · alterar' : `Reservar ${pickedSlot} · Sinal ${money(depositValue)}`}
+      </button>
     </div>
   `
 
@@ -556,17 +727,67 @@ function renderMiniSite() {
     <div><small>Tipografia</small><strong>${msFontMode === 'moderna' ? 'Grotesca Moderna' : esc(t.fontLabel)}</strong></div>
   `
 
+  box.querySelectorAll('[data-ms-cat]').forEach(b => {
+    b.onclick = () => { msCat = b.dataset.msCat; msConfirmed = false; renderMiniSite() }
+  })
   box.querySelectorAll('[data-ms-sv]').forEach(b => {
-    b.onclick = () => { msServiceIdx = Number(b.dataset.msSv); renderMiniSite() }
+    b.onclick = () => { msServiceId = b.dataset.msSv; msConfirmed = false; renderMiniSite() }
+  })
+  box.querySelectorAll('[data-ms-day]').forEach(b => {
+    b.onclick = () => { msDayIdx = Number(b.dataset.msDay); msSlotIdx = 0; msConfirmed = false; renderMiniSite() }
   })
   box.querySelectorAll('[data-ms-slot]').forEach(b => {
-    b.onclick = () => { msSlotIdx = Number(b.dataset.msSlot); renderMiniSite() }
+    b.onclick = () => { msSlotIdx = Number(b.dataset.msSlot); msConfirmed = false; renderMiniSite() }
   })
   const cta = $('#msDemoCta')
-  if (cta) cta.onclick = () => { cta.textContent = 'Horário selecionado · teste completo no app ↗' }
+  if (cta) cta.onclick = () => { msConfirmed = !msConfirmed; renderMiniSite() }
 }
 
-// ---------- 3. Vitrine tátil 1:1 (Embla + Atropos + Auto-Animate) ----------
+// ---------- 3. Cartão Fidelidade Digital (prévia interativa) ----------
+let loyaltyDemoStamps = 4
+const loyaltyDemoGoal = 6
+
+function renderLoyaltyDemo() {
+  const host = $('#loyaltyDemoCard')
+  if (!host) return
+  const done = loyaltyDemoStamps >= loyaltyDemoGoal
+  const remaining = Math.max(0, loyaltyDemoGoal - loyaltyDemoStamps)
+  host.innerHTML = `
+    <div class="lp-pass-card">
+      <div class="lp-pass-head">
+        <div>
+          <span>STUDIO AURORA · CARTÃO FIDELIDADE</span>
+          <h3>Marina Reis</h3>
+        </div>
+        <strong class="lp-pass-count">${loyaltyDemoStamps}/${loyaltyDemoGoal} selos</strong>
+      </div>
+      <div class="lp-pass-reward">
+        <small>Prêmio ao completar</small>
+        <strong>Design de Sobrancelhas grátis</strong>
+        <span>${done ? 'Prêmio liberado para resgate na bancada ✓' : `Faltam ${remaining} ${remaining === 1 ? 'selo' : 'selos'} · 1 selo por atendimento concluído`}</span>
+      </div>
+      <div class="lp-pass-stamps" aria-label="Selos do cartão fidelidade">
+        ${Array.from({ length: loyaltyDemoGoal }, (_, i) => `
+          <span class="${i < loyaltyDemoStamps ? 'is-stamped' : ''}">${i < loyaltyDemoStamps ? '✦' : i + 1}</span>
+        `).join('')}
+      </div>
+      <div class="lp-pass-qr-row">
+        <div class="lp-pass-qr">${qrSvg('https://lessalash.exemplo/fidelidade/?studio=studio-aurora&card=demo')}</div>
+        <div class="lp-pass-meta">
+          <strong>Conferência rápida na bancada</strong>
+          <small>Link exclusivo da cliente: /fidelidade/?v=1</small>
+          <div class="lp-pass-pills">
+            <span>Salvar Cartão PNG</span>
+            <span>Tela Inicial</span>
+            <span>Google Wallet (pronto)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  `
+}
+
+// ---------- 4. Vitrine tátil 1:1 (Embla + Atropos) ----------
 let allMaterials = FALLBACK_CATALOG
 let activeCategory = 'Todas'
 let emblaApi = null
@@ -729,8 +950,9 @@ async function loadCatalog() {
   renderKitSlides()
 }
 
-// ---------- 4. Simulação clicável Agenda + WhatsApp ----------
+// ---------- 5. Simulação clicável Agenda + WhatsApp em formato fiel ----------
 let simState = transitionWaSimulation(WA_SIM_INITIAL, 'reset')
+let waDemoMode = 'auto'
 
 function syncHeroWidget() {
   const statusEl = $('#heroStatus')
@@ -754,36 +976,59 @@ function syncHeroWidget() {
   }
 }
 
+function renderWaModeStrip() {
+  const tBadge = $('#waBadgeTomorrow')
+  const rBadge = $('#waBadgeReturn')
+  const hint = $('#waModeHint')
+  if (!tBadge || !rBadge) return
+  if (waDemoMode === 'auto') {
+    tBadge.textContent = 'Pré-programado · 09:00'
+    tBadge.classList.remove('is-manual')
+    rBadge.textContent = 'Pré-programado · 10:00'
+    rBadge.classList.remove('is-manual')
+    hint.textContent = 'No modo Automático, as mensagens de amanhã e retorno ficam pré-programadas para disparo em segundo plano ao conectar a WhatsApp Cloud API oficial (com botão manual de fallback na fila).'
+  } else {
+    tBadge.textContent = 'Manual · 1 clique'
+    tBadge.classList.add('is-manual')
+    rBadge.textContent = 'Manual · 1 clique'
+    rBadge.classList.add('is-manual')
+    hint.textContent = 'No modo Manual, o app monta a fila de amanhã e de manutenção com os dados de cada cliente e abre seu WhatsApp pronto em 1 clique — sem mensalidade e sem risco de bloqueio.'
+  }
+}
+
 function renderWaSimulation() {
   const thread = $('#waThread')
   const actions = $('#waActions')
   const list = $('#agendaList')
 
   thread.innerHTML = `
-    <div class="lp-bubble">
-      Olá ${esc(simState.firstName)}, passando para confirmar seu horário de <strong>${esc(simState.service)}</strong> no <strong>${esc(simState.studioName)}</strong> (${esc(simState.dateLabel.toLowerCase())} às ${esc(simState.time)}).
-      <span class="lp-bubble-meta">${brand} · Confirmação 24h</span>
+    <div class="lp-wa-msg in">
+      <div class="lp-wa-sender">${esc(simState.studioName)}</div>
+      <p>Oi ${esc(simState.firstName)}! Passando para confirmar seu horário de <strong>${esc(simState.service)}</strong> amanhã às <strong>${esc(simState.time)}</strong>.</p>
+      <p style="margin-top:6px;">Para a sessão render mais: venha sem maquiagem nos olhos. Podemos confirmar?</p>
+      <span class="lp-wa-time">09:00 <i class="lp-wa-ticks" aria-hidden="true">✓✓</i></span>
     </div>
     ${simState.replyClient ? `
-      <div class="lp-bubble out">
-        ${esc(simState.replyClient)}
-        <span class="lp-bubble-meta">${esc(simState.clientName)} · agora</span>
+      <div class="lp-wa-msg out">
+        <p>${esc(simState.replyClient)}</p>
+        <span class="lp-wa-time">09:02 <i class="lp-wa-ticks is-read" aria-hidden="true">✓✓</i></span>
       </div>
-      <div class="lp-bubble ${simState.status === 'confirmed' ? 'reply-ok' : ''}">
-        ${esc(simState.replyBot)}
-        <span class="lp-bubble-meta">Resposta automática · status sincronizado</span>
+      <div class="lp-wa-msg in ${simState.status === 'confirmed' ? 'is-ok' : ''}">
+        <div class="lp-wa-sender">${esc(simState.studioName)}</div>
+        <p>${esc(simState.replyBot)}</p>
+        <span class="lp-wa-time">09:02 <i class="lp-wa-ticks" aria-hidden="true">✓✓</i></span>
       </div>
     ` : ''}
   `
 
   actions.innerHTML = simState.status === 'pending'
     ? `
-      <button type="button" class="lp-btn sm" data-sim="confirm">Confirmar horário</button>
-      <button type="button" class="lp-btn outline sm" data-sim="reschedule">Pedir remarcação</button>
+      <button type="button" class="lp-wa-reply-btn is-primary" data-sim="confirm">✓ Confirmar horário</button>
+      <button type="button" class="lp-wa-reply-btn" data-sim="reschedule">↺ Preciso remarcar</button>
     `
     : `
-      <button type="button" class="lp-btn outline sm" data-sim="reset">Reiniciar simulação</button>
-      ${simState.status === 'reschedule' ? '<button type="button" class="lp-btn sm" data-sim="confirm">Confirmar horário</button>' : ''}
+      <button type="button" class="lp-wa-reply-btn" data-sim="reset">Reiniciar simulação</button>
+      ${simState.status === 'reschedule' ? '<button type="button" class="lp-wa-reply-btn is-primary" data-sim="confirm">✓ Confirmar horário</button>' : ''}
     `
 
   actions.querySelectorAll('[data-sim]').forEach(btn => {
@@ -823,7 +1068,7 @@ function renderWaSimulation() {
   syncHeroWidget()
 }
 
-// ---------- 5. Coreografia GSAP + ScrollTrigger + Lenis + Auto-Animate ----------
+// ---------- 6. Coreografia GSAP + ScrollTrigger + Lenis + Auto-Animate ----------
 function initMotion() {
   if (!reducedMotion && typeof autoAnimate === 'function') {
     const waThread = $('#waThread')
@@ -836,7 +1081,6 @@ function initMotion() {
   if (ST) gsap.registerPlugin(ST)
   if (window.Flip) gsap.registerPlugin(window.Flip)
 
-  // Lenis conectado ao ticker do GSAP
   let lenis = null
   if (typeof window.Lenis === 'function') {
     lenis = new window.Lenis({
@@ -858,7 +1102,6 @@ function initMotion() {
     })
   }
 
-  // Entrada editorial suave do Hero (sem bloquear LCP)
   gsap.from('.lp-reveal', {
     y: 18,
     opacity: 0,
@@ -868,7 +1111,6 @@ function initMotion() {
     clearProps: 'transform,opacity'
   })
 
-  // Parallax sutil na foto principal da bancada
   if (ST) {
     gsap.to('#heroPhoto', {
       yPercent: 6,
@@ -881,7 +1123,6 @@ function initMotion() {
       }
     })
 
-    // Reveals das cabeças de seção
     gsap.utils.toArray('.lp-section-head').forEach(head => {
       gsap.from(head, {
         y: 22,
@@ -905,30 +1146,32 @@ initSalesTracking(B, {
   }
 })
 renderShell()
-function showStep(index){
-  const [file,title,detail,path]=TOUR[index]
-  const src='./assets/screens/screen-'+file+'.webp'
-  const stage=$('#tour-stage')
-  stage.innerHTML=`<button type="button" class="tour-zoom" aria-label="Ampliar tela · ${esc(title)}"><img src="${src}" alt="${esc(title)}"><span>Ampliar ↗</span></button>
-    <div class="tour-caption"><h3>0${index+1} / ${esc(title)}</h3><p>${esc(detail)}</p><a href="./${path}">Testar na demonstração ↗</a></div>`
-  document.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.step)===index))
-  $('.tour-zoom').onclick=()=>{
-    const dialog=modal(title,`<div class="tour-full" data-lenis-prevent><img src="${src}" alt="${esc(title)}"></div><p>${esc(detail)}</p>`)
-    dialog.querySelector('img').onclick=e=>e.target.classList.toggle('natural')
+
+function showStep(index) {
+  const [file, title, detail, path] = TOUR[index]
+  const src = './assets/screens/screen-' + file + '.webp'
+  const stage = $('#tour-stage')
+  stage.innerHTML = `<button type="button" class="tour-zoom" aria-label="Ampliar tela · ${esc(title)}"><img src="${src}" alt="${esc(title)}"><span>Ampliar ↗</span></button>
+    <div class="tour-caption"><h3>0${index + 1} / ${esc(title)}</h3><p>${esc(detail)}</p><a href="./${path}">Testar na demonstração ↗</a></div>`
+  document.querySelectorAll('[data-step]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.step) === index))
+  $('.tour-zoom').onclick = () => {
+    const dialog = modal(title, `<div class="tour-full" data-lenis-prevent><img src="${src}" alt="${esc(title)}"></div><p>${esc(detail)}</p>`)
+    dialog.querySelector('img').onclick = e => e.target.classList.toggle('natural')
   }
 }
-document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('[data-step]').forEach(b => b.onclick = () => {
   showStep(Number(b.dataset.step))
-  if(innerWidth<=850)$('#tour-stage').scrollIntoView({block:'center'})
+  if (innerWidth <= 850) $('#tour-stage').scrollIntoView({ block: 'center' })
 })
 showStep(0)
 selectLook(LOOKBOOK_EFFECTS[0].id, false)
 selectEyeShape(shapes[0])
 renderMiniSite()
+renderLoyaltyDemo()
+renderWaModeStrip()
 renderWaSimulation()
 loadCatalog()
 
-// Ação comercial dos botões de plano (checkout real com UTMs ou modal transparente aguardando gateway)
 document.querySelectorAll('[data-checkout-plan]').forEach(btn => {
   btn.addEventListener('click', () => {
     const plan = plans.find(p => p.code === btn.dataset.checkoutPlan) || plans[0]
@@ -969,19 +1212,15 @@ document.querySelectorAll('[data-checkout-plan]').forEach(btn => {
   })
 })
 
-// Eventos do Lookbook (hover desktop + clique/toque universal)
 document.querySelectorAll('[data-look]').forEach(btn => {
   btn.addEventListener('click', () => selectLook(btn.dataset.look, true))
-  if (finePointer) {
-    btn.addEventListener('mouseenter', () => selectLook(btn.dataset.look, true))
-  }
+  if (finePointer) btn.addEventListener('mouseenter', () => selectLook(btn.dataset.look, true))
 })
 
 document.querySelectorAll('[data-shape]').forEach(btn => {
   btn.addEventListener('click', () => selectEyeShape(btn.dataset.shape))
 })
 
-// Eventos do Seletor de Temas
 document.querySelectorAll('[data-theme]').forEach(btn => {
   btn.addEventListener('click', () => {
     const found = MINI_SITE_THEMES.find(t => t.id === btn.dataset.theme)
@@ -1016,17 +1255,31 @@ document.querySelectorAll('[data-ms-radius]').forEach(btn => {
   })
 })
 
-// Controles do Embla
+document.querySelectorAll('[data-wa-demo-mode]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    waDemoMode = btn.dataset.waDemoMode
+    document.querySelectorAll('[data-wa-demo-mode]').forEach(b => b.classList.toggle('is-active', b === btn))
+    renderWaModeStrip()
+  })
+})
+
+$('#loyaltyDemoStamp')?.addEventListener('click', () => {
+  loyaltyDemoStamps = loyaltyDemoStamps >= loyaltyDemoGoal ? loyaltyDemoGoal : loyaltyDemoStamps + 1
+  renderLoyaltyDemo()
+})
+$('#loyaltyDemoReset')?.addEventListener('click', () => {
+  loyaltyDemoStamps = 4
+  renderLoyaltyDemo()
+})
+
 $('#kitPrev').addEventListener('click', () => emblaApi?.scrollPrev())
 $('#kitNext').addEventListener('click', () => emblaApi?.scrollNext())
 
-// Widget rápido do Hero sincronizado com a simulação Agenda + WhatsApp
 $('#heroQuickConfirm').addEventListener('click', () => {
   simState = transitionWaSimulation(simState, simState.status === 'confirmed' ? 'reset' : 'confirm')
   renderWaSimulation()
 })
 
-// FAQ accordion
 document.querySelectorAll('.lp-faq-item button').forEach(btn => {
   btn.addEventListener('click', () => {
     btn.setAttribute('aria-expanded', String(btn.getAttribute('aria-expanded') !== 'true'))

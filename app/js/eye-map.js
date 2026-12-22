@@ -35,8 +35,10 @@ let eyeId=0
 export function gaze(z=presets.Gatinho,mirror=false){
  const clip='lash-eye-'+(++eyeId)
  const lid='M22 108Q137 9 278 93Q149 187 22 108'
- return `<svg class="eye" viewBox="0 0 300 168" aria-label="Ilustração do olhar" role="img"><g transform="${mirror?'translate(300) scale(-1 1)':''}">
- <path d="M17 88Q130 -5 285 73Q137 -17 17 88" fill="#c69c6d"/>
+ return `<svg class="eye" viewBox="-12 -68 330 234" aria-label="Ilustração do olhar" role="img"><g transform="${mirror?'translate(306) scale(-1 1)':''}">
+ <path d="M19 -16 C60 -20 150 -58 206 -51 Q239 -48 289 -8 Q224 -42 200 -35 C129 -29 69 -2 23 1Z" fill="#805740"/>
+ ${repeat(48,i=>`<path d="M${23+i*3.6} ${1-i*.76}q2 -10 ${6+i*.19} -17" stroke="#60432f" opacity=".5" fill="none"/>`)}
+ <path d="M30 78 Q136 -21 273 68" fill="none" stroke="#b48974" opacity=".4"/>
  <path d="${lid}" fill="#fffaf5" stroke="#9f5647" stroke-width="1.5"/>
  <defs><clipPath id="${clip}" clipPathUnits="userSpaceOnUse"><path d="${lid}Z"/></clipPath></defs>
  <g clip-path="url(#${clip})"><circle cx="148" cy="92" r="47" fill="#553e32"/><circle cx="148" cy="92" r="42" fill="#996a48"/>
@@ -44,7 +46,7 @@ export function gaze(z=presets.Gatinho,mirror=false){
  <circle cx="148" cy="92" r="25" fill="#221916"/><circle cx="130" cy="79" r="10" fill="#fff"/><circle cx="162" cy="111" r="4" fill="#fff"/></g>
  <path d="M22 108Q137 9 278 93Q151 22 22 108" fill="#221915"/>
  ${repeat(95,i=>{let t=i/95,x=22+230*t+26*t*t,y=108-198*t+183*t*t,l=z[Math.floor(t*5)]*(2.4+Math.cos(i*3)*.65),dx=(t-.33)*l*1.25
- return `<path d="M${x} ${y}q${dx*.4} -4 ${dx} -${l}q${-dx*.57} ${l-6} ${2-dx} ${8}" fill="#2a1c17"/>`})}
+ return `<path d="M${x} ${y}q${dx*.4} -4 ${dx} -${l}q${-dx*.57} ${l-6} ${2-dx} ${l}Z" fill="#2a1c17"/>`})}
  ${repeat(24,i=>{let t=(i+5)/31;return `<path d="M${22+254*t+2*t*t} ${108+158*t-173*t*t}q0 4 ${(t-.5)*17} ${8+3*Math.sin(i)}" fill="none" stroke="#7d5644"/>`})}</g></svg>`
 }
 // Cartão visual do mapa desenhado em canvas 2D (sem bibliotecas). Formato 1080 × 1350.
@@ -53,40 +55,96 @@ export function drawCard(g,d,W=1080,H=1350){
  g.fillStyle='#FAF6F2';g.fillRect(0,0,W,H)
  g.strokeStyle='#C69C6D';g.lineWidth=2;g.strokeRect(40,40,W-80,H-80)
  g.textAlign='left';g.fillStyle='#9F5647';g.font=`700 26px ${sans}`
- g.fillText(String(d.studio||'').toUpperCase(),96,140)
+ g.fillText(String(d.studio||'').toUpperCase(),96,140,880)
  g.fillStyle='#1E1917';g.font=`700 92px ${serif}`;g.fillText('Mapa do Olhar',92,240)
- g.fillStyle='#6B5B53';g.font=`500 34px ${sans}`;g.fillText([d.client,d.date].filter(Boolean).join('  ·  '),96,300)
+ g.fillStyle='#6B5B53';g.font=`500 34px ${sans}`;g.fillText([d.client,d.date].filter(Boolean).join('  ·  '),96,300,880)
+ let rows=[]
+ if(d.mode!=='brow'){
+ if(d.brow){g.save();g.translate(0,135);g.scale(1,.54)}
  // Pad com as cinco zonas
  const ox=110,oy=360,w=860,h=430,sx=w/310,sy=h/164
  g.save();g.translate(ox,oy);g.scale(sx,sy)
  g.beginPath();g.moveTo(18,82);g.quadraticCurveTo(155,-23,292,82);g.bezierCurveTo(322,113,283,165,252,145);g.quadraticCurveTo(155,88,58,145);g.bezierCurveTo(27,165,-12,113,18,82);g.closePath()
  g.fillStyle='#fbf1e9';g.fill();g.strokeStyle='#bd8762';g.lineWidth=1.2;g.stroke()
  const y=x=>31+Math.pow((x-155)/132,2)*47
- g.setLineDash([4,3]);g.strokeStyle='#bc9074';g.lineWidth=1
+ g.clip();g.setLineDash([4,3]);g.strokeStyle='#bc9074';g.lineWidth=1
  d.z.forEach((n,i)=>{const x=25+i*52;g.beginPath();g.moveTo(x,y(x));g.lineTo(x,y(x)+(i?77:48));g.stroke()})
  g.setLineDash([]);g.restore()
  g.textAlign='center';g.fillStyle='#603d31';g.font=`700 64px ${serif}`
  d.z.forEach((n,i)=>{const x=25+i*52+26;g.fillText(String(n),ox+x*sx,oy+(y(x)+52)*sy)})
  g.fillStyle='#765240';g.font=`600 24px ${sans}`;g.fillText('interno  →  externo  ·  mm',W/2,oy+h-12)
  // Ficha técnica
- const rows=[['Estilo',d.style],['Curvatura',d.curve],['Espessura',d.thick?d.thick+' mm':''],['Cola',d.glue],['Retenção',d.stars?'★'.repeat(d.stars)+'☆'.repeat(5-d.stars):''],['Formato',d.shape]].filter(r=>r[1])
+ rows=[['Estilo',d.style],['Curvatura',d.curve],['Espessura',d.thick?d.thick+' mm':''],['Cola',d.glue],['Retenção',d.stars?'★'.repeat(d.stars)+'☆'.repeat(5-d.stars):''],['Formato',d.shape]].filter(r=>r[1])
  g.textAlign='left'
  rows.forEach(([k,v],i)=>{
   const col=i%2,row=Math.floor(i/2),x=96+col*456,top=870+row*118
   g.strokeStyle='#E6D8CC';g.lineWidth=2;g.beginPath();g.moveTo(x,top);g.lineTo(x+400,top);g.stroke()
   g.fillStyle='#9F5647';g.font=`700 22px ${sans}`;g.fillText(k.toUpperCase(),x,top+40)
-  g.fillStyle='#1E1917';g.font=`700 44px ${serif}`;g.fillText(String(v).slice(0,26),x,top+90)
+  g.fillStyle='#1E1917';g.font=`700 44px ${serif}`;g.fillText(String(v).slice(0,26),x,top+90,398)
  })
+ if(d.brow)g.restore()
+ }
+ if(d.brow){
+  const b=d.brow,top=d.mode==='brow'?440:830
+  g.textAlign='left';g.fillStyle='#754634';g.font='700 46px '+serif
+  g.fillText('Sobrancelhas · '+b.technique,96,top,875)
+  g.save();g.translate(100,top+20);g.scale(1.55,1.55)
+  const {path}=browGeometry(b)
+  for(const side of [0,1]){
+   g.save()
+   if(!side){g.translate(540,0);g.scale(-1,1);g.translate(280,0)}
+   else g.translate(280,Number(b.symmetry||0)*2)
+   g.fill(new Path2D(path));g.restore()
+  }
+  g.restore()
+  g.font='500 27px '+sans
+  ;[b.arch+' · I '+b.start+' / A '+b.apex+' / C '+b.tail+' mm · Espessura '+b.width+' mm',
+    [b.tone,b.undertone,b.brand,b.minutes&&b.minutes+' min',b.face].filter(Boolean).join(' · '),
+    'Simetria '+b.symmetry+' mm · '+(b.notes||'')].forEach((v,i)=>g.fillText(v,96,top+265+i*48,880))
+ }
  g.fillStyle='#6B5B53';g.font=`500 22px ${sans}`;g.textAlign='center'
  g.fillText(d.footer||'Ficha técnica do atendimento',W/2,H-78)
  return rows.length
 }
 export function pad(z,interactive=false,reverse=false){
+ const clip='pad-'+(++eyeId)
  const list=reverse?[...z].reverse():z
  const y=x=>31+Math.pow((x-155)/132,2)*47
  return `<svg class="eye" viewBox="0 0 310 164" aria-label="Mapa do Olhar em milímetros">
  <path d="M18 82Q155 -23 292 82C322 113 283 165 252 145Q155 88 58 145C27 165 -12 113 18 82Z" fill="#fbf1e9" stroke="#bd8762"/>
+ <defs><clipPath id="${clip}"><path d="M18 82Q155 -23 292 82C322 113 283 165 252 145Q155 88 58 145C27 165 -12 113 18 82Z"/></clipPath></defs>
+ <g clip-path="url(#${clip})">
  ${list.map((n,i)=>{let x=25+i*52,X=x+52
  return `<g ${interactive?`data-zone="${i}" tabindex="0" role="button" aria-label="Zona ${i+1}, ${n} mm"`:''}><path d="M${x} ${y(x)}L${X} ${y(X)}v69L${x} ${y(x)+69}Z" fill="transparent"/><path d="M${x} ${y(x)}v${i?77:48}" stroke="#bc9074" stroke-dasharray="4 3"/><text x="${x+26}" y="${y(x+26)+48}" text-anchor="middle" font-size="22" fill="#603d31">${n}</text></g>`}).join('')}
- <text x="155" y="152" text-anchor="middle" fill="#765240" font-size="12">${reverse?'externo  →  interno':'interno  →  externo'} · mm</text></svg>`
+ </g><text x="155" y="152" text-anchor="middle" fill="#765240" font-size="12">${reverse?'externo  →  interno':'interno  →  externo'} · mm</text></svg>`
+}
+
+export const arcs={
+ 'Natural / Reto Suave':[7,11,6,6],
+ 'Arqueado Clássico':[6,15,5,7],
+ 'Arqueado Alto':[5,19,6,6],
+ 'Brow Lamination / Fluffy':[9,14,5,10],
+ 'Delicada / Fina':[6,13,5,4],
+ 'Alongada':[8,14,3,6]
+}
+export function browPreset(arch){
+ const [start,apex,tail,width]=arcs[arch]||Object.values(arcs)[0]
+ return {arch,start,apex,tail,width,symmetry:0}
+}
+export function browGeometry(b){
+ const y=n=>90-Math.max(0,Math.min(24,Number(n)||0))*2.4
+ const a=y(b.start),p=y(b.apex),c=y(b.tail),h=Math.max(1,Math.min(12,Number(b.width)||1))*2
+ const k=b.arch==='Alongada'?249:231
+ return {points:[[24,a],[151,p],[k,c]],path:`M24 ${a}C62 ${a} 112 ${p} 151 ${p} Q184 ${p} ${k} ${c} Q183 ${p+h*.65} 151 ${p+h*.75} C110 ${p+h} 65 ${a+h} 24 ${a+h} Q16 ${a+h*.6} 24 ${a}Z`}
+}
+export function browSVG(b){
+ const {path,points}=browGeometry(b)
+ const dy=Math.max(-5,Math.min(5,Number(b.symmetry)||0))*2
+ return `<svg class="brow-chart" viewBox="0 -8 560 158" role="group" aria-label="Simetria das sobrancelhas">
+ <path d="M8 90H552 M280 5V145" fill="none" stroke="#c09e88" stroke-dasharray="4 4"/>
+ ${['translate(270 0) scale(-1 1)','translate(290 '+dy+')'].map((tr,j)=>`<g transform="${tr}">
+ <path fill="#78503d" d="${path}"/>
+ ${points.map(([x,y],i)=>`<path d="M${x} ${y}V117" stroke="#ae8661" stroke-dasharray="3 3"/>
+ <g transform="translate(${x} ${y}) scale(${j?1:-1} 1)" role="button" tabindex="0" data-point="${['start','apex','tail'][i]}" aria-label="${['Início','Ponto alto','Cauda'][i]}">
+ <circle r="5" fill="#fbf6ef" stroke="#965d3d" stroke-width="2"/><text text-anchor="middle" y="-10" font-size="15" font-weight="700" fill="#754634">${'IAC'[i]}</text></g>`).join('')}</g>`).join('')}</svg>`
 }

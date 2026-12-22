@@ -186,6 +186,56 @@
       "file": "imprimiveis/kit-placa-qrcode-agendamento.html",
       "previewImage": "preview-prints/kit-placa-qrcode-agendamento.png",
       "featured": false
+    },
+    {
+      "id": "fichas-treino-mod1-pinca-cola",
+      "category": "Lash Design",
+      "title": "Fichas de treino 1 · Pinça, cola e base perfeita",
+      "subtitle": "T01–T10 · Dez fichas individuais com três rodadas de prática e revisão por folha.",
+      "pages": 11,
+      "file": "imprimiveis/fichas-treino-mod1-pinca-cola.html",
+      "previewImage": "preview-prints/fichas-treino-mod1-pinca-cola.png",
+      "featured": false
+    },
+    {
+      "id": "fichas-treino-mod2-fios-fans",
+      "category": "Lash Design",
+      "title": "Fichas de treino 2 · Fios tecnológicos Y/W e fans",
+      "subtitle": "T11–T20 · Dez fichas individuais com três rodadas de prática e revisão por folha.",
+      "pages": 11,
+      "file": "imprimiveis/fichas-treino-mod2-fios-fans.html",
+      "previewImage": "preview-prints/fichas-treino-mod2-fios-fans.png",
+      "featured": false
+    },
+    {
+      "id": "fichas-treino-mod3-mappings-1para1",
+      "category": "Lash Design",
+      "title": "Fichas de treino 3 · Mappings práticos 1:1 na bancada",
+      "subtitle": "T21–T30 · Dez fichas individuais com três rodadas de prática e revisão por folha.",
+      "pages": 11,
+      "file": "imprimiveis/fichas-treino-mod3-mappings-1para1.html",
+      "previewImage": "preview-prints/fichas-treino-mod3-mappings-1para1.png",
+      "featured": false
+    },
+    {
+      "id": "fichas-treino-mod4-camadas-velocidade",
+      "category": "Lash Design",
+      "title": "Fichas de treino 4 · Camadas, retenção e velocidade",
+      "subtitle": "T31–T40 · Dez fichas individuais com três rodadas de prática e revisão por folha.",
+      "pages": 11,
+      "file": "imprimiveis/fichas-treino-mod4-camadas-velocidade.html",
+      "previewImage": "preview-prints/fichas-treino-mod4-camadas-velocidade.png",
+      "featured": false
+    },
+    {
+      "id": "fichas-treino-mod5-sobrancelhas-brow",
+      "category": "Sobrancelhas",
+      "title": "Fichas de treino 5 · Sobrancelhas, henna e Brow Lamination",
+      "subtitle": "T41–T50 · Dez fichas individuais com três rodadas de prática e revisão por folha.",
+      "pages": 11,
+      "file": "imprimiveis/fichas-treino-mod5-sobrancelhas-brow.html",
+      "previewImage": "preview-prints/fichas-treino-mod5-sobrancelhas-brow.png",
+      "featured": false
     }
   ]
 }

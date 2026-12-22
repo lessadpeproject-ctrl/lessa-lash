@@ -1,3 +1,4 @@
+import {studioTools,openHours,editTool,estimate} from './studio-tools.js'
 import {editor,identity,editDraft,bindEditor} from './model-editor.js'
 import {gallery,checkCatalog,visible,handleFallback} from './catalog.js'
 import {rpc} from './supabase-client.js'
@@ -59,6 +60,7 @@ const radios=(label,name,list,v)=>`<fieldset class="chips-field"><legend>${label
 const one=(k,label)=>`<div class="stack upload"><label>${label}<input type="file" accept="image/*" data-upload="${k}"></label>${sd[k]?`<div class="thumb"><img src="${esc(sd[k])}" alt=""><button type="button" aria-label="Remover foto" data-do="removeImg" data-id="${k}">×</button></div>`:''}</div>`
 const thumbs=()=>sd.gallery.map((src,i)=>`<div class="thumb"><img src="${esc(src)}" alt=""><button type="button" aria-label="Remover foto ${i+1}" data-do="removeImg" data-id="g${i}">×</button></div>`).join('')||'<small>Sem fotos: com a galeria ligada, o site mostra fotos editoriais de exemplo.</small>'
 export function siteView({db,account}){
+ queueMicrotask(()=>estimate(draft))
  if(!sd||sdRev!==db.rev){sd=structuredClone(siteOf(db));sdRev=db.rev;draft=structuredClone({services:db.services,studio:db.studio})}
  const link=db.publication?.url||siteLink({...db,site:sd})
  return `<div class="row spread"><div><h1>Meu Site</h1></div><a class="btn primary" id="openSite" href="${esc(link)}" target="_blank" rel="noreferrer">Abrir meu site ↗</a></div>
@@ -67,7 +69,7 @@ export function siteView({db,account}){
  <div class="qrbox"><div id="qr">${qrSvg(link)}</div><button type="button" data-do="qrDownload">Baixar QR Code</button></div></section>
  <div class="seg"><button type="button" data-do="siteMode" data-id="edit" class="on">Editar</button><button type="button" data-do="siteMode" data-id="view">Ver prévia</button></div>
  <div class="builder" id="builder"><form class="stack" id="siteForm" data-form="saveSite">
- ${editor(draft.services)}${identity(draft.studio)}
+ ${editor(draft.services)}${identity(draft.studio)}${studioTools(draft)}
  <section class="panel stack"><h2>1 · Estilo pronto</h2><div class="themes">${themes.map(t=>`<label class="theme"><input type="radio" name="theme" value="${t.id}" ${sd.theme===t.id?'checked':''}><span class="sw" style="background:${t.bg};border-color:${t.border}"><i style="background:${t.accent}"></i><i style="background:${t.text}"></i></span><b>${t.name}</b></label>`).join('')}</div></section>
  <section class="panel stack"><h2>2 · Cor, botões e fonte</h2><div class="two"><label>Cor de destaque<input type="color" name="accent" value="${sd.accent}"></label>${radios('Fonte dos títulos','font',[['editorial','Editorial'],['moderna','Moderna']],sd.font)}</div>${radios('Formato dos botões','button',[['round','Arredondado'],['pill','Pílula'],['square','Editorial reto']],sd.button)}</section>
  <section class="panel stack"><h2>3 · Fotos</h2><div class="two">${one('avatar','Foto de perfil ou logo')}${one('cover','Foto de capa')}</div><label>Galeria · até 4 fotos<input type="file" accept="image/*" multiple data-upload="gallery"></label><div class="thumbs" id="thumbs">${thumbs()}</div></section>
@@ -80,6 +82,7 @@ export function siteActions(ctx){
  handleFallback()
  const preview=id=>{
   const el=$('#sitePreview');if(!el)return
+  estimate(draft)
   el.innerHTML=sitePreview(draft,sd)
   const target=id&&[...el.querySelectorAll('[data-work]')].find(c=>c.dataset.work===id)
   if(target)el.scrollTop+=target.getBoundingClientRect().top-el.getBoundingClientRect().top-130
@@ -100,7 +103,7 @@ export function siteActions(ctx){
  document.addEventListener('input',e=>{
   const el=e.target
   if(el.name==='slug'&&el.form?.id==='siteForm')el.value=el.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\s_]+/g,'-').replace(/[^a-z0-9-]/g,'').replace(/-{2,}/g,'-')
-  if(el.form?.id==='siteForm'&&!el.dataset.upload)sync(editDraft(el,draft))
+  if(el.form?.id==='siteForm'&&!el.dataset.upload){editTool(el,draft);sync(editDraft(el,draft))}
  })
  document.addEventListener('change',async e=>{
   const el=e.target
@@ -119,6 +122,7 @@ export function siteActions(ctx){
   sync()
  })
  return {
+  siteHours:()=>openHours(draft.studio,v=>{Object.assign(draft.studio,v);preview();toast('Salve o site para aplicar.')}),
   siteMode:id=>{$('.seg').scrollIntoView({block:'start'});$('#builder').classList.toggle('show-preview',id==='view');document.querySelectorAll('[data-do=siteMode]').forEach(b=>b.classList.toggle('on',b.dataset.id===id))},
   siteDefault:()=>{const d=defaultSite(ctx.db.studio);Object.assign(sd,{theme:d.theme,accent:d.accent,button:d.button,font:d.font});ctx.render();toast('Estilo padrão aplicado. Salve para manter.')},
   removeImg:id=>{if(id[0]==='g')sd.gallery.splice(+id.slice(1),1);else sd[id]='';ctx.render()},

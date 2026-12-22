@@ -1,9 +1,36 @@
-﻿(() => {
+(() => {
   'use strict';
   const params = new URLSearchParams(location.search);
   const main = document.querySelector('main');
   const all = s => document.querySelectorAll(s);
   const byId = id => document.getElementById(id);
+  // Uma ficha por vez, sem alterar os materiais que não têm fichas.
+  const code = (params.get('ficha') || '').trim().toUpperCase();
+  const selected = /^T(?:0[1-9]|[1-4][0-9]|50)$/.test(code)
+    && [...all('.sheet[data-ficha]')].find(page => page.dataset.ficha === code);
+  if (selected) {
+    const sheets = [...all('.sheet')];
+    for (const page of sheets) page.hidden = page !== selected;
+    selected.classList.add('ficha-unica');
+    const reset = document.createElement('button');
+    reset.type = 'button';
+    reset.textContent = 'Ver módulo completo (10 fichas)';
+    reset.onclick = () => {
+      const url = new URL(location.href);
+      url.searchParams.delete('ficha');
+      url.searchParams.delete('print');
+      if (byId('eco').checked) url.searchParams.set('eco', '1');
+      else url.searchParams.delete('eco');
+      for (const page of sheets) page.hidden = false;
+      selected.classList.remove('ficha-unica');
+      reset.remove();
+      try { history.replaceState(history.state, '', url); }
+      catch { location.replace(url.href); }
+      window.scrollTo(0, 0);
+    };
+    document.querySelector('nav').append(reset);
+  }
+
   const studio = {studio: 'Lessa Lash', pro: '', insta: '', phone: '', pix: '[chave Pix]'};
   for (const key of Object.keys(studio)) {
     const value = (params.get(key) || '').replace(/[\x00-\x1f\u202a-\u202e\u2066-\u2069]/g,' ').trim();

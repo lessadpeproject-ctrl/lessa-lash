@@ -1,3 +1,5 @@
+import {paymentPanel} from './studio-tools.js'
+import {deposit} from './pix-brcode.js'
 import {visible,openDay,gallery,handleFallback} from './catalog.js'
 handleFallback()
 import {$,esc,date,money,day,check,field,phoneField,values,toast,copyBtn,wa} from './ui-utils.js'
@@ -62,7 +64,7 @@ function update(){
  const free=slots(db,when,service)
  $('#slots').innerHTML=free.map(t=>`<button type="button" class="${active(t===time)}" aria-pressed="${t===time}" data-time="${t}">${t}</button>`).join('')||'<p>Sem horários livres. Escolha outro dia.</p>'
  $('form .primary').disabled=!time
- $('#summary').textContent=time?service.name+' · '+date(when)+' às '+time+(showPrice?' · '+money(service.price):''):'Selecione um horário livre.'
+ $('#summary').textContent=time?service.name+' · '+date(when)+' às '+time+(showPrice?' · '+money(service.price):'')+(deposit(db.studio,service).cents?' · Sinal '+money(deposit(db.studio,service).amount):''):'Selecione um horário livre.'
 }
 
 main.onclick=e=>{
@@ -87,7 +89,7 @@ main.onsubmit=async e=>{
    applyTheme(site)
    const msg=`Oi! Sou ${name}. Agendei ${booked.serviceName} para ${date(when)} às ${time} no ${booked.studioName}. Podemos confirmar?`
    const retry='./?estudio='+encodeURIComponent(site.slug)+'&online=1'
-   main.innerHTML=`<div class="site"><section class="panel stack s-confirm">${check}<h1>${booked.pixKey?'Aguardando sinal':'Agendamento confirmado'}</h1><p>${esc(booked.serviceName)} · ${date(when)} às ${time}${site.blocks.prices&&booked.price!=null?' · '+money(booked.price):''}</p><p>Reserva registrada no estúdio.</p>${booked.pixKey?`<div class="row"><b>Pix: ${esc(booked.pixKey)}</b>${copyBtn(booked.pixKey,'Copiar chave Pix')}</div>`:''}${wa(booked.studioPhone,msg,'Enviar confirmação por WhatsApp')||copyBtn(msg,'Copiar confirmação')}<a href="${retry}">Agendar outro horário</a></section></div>`
+   main.innerHTML=`<div class="site"><section class="panel stack s-confirm">${check}<h1>${booked.pixKey||deposit(db.studio,service).cents?'Aguardando sinal':'Agendamento confirmado'}</h1><p>${esc(booked.serviceName)} · ${date(when)} às ${time}${site.blocks.prices&&booked.price!=null?' · '+money(booked.price):''}</p><p>Reserva registrada no estúdio.</p>${paymentPanel({...db.studio,pix:booked.pixKey||''},{...service,price:booked.price??service.price},booked.id||'')}${wa(booked.studioPhone,msg,'Enviar confirmação por WhatsApp')||copyBtn(msg,'Copiar confirmação')}<a href="${retry}">Agendar outro horário</a></section></div>`
    scrollTo(0,0)
    return
   }
@@ -101,7 +103,7 @@ main.onsubmit=async e=>{
   applyTheme(site)
   const msg=compose(db,'confirmacao',{client:{name},event:{date:when,time,service}})||`Oi! Sou ${name}. Agendei ${service.name} para ${date(when)} às ${time}. Podemos confirmar?`
   const retry='./?estudio='+encodeURIComponent(site.slug)
-  main.innerHTML=`<div class="site"><section class="panel stack s-confirm">${check}<h1>${s.pix?'Aguardando sinal':'Agendamento confirmado'}</h1><p>${esc(service.name)} · ${date(when)} às ${time}${site.blocks.prices?' · '+money(service.price):''}</p><p>Simulação salva neste navegador. Não envie dinheiro.</p>${s.pix?`<div class="row"><b>Pix: ${esc(s.pix)}</b>${copyBtn(s.pix,'Copiar chave Pix')}</div>`:''}${wa(s.phone,msg,'Enviar confirmação por WhatsApp')||copyBtn(msg,'Copiar confirmação')}<a href="${retry}">Agendar outro horário</a></section></div>`
+  main.innerHTML=`<div class="site"><section class="panel stack s-confirm">${check}<h1>${deposit(s,service).cents?'Aguardando sinal':'Agendamento confirmado'}</h1><p>${esc(service.name)} · ${date(when)} às ${time}${site.blocks.prices?' · '+money(service.price):''}</p><p>Simulação salva neste navegador. Não envie dinheiro.</p>${paymentPanel(s,service,db.events.at(-1).id)}${wa(s.phone,msg,'Enviar confirmação por WhatsApp')||copyBtn(msg,'Copiar confirmação')}<a href="${retry}">Agendar outro horário</a></section></div>`
   scrollTo(0,0)
  }catch(err){await refresh();toast(err.message,true)}
 }
